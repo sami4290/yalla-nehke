@@ -188,7 +188,7 @@ window.YN_WORDS = {
   betinjen:{ar:'بيتنجان',tr:'bētinjēn',en:'aubergine',pic:'🍆'}, flayfle:{ar:'فليفلة',tr:'flayfle',en:'pepper',pic:'🫑'}, arnabit:{ar:'قرنبيط',tr:'arnabīṭ',en:'cauliflower',pic:'🥦'}, baadunis:{ar:'بقدونس',tr:'baʾdūnis',en:'parsley',pic:'🌿'},
   naana:{ar:'نعنع',tr:'naʿnaʿ',en:'mint',pic:'🌱'}, zetun:{ar:'زيتون',tr:'zētūn',en:'olives',pic:'🫒'}, loz:{ar:'لوز',tr:'lōz',en:'almonds',pic:'🌰'}, fistu:{ar:'فستق',tr:'fistuʾ',en:'pistachios',pic:'🥜'},
   knefe:{ar:'كنافة',tr:'knēfe',en:'knafeh',pic:'🍮'}, baalewe:{ar:'بقلاوة',tr:'baʾlēwe',en:'baklava',pic:'🥮'}, maamul:{ar:'معمول',tr:'maʿmūl',en:'date & nut biscuits',pic:'🍪'}, asal:{ar:'عسل',tr:'ʿasal',en:'honey',pic:'🍯'},
-  sukkar:{ar:'سكّر',tr:'sukkar',en:'sugar',pic:'🧂'}, meleh:{ar:'مالح',tr:'mēleḥ',en:'salty',pic:'🧂'}, hamed:{ar:'حامض',tr:'ḥāmeḍ',en:'sour',pic:'🍋'}, murr:{ar:'مرّ',tr:'murr',en:'bitter',pic:'☕'},
+  sukkar:{ar:'سكّر',tr:'sukkar',en:'sugar',pic:'🧂'}, meleh:{ar:'مالح',tr:'mēleḥ',en:'salty',pic:'🧂'}, hamed:{ar:'حامض',tr:'ḥāmeḍ',en:'sour',pic:'🍋'},
   harr:{ar:'حارّ',tr:'ḥārr',en:'spicy',pic:'🌶️'}, taza:{ar:'طازة',tr:'ṭāza',en:'fresh',pic:'🥬'},
 };
 
@@ -533,7 +533,7 @@ window.YN_COURSE = [
    {title:'Sweets',words:['knefe','baalewe','maamul','asal','sukkar'],talk:[
      {q:{ar:'شو هيدي؟ 🍮',tr:'shu hayde? 🍮',en:'What is this?'},a:'knefe',after:'Yes! Knēfe!'},
      {q:{ar:'شو هيدي؟ 🥮',tr:'shu hayde? 🥮',en:'What is this?'},a:'baalewe',after:'Bravo! Baʾlēwe!'}]},
-   {title:'How does it taste?',words:['meleh','hamed','murr','harr','taza'],talk:[
+   {title:'How does it taste?',words:['meleh','hamed','helo','harr','taza'],talk:[
      {q:{ar:'',tr:'🧂',en:'How do you say “salty”?'},a:'meleh',after:'Yes! Mēleḥ!'},
      {q:{ar:'',tr:'🍋',en:'How do you say “sour”?'},a:'hamed',after:'Bravo! Ḥāmeḍ!'}]}
   ]}
