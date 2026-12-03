@@ -687,7 +687,6 @@ const PTX=['nadif','wesikh','kbir','zghir','tawil','jdid','waaf'];const gimg=(id
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let P=store.get('yn2_profile',null);
 const fresh=()=>({done:{},xp:0,streak:{n:0,last:''},daily:{},w:{},speak:{ok:0,n:0},acc:{ok:0,n:0},tests:{},unlocked:{},stickers:{},trophies:{},certs:{},sound:true,stk:{},gold:{},sets:{},shields:0,best:0,league:{}});
-if(store.get('yn2_rv',null)!=='r1'){store.set('yn2_progress',{});store.set('yn2_rv','r1')}
 let G=Object.assign(fresh(),store.get('yn2_progress',{}));
 const save=()=>{store.set('yn2_profile',P);store.set('yn2_progress',G);cloudSave()};
 
@@ -727,7 +726,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261128s11';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261128s7';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -806,7 +805,7 @@ function listen(ar,tr,box,onDone,label){
    const m=box.querySelector('#mt');if(m){m.style.width=pct+'%';m.style.background=col}};
   rec.onerror=e=>{failed=true;clearTimeout(guard);
    if(e.error==='language-not-supported'&&li<langs.length-1){li++;ui('Tap the mic and try again!',false);return}
-   if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){micBlocked=true;resumeAudio();levelCheck(box,onDone,lab)}else{errs++;li=(li+1)%langs.length;if(errs>=2){resumeAudio();levelCheck(box,onDone,lab)}else ui("I didn't hear you. Tap the mic and try again!",false)}};
+   if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){srDead=true;resumeAudio();levelCheck(box,onDone,lab)}else{errs++;li=(li+1)%langs.length;if(errs>=2){resumeAudio();levelCheck(box,onDone,lab)}else ui("I didn't hear you. Tap the mic and try again!",false)}};
   rec.onend=()=>{clearTimeout(guard);if(done)return;done=true;resumeAudio();
    if(!got&&!failed){errs++;li=(li+1)%langs.length;if(errs>=2)levelCheck(box,onDone,lab);else ui("I didn't hear you. Tap the mic and say it a bit louder!",false)}
    else{const m=$('mic');if(!got&&m)m.classList.remove('live')}};
@@ -817,8 +816,8 @@ function listen(ar,tr,box,onDone,label){
 // ---------- course map / unlock logic ----------
 const lvl=id=>COURSE.find(l=>l.id===id);
 function nodes(L){const out=[];L.units.forEach(u=>{(u.lessons||[]).forEach((ls,i)=>out.push({k:`${L.id}-${u.id}-${i+1}`,type:'lesson',u,ls,i}));if(u.lessons){if(u.lessons.some(l=>(l.talk||[]).length))out.push({k:`${L.id}-${u.id}-C`,type:'chat',u});out.push({k:`${L.id}-${u.id}-R`,type:'review',u});out.push({k:`${L.id}-${u.id}-T`,type:'test',u})}});return out}
-function levelOpen(L){if(L.soon)return false;if(L.id===1)return true;if(P&&P.level>=L.id)return true;const prev=lvl(L.id-1);return nodes(prev).every(n=>G.done[n.k])}
-function isUnlocked(L,n){const all=nodes(L),idx=all.findIndex(x=>x.k===n.k);if(idx===0)return levelOpen(L);if(G.unlocked[`${L.id}-${n.u.id}`]&&(n.type==='lesson'||nodes(L).filter(x=>x.u===n.u&&x.type==='lesson').every(x=>G.done[x.k])))return true;return !!G.done[all[idx-1].k]}
+function levelOpen(L){if(L.soon)return false;return true;if(L.id===1)return true;if(P&&P.level>=L.id)return true;const prev=lvl(L.id-1);return nodes(prev).every(n=>G.done[n.k])}
+function isUnlocked(L,n){return true;const all=nodes(L),idx=all.findIndex(x=>x.k===n.k);if(idx===0)return levelOpen(L);if(G.unlocked[`${L.id}-${n.u.id}`]&&(n.type==='lesson'||nodes(L).filter(x=>x.u===n.u&&x.type==='lesson').every(x=>G.done[x.k])))return true;return !!G.done[all[idx-1].k]}
 function currentNode(L){return nodes(L).find(n=>isUnlocked(L,n)&&!G.done[n.k])}
 function unitWords(u){return [...new Set(u.lessons.flatMap(l=>l.words))]}
 const learned=()=>Object.keys(G.w).filter(k=>W[k]);
@@ -841,7 +840,7 @@ function shell(inner){
 }
 function route(){if(!P)return setup(true);if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
 
-function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true};if((G.done[r]||G.done[t])&&!G.done[c]&&u.lessons&&u.lessons.some(l=>(l.talk||[]).length))G.done[c]={stars:1,pct:0,skipped:true};if(G.done[r]||G.done[t])(u.lessons||[]).forEach((l,i)=>{const k=`${L.id}-${u.id}-${i+1}`;if(!G.done[k])G.done[k]={stars:1,pct:0,skipped:true}})}))}
+function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){
  migrateR();const L=lvl(viewLevel);
  const hN=L.soon?[]:nodes(L),hD=hN.filter(n=>G.done[n.k]).length;
@@ -1026,7 +1025,7 @@ function exTeach(it){
  else{
  say('w_'+it.id);frame(guideHTML(`New word! <span class="note">(${esc(w.en)})</span>`,'happy',null,'w_'+it.id)+`<div class="word">${picHTML(w.pic)}<p class="big-ar ar">${w.ar}</p><p class="tr">${esc(w.tr)}</p><p class="en">${esc(w.en)}</p></div><div class="yourturn" id="yt"></div>`);}
  const yt=$('yt');
- const manual=()=>{let n=3;yt.innerHTML=`<div class="ring" id="rg">${n}</div><div class="note">Say <b>${esc(w.tr)}</b> out loud!</div>`;const iv=setInterval(()=>{n--;const r=$('rg');if(!r){clearInterval(iv);return}if(n>0)r.textContent=n;else{clearInterval(iv);yt.innerHTML='';G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};foot(true,'Nice! You said it! '+IC('star','in'))}},1000)};
+ const manual=()=>{yt.innerHTML=`<div class="note" style="text-align:center">Say <b>${esc(w.tr)}</b> out loud, then tap the button.</div>`;const o=$('foot');if(o)o.remove();const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn wide" id="did">I said it!</button>`;app.appendChild(f);$('did').onclick=()=>{G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};yt.innerHTML='';foot(true,'Nice! You said it! '+IC('star','in'))}};
  if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,yt,(res)=>{if(RUN.items[RUN.i]!==it||!$('yt'))return;G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};if(res===null)return manual();G.speak.n++;if(res){G.speak.ok++;questTick('say')}res?(sfx.ok(),react(true),foot(true,praise()+' Great speaking! '+IC('star','in'))):foot(null,'Good try! Keep going.')});
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>{G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};RUN.i++;step()};}
  else manual();
