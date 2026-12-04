@@ -24,7 +24,7 @@ button{font:inherit;border:0;border-radius:999px;padding:12px 18px;font-weight:7
 <li>Press ●, wait 2 seconds, then read the lines one after another with <b>about 2 seconds of silence</b> between lines. Say each line once. If you slip, wait and say it again – I'll pick the good one.</li>
 <li>If a phrase doesn't sound natural in your Lebanese, say it the way you would at home – just keep the underlined word.</li>
 <li>Lines marked "(girl)" are the girl form – say them exactly as written.</li>
-<li>Press ■, ▶ to listen, then <b>⬇ Save</b> and send the file(s) to Sami (WhatsApp is fine). Then tap the next part number.</li></ul></div>
+<li>Press ■, ▶ to listen, then <b>⬇ Save</b> – it uploads straight to Sami, nothing to send. Wait for “✓ Uploaded”, then tap the next part number.</li></ul></div>
 <div class="card"><div id="un" style="font-size:14px;color:#8592a6;margin-bottom:6px"></div><ol id="wl"></ol></div>
 <div class="card">
  <div class="time" id="tm">0:00</div><div class="meter"><i id="mt"></i></div>
@@ -61,9 +61,9 @@ async function start(){
 function stop(){live=false;clearInterval(tick);try{src.disconnect();proc.disconnect()}catch(e){}stream.getTracks().forEach(t=>t.stop());ctx.close();$('rb').classList.remove('live');$('rb').textContent='●';$('mt').style.width='0';
  let n=bufs.reduce((a,c)=>a+c.length,0);pcm=new Float32Array(n);let o=0;bufs.forEach(c=>{pcm.set(c,o);o+=c.length});wav=toWav(pcm,rate);
  const sg=countSegs(pcm,rate),want=B[bi].length;$('pl').disabled=$('dl').disabled=false;
- $('st').textContent=sg===want?`✓ Found all ${want} lines – press ▶ to listen, then ⬇ Save`:`⚠ Found ${sg} lines, expected ${want}. Leave clearer 2-second pauses and record again (or Save anyway).`}
+ $('st').textContent=sg===want?`✓ Found all ${want} lines – press ▶ to listen, then ⬇ Save (uploads)`:`⚠ Found ${sg} lines, expected ${want}. Leave clearer 2-second pauses and record again (or Save anyway).`}
 $('rb').onclick=()=>live?stop():start();
 $('pl').onclick=()=>{if(audio)audio.pause();audio=new Audio(URL.createObjectURL(wav));audio.play()};
-$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(wav);a.download='zena-part-'+String(bi+1).padStart(2,'0')+'.wav';document.body.appendChild(a);a.click();a.remove();saved.add(bi+1);lsAdd(bi+1);render();$('st').textContent='✓ Saved to your phone – send the file to Sami, then tap the next part number above'};
+$('dl').onclick=async()=>{const b=$('dl');b.disabled=true;$('st').textContent='Uploading…';const part=bi+1;try{const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/functions/v1/female-upload',{method:'POST',headers:{'x-key':'zena-fem-2026','x-part':String(part),'content-type':'audio/wav'},body:wav});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));saved.add(part);lsAdd(part);render();$('st').textContent='✓ Uploaded – Sami has it. Tap the next part number above.'}catch(e){const a=document.createElement('a');a.href=URL.createObjectURL(wav);a.download='zena-part-'+String(part).padStart(2,'0')+'.wav';document.body.appendChild(a);a.click();a.remove();$('st').textContent='⚠ Upload failed ('+e.message+'). The file was saved to your phone instead – please send it to Sami. You can also try Save again.'}b.disabled=false};
 render();
 </script></body></html>
