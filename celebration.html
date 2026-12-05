@@ -14,7 +14,7 @@
 @keyframes ppJump{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-34px) rotate(4deg)}}
 @keyframes ppFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
 </style></head>
-<body><button id="go">Show celebration again</button><script>const AV='pp2';const sfx={done(){}};function perfectParty(next){
+<body><button id="go">Show celebration again</button><script>const AV='pp3';const sfx={done(){}};function perfectParty(next){
  const o=document.createElement('div');o.className='pparty';
  o.innerHTML=`<div class="pp-t">PERFECT!</div><div class="pp-row">${['zena','karim','bisseh'].map((n,i)=>`<img class="pp-c pp-${i}" src="${n==='karim'?'karim_cheer2':n+'_cheer'}.webp?v=${AV}" data-a="${n==='karim'?'karim_cheer2':n+'_cheer'}.webp" data-b="${n}_happy.webp" alt="">`).join('')}</div><div class="pp-cf"></div><div class="pp-tap">Tap to continue</div>`;
  document.body.appendChild(o);
