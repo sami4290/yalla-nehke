@@ -1,10 +1,10 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check clips</title>
 <style>body{font-family:system-ui,sans-serif;background:#FFF6E5;margin:0;padding:24px;color:#1d2b4f}button{display:block;width:100%;font-size:19px;padding:16px;margin:14px 0;border:0;border-radius:14px;background:#1CC5B7;color:#fff;font-weight:700;text-align:left}small{display:block;font-weight:400;opacity:.9;margin-top:4px}#st{opacity:.7}</style></head>
 <body><h2>Tap to listen</h2><p id="st">Loading…</p>
-<button data-k="1_6_3_2">Karim: “Here's your [blanket]. All cosy!”<small>Bedtime story</small></button>
+<button data-k="1_6_3_2">Karim: “Here's your [blanket].”<small>Bedtime story</small></button>
 <button data-k="1_3_4_2">Zena: “Saḥtein! Thank you, Teta!”<small>Breakfast story</small></button>
 <script>
-const X={"1_6_3_2":[108.398,1.939],"1_3_4_2":[11.313,1.722]};
+const X={"1_6_3_2":[108.398,1.2],"1_3_4_2":[11.313,1.722]};
 const URL_='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/story2v4.mp3?v=pp7';
 let ac,buf,src;const st=document.getElementById('st');
 const load=fetch(URL_).then(r=>r.arrayBuffer()).then(b=>{st.textContent='Ready';return b});
