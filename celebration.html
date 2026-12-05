@@ -14,9 +14,9 @@
 @keyframes ppJump{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-34px) rotate(4deg)}}
 @keyframes ppFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}
 </style></head>
-<body><button id="go">Show celebration again</button><script>const AV='pp1';const sfx={done(){}};function perfectParty(next){
+<body><button id="go">Show celebration again</button><script>const AV='pp2';const sfx={done(){}};function perfectParty(next){
  const o=document.createElement('div');o.className='pparty';
- o.innerHTML=`<div class="pp-t">PERFECT!</div><div class="pp-row">${['zena','karim','bisseh'].map((n,i)=>`<img class="pp-c pp-${i}" src="${n}_cheer.webp?v=${AV}" data-a="${n}_cheer.webp" data-b="${n}_happy.webp" alt="">`).join('')}</div><div class="pp-cf"></div><div class="pp-tap">Tap to continue</div>`;
+ o.innerHTML=`<div class="pp-t">PERFECT!</div><div class="pp-row">${['zena','karim','bisseh'].map((n,i)=>`<img class="pp-c pp-${i}" src="${n==='karim'?'karim_cheer2':n+'_cheer'}.webp?v=${AV}" data-a="${n==='karim'?'karim_cheer2':n+'_cheer'}.webp" data-b="${n}_happy.webp" alt="">`).join('')}</div><div class="pp-cf"></div><div class="pp-tap">Tap to continue</div>`;
  document.body.appendChild(o);
  const cf=o.querySelector('.pp-cf'),cols=['#FFC83D','#1CC5B7','#FF6FA9','#4CB5F5','#8C5CF5','#FF8A3D'];
  for(let i=0;i<180;i++){const b=document.createElement('i');b.style.left=Math.random()*100+'%';b.style.background=cols[i%6];b.style.width=b.style.height=(6+Math.random()*8)+'px';if(i%3===0)b.style.borderRadius='50%';b.style.animationDelay=Math.random()*3+'s';b.style.animationDuration=2.2+Math.random()*1.8+'s';cf.appendChild(b)}
