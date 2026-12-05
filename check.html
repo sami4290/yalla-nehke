@@ -5,13 +5,13 @@
 <button data-k="1_6_3_2">Karim: “Here's your [blanket].”<small>Bedtime story – “All cosy” removed</small></button>
 <button data-k="2_1_1_2">Karim: “Yalla, hurry up!”<small>School story – silence at end removed</small></button>
 <script>
-const X={"2_1_5_2": [52.891, 2.531], "1_6_3_2": [112.838, 1.048], "2_1_1_2": [136.49, 1.146]};
-const URL_='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/story2v7.mp3?v=pq3';
+const X={"2_1_5_2": [52.891, 0.19, 53.081, 2.341], "1_6_3_2": [112.838, 1.048], "2_1_1_2": [136.49, 1.146]};
+const URL_='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/story2v7.mp3?v=pq4';
 let ac,buf,src;const st=document.getElementById('st');
 const load=fetch(URL_).then(r=>r.arrayBuffer()).then(b=>{st.textContent='Ready';return b});
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
  if(!buf){st.textContent='Loading…';buf=await new Promise(async(ok,no)=>ac.decodeAudioData((await load).slice(0),ok,no));st.textContent='Ready'}
  if(src)try{src.stop()}catch(e){}
- const [o,d]=X[b.dataset.k];src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start(0,o,d+0.05)});
+ const v=X[b.dataset.k];let t=ac.currentTime+.02;for(let q=0;q<v.length;q+=2){src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start(t,v[q],v[q+1]);t+=v[q+1]+.03+(q+2<v.length?.1:0)}});
 </script></body></html>
