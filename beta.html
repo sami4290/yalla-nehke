@@ -657,6 +657,9 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 .cpics img{width:150px;height:150px;object-fit:contain}
 .cpics.many img{width:70px;height:70px}
 .cpics .swatch{width:110px;height:110px;border-radius:50%;border:4px solid var(--line);display:block}
+.kchips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.kchip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:86px;padding:10px 12px;background:#fff;border:3px solid var(--line);border-radius:18px;font:inherit;color:var(--navy);cursor:pointer}.kchip.on{border-color:var(--purple);background:var(--purple-l)}.kchip.add{border-style:dashed}.kchip .kplus{width:44px;height:44px;margin:0;font-size:26px;line-height:44px;display:grid;place-items:center}
+.grid2.g3{grid-template-columns:repeat(3,1fr)}
+.pfold{margin-top:14px}.pfold>summary,.lset>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}.pfold>summary{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--sh-1)}.pfold>summary::after,.lset>summary::after{content:'▾';float:right}.pfold[open]>summary::after,.lset[open]>summary::after{content:'▴'}.lset{margin-top:12px}.lset>summary{padding:8px 0}
 </style>
 </head>
 <body>
@@ -1251,14 +1254,16 @@ async function leagueCard(el){if(!el)return;if(G.league&&G.league.off){el.innerH
  el.innerHTML=`<div class="league"><div class="lh"><b>${IC('rewards','in')} Family league</b><span class="note">This week · new race every Monday</span></div>
  ${list.map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${med[i]||i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}${r.me?' (you)':''}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
  ${feed.length?`<div class="lfeed">${feed.map(r=>`<div>${IC('star','in')} <b>${esc(r.nick)}</b> ${esc(r.last)} <small>${ago(r.updated_at)}</small></div>`).join('')}</div>`:''}</div>`}
+function leagueRows(rows){const wk=weekId();return rows.map(r=>({...r,x:r.wk===wk?r.wk_xp:0})).sort((a,b)=>b.x-a.x).map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${i<3?`<i class="mdl m${i+1}">${i+1}</i>`:i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
 async function leagueParentHTML(){
- if(!ACC.user)return `<p class="note" style="margin:0">Sign in to a parent account (below) to start a private family league for your children and cousins.</p>`;
+ if(!ACC.user)return `<p class="note" style="margin:0">Sign in to a parent account (above) to start a private family league for your children and cousins.</p>`;
  const rows=await leagueBoard(),code=rows&&rows.length?rows[0].code:null;
- return code?`<p class="note" style="margin:0 0 8px">Family code: <b class="lcode">${esc(code)}</b><br>Share it with family. They enter it in their own Parents tab. Children only see each other's nickname, guide and weekly stars. There is no chat.</p>
- <label for="lnk">${esc(P.name)}'s nickname</label><input id="lnk" maxlength="16" value="${esc((G.league&&G.league.nick)||P.name)}"><div style="height:8px"></div>
+ return code?`${leagueRows(rows)}<p class="note" style="margin:10px 0 0">Family code: <b class="lcode">${esc(code)}</b></p>
+ <details class="lset"><summary>League settings</summary><p class="note">Share the code with family. They enter it in their own Parents tab. Children only see each other's nickname, guide and weekly stars. There is no chat.</p>
+ <label for="lnk">${esc(P.name)}'s nickname</label><input type="text" id="lnk" maxlength="16" value="${esc((G.league&&G.league.nick)||P.name)}"><div style="height:8px"></div>
  <button class="btn ghost wide" id="lsave">Save nickname</button><div style="height:8px"></div>
  <button class="btn ghost wide" id="ltog">League on the child's screen: ${G.league&&G.league.off?'Off':'On'}</button><div style="height:8px"></div>
- <button class="btn ghost wide" id="lleave" style="color:var(--red)">Leave the league</button>`
+ <button class="btn ghost wide" id="lleave" style="color:var(--red)">Leave the league</button></details>`
  :`<p class="note" style="margin:0 0 10px">A friendly weekly star race just for your family. Nicknames only, no chat, resets every Monday.</p>
  <button class="btn wide" id="lnew">Start a family league</button><div style="height:10px"></div>
  <label for="ljc">Or join with a family code</label><input id="ljc" maxlength="6" placeholder="e.g. K7M2QX" style="text-transform:uppercase"><p class="err" id="lje"></p><button class="btn ghost wide" id="ljoin">Join</button>`}
@@ -1296,25 +1301,41 @@ let parentOK=false;
 function parentGate(next){if(parentOK)return next();const a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*5);
  shell(`<h1>Grown-ups only ${IC('parents','h')}</h1><p class="sub">Answer to open the parent area.</p><div class="card"><label for="pg">What is ${a} × ${b}?</label><input type="number" id="pg" inputmode="numeric"><p class="err" id="pe"></p><button class="btn wide" id="pgo">Open</button></div>`);
  $('pg').oninput=()=>$('pe').textContent='';$('pgo').onclick=()=>{if(+$('pg').value===a*b){parentOK=true;next()}else{$('pe').textContent='That’s not right. Try again.'}}}
+function kidChips(){
+ const av=c=>`<span class="kav sm" style="background-image:url(${(ASSETS[c]||ASSETS.zena).portrait})"></span>`;
+ const list=ACC.user&&ACC.kids.length?ACC.kids.map(r=>r.id===ACC.child?{id:r.id,p:P}:{id:r.id,p:r.profile||{}}):[{id:ACC.child,p:P}];
+ if(ACC.user&&!list.some(k=>k.id===ACC.child))list.push({id:ACC.child,p:P});
+ return `<div class="kchips">${list.map(k=>`<button class="kchip ${k.id===ACC.child?'on':''}" data-kid="${esc(k.id||'')}">${av(k.p.char)}<b>${esc(k.p.name||'Child')}</b></button>`).join('')}${ACC.user?`<button class="kchip add" id="kadd2"><span class="kplus">＋</span><b>Add</b></button>`:''}</div>`}
+async function switchKid(id){
+ if(!id||id===ACC.child)return;
+ try{await cloudPush();const r=await SB.from('children').select('*').order('created_at');if(r.error)throw r.error;ACC.kids=r.data;const row=r.data.find(x=>x.id===id);if(!row)throw 0;useChild(row);parentOK=true;tab='parents';route()}catch(e){toast('No connection. Try again.')}}
+async function bindKids(){
+ const bind=()=>{const el=$('kidbox');if(!el)return;el.innerHTML=kidChips();el.querySelectorAll('[data-kid]').forEach(b=>b.onclick=()=>{sfx.tap();switchKid(b.dataset.kid)});const a=$('kadd2');if(a)a.onclick=async()=>{sfx.tap();await cloudPush();newChild()}};
+ bind();
+ if(ACC.user&&SB){try{const r=await SB.from('children').select('*').order('created_at');if(!r.error){ACC.kids=r.data;bind()}}catch(e){}}}
 function parentScreen(){
  const ws=learned(),acc=G.acc.n?Math.round(G.acc.ok/G.acc.n*100):0,spk=G.speak.n?Math.round(G.speak.ok/G.speak.n*100):null;
  const weak=ws.filter(k=>G.w[k].bad>G.w[k].ok||G.w[k].s===0).slice(0,12);
  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();return {l:'SMTWTFS'[d.getDay()],x:G.daily[k]||0}});const mx=Math.max(20,...days.map(d=>d.x));
- shell(`<h1>Parent dashboard</h1><p class="sub">${esc(P.name)} · ${boy()?'boy':'girl'} · guide: ${CH().name}</p>
- <div class="grid2"><div class="kpi"><b>${ws.length}</b><span>words learned</span></div><div class="kpi"><b>${Object.keys(G.done).filter(k=>!G.done[k].skipped).length}</b><span>islands completed</span></div>
- <div class="kpi"><b>${acc}%</b><span>answers correct</span></div><div class="kpi"><b>${spk===null?'–':spk+'%'}</b><span>speaking checks passed (70%+)</span></div>
- <div class="kpi"><b>${IC('flame','in')} ${G.streak.n}</b><span>day streak</span></div><div class="kpi"><b>${G.xp}</b><span>total XP</span></div></div>
- <h3 style="margin-top:16px">Last 7 days (XP)</h3><div class="card" style="display:flex;align-items:flex-end;gap:8px;height:120px">${days.map(d=>`<div style="flex:1;text-align:center"><div style="height:${Math.round(d.x/mx*70)}px;background:var(--teal);border-radius:6px 6px 0 0;min-height:3px"></div><small class="note">${d.l}</small></div>`).join('')}</div>
- ${COURSE.filter(l=>!l.soon).map(L=>`<h3 style="margin-top:16px">Unit progress · Level ${L.id}</h3>`+L.units.map(u=>{const ns=nodes(L).filter(n=>n.u===u),d=ns.filter(n=>G.done[n.k]).length;return `<div class="prow"><span style="width:130px">${UI(L,u,'in')} ${esc(u.title)}</span><div class="pb"><i style="width:${Math.round(d/ns.length*100)}%"></i></div><b>${G.tests[`${L.id}-${u.id}-T`]!=null?G.tests[`${L.id}-${u.id}-T`]+'%':'–'}</b></div>`}).join('')).join('')}<p class="note">The % on the right is the best unit-test score (70% passes).</p>
- <h3 style="margin-top:16px">Words to practise</h3><div>${weak.length?weak.map(k=>`<span class="pill">${esc(word(k).tr)} · ${esc(word(k).en)}</span>`).join(''):'<span class="note">None yet</span>'}</div>
- <h3 style="margin-top:20px">Settings</h3><div class="card">
+ shell(`<h1>Parents</h1>
+ <h3 style="margin-top:14px">Who's learning</h3><div id="kidbox"></div>
+ ${ACC.user?'':`<button class="btn wide" id="acct">Sign in to add more children</button>`}
+ <h3 style="margin-top:20px">Family league</h3><div class="card" id="lgbox"><p class="note">Loading…</p></div>
+ <h3 style="margin-top:20px">${esc(P.name)}'s progress</h3>
+ <div class="grid2 g3"><div class="kpi"><b>${ws.length}</b><span>words learned</span></div><div class="kpi"><b>${IC('flame','in')} ${G.streak.n}</b><span>day streak</span></div><div class="kpi"><b>${acc}%</b><span>answers correct</span></div></div>
+ <details class="pfold"><summary>More detail</summary>
+ <div class="grid2" style="margin-top:12px"><div class="kpi"><b>${Object.keys(G.done).filter(k=>!G.done[k].skipped).length}</b><span>islands completed</span></div><div class="kpi"><b>${spk===null?'–':spk+'%'}</b><span>speaking checks passed</span></div></div>
+ <h3 style="margin-top:14px">Last 7 days (XP)</h3><div class="card" style="display:flex;align-items:flex-end;gap:8px;height:120px">${days.map(d=>`<div style="flex:1;text-align:center"><div style="height:${Math.round(d.x/mx*70)}px;background:var(--teal);border-radius:6px 6px 0 0;min-height:3px"></div><small class="note">${d.l}</small></div>`).join('')}</div>
+ <h3 style="margin-top:14px">Words to practise</h3><div>${weak.length?weak.map(k=>`<span class="pill">${esc(word(k).tr)} · ${esc(word(k).en)}</span>`).join(''):'<span class="note">None yet</span>'}</div>
+ ${COURSE.filter(l=>!l.soon).map(L=>`<h3 style="margin-top:14px">Unit progress · Level ${L.id}</h3>`+L.units.map(u=>{const ns=nodes(L).filter(n=>n.u===u),d=ns.filter(n=>G.done[n.k]).length;return `<div class="prow"><span style="width:130px">${UI(L,u,'in')} ${esc(u.title)}</span><div class="pb"><i style="width:${Math.round(d/ns.length*100)}%"></i></div><b>${G.tests[`${L.id}-${u.id}-T`]!=null?G.tests[`${L.id}-${u.id}-T`]+'%':'–'}</b></div>`}).join('')).join('')}<p class="note">The % on the right is the best unit-test score (70% passes).</p>
+ </details>
+ <details class="pfold"><summary>Settings and account</summary><div class="card acct" style="margin-top:12px">
  <button class="btn ghost wide" id="edit">Edit name, boy/girl, level</button><div style="height:10px"></div>
  <button class="btn ghost wide" id="snd">Sound effects: ${G.sound?'On':'Off'}</button><div style="height:10px"></div>
- <button class="btn ghost wide" id="rst" style="color:var(--red)">Reset all progress</button></div>
- <h3 style="margin-top:20px">Family league</h3><div class="card" id="lgbox"><p class="note">Loading…</p></div>
- <h3 style="margin-top:20px">Account</h3><div class="card acct">${ACC.user?`<p class="note" style="margin:0 0 10px">Signed in as <b>${esc(ACC.user.email||'')}</b>. Progress is saved online, so ${esc(P.name)} can continue on any device.</p><button class="btn ghost wide" id="swc">${IC('parents','in')} Switch or add a child</button><div style="height:10px"></div><button class="btn ghost wide" id="out">Sign out</button>`:`<p class="note" style="margin:0 0 10px">Progress is saved on this device only. Create a free parent account to keep it safe and continue on any device.</p><button class="btn wide" id="acct">Sign in or create an account</button>`}</div>
- <p class="note" style="margin-top:12px">Privacy: progress is saved on this device${ACC.user?' and in your Yalla Nehke parent account':' only'}. The speaking check uses the browser's speech service (Google or Apple); no recordings are kept by this app.</p>`);
- $('edit').onclick=()=>setup(false);acctButtons();bindLeagueParent();$('snd').onclick=()=>{G.sound=!G.sound;save();parentScreen()};
+ <button class="btn ghost wide" id="rst" style="color:var(--red)">Reset all progress</button>
+ ${ACC.user?`<p class="note" style="margin:14px 0 10px">Signed in as <b>${esc(ACC.user.email||'')}</b></p><button class="btn ghost wide" id="out">Sign out</button>`:''}</div>
+ <p class="note" style="margin-top:12px">Privacy: progress is saved on this device${ACC.user?' and in your Yalla Nehke parent account':' only'}. The speaking check uses the browser's speech service (Google or Apple); no recordings are kept by this app.</p></details>`);
+ $('edit').onclick=()=>setup(false);acctButtons();bindKids();bindLeagueParent();$('snd').onclick=()=>{G.sound=!G.sound;save();$('snd').textContent='Sound effects: '+(G.sound?'On':'Off')};
  $('rst').onclick=()=>sheet(`<h2>Reset everything?</h2><p class="sub">All XP, streaks, stickers and word progress for ${esc(P.name)} will be deleted. This can't be undone.</p><button class="btn wide" id="ry" style="background:var(--red);box-shadow:0 5px 0 #B5363A">Yes, reset</button><div style="height:10px"></div><button class="btn ghost wide" id="rn">Cancel</button>`,()=>{$('ry').onclick=()=>{G=fresh();save();closeSheet();parentScreen()};$('rn').onclick=closeSheet});
 }
 const LEVELS=[{n:'Beginner',d:'No Arabic yet'},{n:'Elementary',d:'Knows some words'},{n:'Intermediate',d:'Understands simple speech'},{n:'Confident',d:'Understands well'}];
