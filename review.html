@@ -45,8 +45,8 @@ async function playParts(parts){stop();const c=actx();let t=c.currentTime+.05;fo
  let h='',n=0;
  st.scenes.forEach((sc,si)=>{h+=`<div class="scene"><div class="sn">Scene ${si+1}</div>`+(sc.clip?`<video src="story/${sc.img}.mp4" poster="story/${sc.img}.webp" muted playsinline controls></video>`:`<img src="story/${sc.img}.webp" onerror="this.style.display='none'">`);
   sc.lines.forEach((l,li)=>{n++;const lid=`${L}_${u}_${si}_${li}`;let txt,parts;
-   if(l.me){txt=`<b>${esc(l.tr)}</b> – “${esc(l.en)}”`;parts=l.keys.map(k=>{const e=idx[V[l.s]][k];return e?[(e[0].startsWith('sv')?SB+'/storage/v1/object/public/voicework/vc/':'audio/')+V[l.s]+'_'+e[0]+'.mp3?v='+AV,e[1],e[2]]:null}).filter(Boolean)}
-   else{txt=l.seg.map(g=>g.startsWith('st2:')?esc(T[g.slice(4)]||''):`<b>${esc(word(g))}</b>`).join(' ');parts=O[lid]?[[SB+'/storage/v1/object/public/voicework/vc/'+O[lid][0]+'?v='+AV,0,O[lid][1]]]:(X[lid]?[[sprite,X[lid][0],X[lid][1]]]:[])}
+   if(l.me){txt=`<b>${esc(l.tr)}</b> – “${esc(l.en)}”`;parts=X[lid]?[[sprite,X[lid][0],X[lid][1]]]:l.keys.map(k=>{const e=idx[V[l.s]][k];return e?[(e[0].startsWith('sv')?SB+'/storage/v1/object/public/voicework/vc/':'audio/')+V[l.s]+'_'+e[0]+'.mp3?v='+AV,e[1],e[2]]:null}).filter(Boolean)}
+   else{txt=l.d?l.d:l.seg.map(g=>g.startsWith('st2:')?esc(T[g.slice(4)]||''):`<b>${esc(word(g))}</b>`).join(' ');parts=O[lid]?[[SB+'/storage/v1/object/public/voicework/vc/'+O[lid][0]+'?v='+AV,0,O[lid][1]]]:(X[lid]?[[sprite,X[lid][0],X[lid][1]]]:[])}
    const who=l.me?`<span class="c">Child’s turn</span> (then ${N[l.s]} says it)`:`<span class="${l.s}">${N[l.s]}</span>`;
    h+=`<div class="line" data-lid="${lid}" data-n="${n}"><div class="who">${n}. ${who}</div><div class="txt">${txt}</div><button class="play" data-p='${esc(JSON.stringify(parts))}'>▶ Play</button><textarea placeholder="Comment on this line (optional)"></textarea><button class="save">Save</button><span class="ok"></span></div>`})
   h+='</div>'});
