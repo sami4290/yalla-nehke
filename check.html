@@ -1,14 +1,19 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check clips</title>
-<style>body{font-family:system-ui,sans-serif;background:#FFF6E5;margin:0;padding:24px;color:#1d2b4f}button{display:block;width:100%;font-size:19px;padding:16px;margin:14px 0;border:0;border-radius:14px;background:#1CC5B7;color:#fff;font-weight:700;text-align:left}small{display:block;font-weight:400;opacity:.9;margin-top:4px}#st{opacity:.7}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#FFF6E5;margin:0;padding:24px;color:#1d2b4f}button[data-a]{background:#8C5CF5}button{display:block;width:100%;font-size:19px;padding:16px;margin:14px 0;border:0;border-radius:14px;background:#1CC5B7;color:#fff;font-weight:700;text-align:left}small{display:block;font-weight:400;opacity:.9;margin-top:4px}#st{opacity:.7}</style></head>
 <body><h2>Tap to listen</h2><p id="st">Loading…</p>
 <button data-k="1_6_3_2">Karim: “Here's your [blanket].”<small>Bedtime story</small></button>
 <button data-k="1_3_4_2">Zena: “Saḥtein! Thank you, Teta!”<small>Breakfast story</small></button>
+<h2 style="margin-top:28px">Test: one-take lines</h2><p style="opacity:.7">Each pair: now in the app, then the new one-take version (Karim's English voice, not yet matched to Karim).</p>
+<button data-k="1_6_1_1">NOW: “Zena, pass me the ṣābūne”</button><button data-a="audio/ipa_sabune.mp3">ONE TAKE: “Zena, pass me the ṣābūne”</button>
+<button data-k="2_7_0_0">NOW: “It's match day! Yalla, to the malʿab”</button><button data-a="audio/ipa_malaab.mp3">ONE TAKE: “It's match day! Yalla, to the malʿab”</button>
+<button data-k="2_1_0_0">NOW: “Zena! Wake up, we're late for madrase”</button><button data-a="audio/ipa_madrase.mp3">ONE TAKE: “Zena! Wake up, we're late for madrase”</button>
 <script>
-const X={"1_6_3_2":[103.5,1.152],"1_3_4_2":[10.871,1.596]};
+const X={"1_6_3_2":[103.5,1.152],"1_3_4_2":[10.871,1.596],"1_6_1_1":[96.648,1.829],"2_7_0_0":[155.032,2.342],"2_1_0_0":[119.87,2.555]};let au;
 const URL_='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/story2v5.mp3?v=pp9';
 let ac,buf,src;const st=document.getElementById('st');
 const load=fetch(URL_).then(r=>r.arrayBuffer()).then(b=>{st.textContent='Ready';return b});
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+ if(b.dataset.a){if(src)try{src.stop()}catch(e){}if(au)au.pause();au=new Audio(b.dataset.a+'?v=1');au.play();return}if(au)au.pause();
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
  if(!buf){st.textContent='Loading…';buf=await new Promise(async(ok,no)=>ac.decodeAudioData((await load).slice(0),ok,no));st.textContent='Ready'}
  if(src)try{src.stop()}catch(e){}
