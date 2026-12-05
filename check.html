@@ -1,19 +1,15 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Check clips</title>
-<style>body{font-family:system-ui,sans-serif;background:#FFF6E5;margin:0;padding:24px;color:#1d2b4f}button[data-a]{background:#8C5CF5}button{display:block;width:100%;font-size:19px;padding:16px;margin:14px 0;border:0;border-radius:14px;background:#1CC5B7;color:#fff;font-weight:700;text-align:left}small{display:block;font-weight:400;opacity:.9;margin-top:4px}#st{opacity:.7}</style></head>
+<style>body{font-family:system-ui,sans-serif;background:#FFF6E5;margin:0;padding:24px;color:#1d2b4f}button{display:block;width:100%;font-size:19px;padding:16px;margin:14px 0;border:0;border-radius:14px;background:#1CC5B7;color:#fff;font-weight:700;text-align:left}small{display:block;font-weight:400;opacity:.9;margin-top:4px}#st{opacity:.7}</style></head>
 <body><h2>Tap to listen</h2><p id="st">Loading…</p>
-<button data-k="1_6_3_2">Karim: “Here's your [blanket].”<small>Bedtime story</small></button>
-<button data-k="1_3_4_2">Zena: “Saḥtein! Thank you, Teta!”<small>Breakfast story</small></button>
-<h2 style="margin-top:28px">Test: smoothed joins</h2><p style="opacity:.7">Each pair: now in the app (teal), then the smoothed version (purple). Same Karim voice, your Arabic words kept.</p>
-<button data-k="1_6_1_1">NOW: “Zena, pass me the ṣābūne”</button><button data-a="https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/f5b_1_6_1_1.mp3">SMOOTHED (no gap): “Zena, pass me the ṣābūne”</button>
-<button data-k="2_7_0_0">NOW: “It's match day! Yalla, to the malʿab”</button><button data-a="https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/f5b_2_7_0_0.mp3">SMOOTHED (no gap): “It's match day! Yalla, to the malʿab”</button>
-<button data-k="2_1_0_0">NOW: “Zena! Wake up, we're late for madrase”</button><button data-a="https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/f5b_2_1_0_0.mp3">SMOOTHED (no gap): “Zena! Wake up, we're late for madrase”</button>
+<button data-k="2_1_5_2">Zena: “And me? [Arabic word] What a day!”<small>School story – lowest speech check</small></button>
+<button data-k="1_6_3_2">Karim: “Here's your [blanket].”<small>Bedtime story – “All cosy” removed</small></button>
+<button data-k="2_1_1_2">Karim: “Yalla, hurry up!”<small>School story – silence at end removed</small></button>
 <script>
-const X={"1_6_3_2":[99.513,1.08],"1_3_4_2":[10.557,1.592],"1_6_1_1":[92.703,1.762],"2_7_0_0":[151.596,2.206],"2_1_0_0":[115.917,2.434]};let au;
+const X={"2_1_5_2":[47.2,1.788],"1_6_3_2":[99.513,1.08],"2_1_1_2":[120.809,1.0]};
 const URL_='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/story2v6.mp3?v=pq1';
 let ac,buf,src;const st=document.getElementById('st');
 const load=fetch(URL_).then(r=>r.arrayBuffer()).then(b=>{st.textContent='Ready';return b});
 document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
- if(b.dataset.a){if(src)try{src.stop()}catch(e){}if(au)au.pause();au=new Audio(b.dataset.a+'?v=1');au.play();return}if(au)au.pause();
  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
  if(!buf){st.textContent='Loading…';buf=await new Promise(async(ok,no)=>ac.decodeAudioData((await load).slice(0),ok,no));st.textContent='Ready'}
  if(src)try{src.stop()}catch(e){}
