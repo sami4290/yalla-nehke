@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teen Karim samples</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:14px;background:#fffaf2;color:#222}
+h1{font-size:20px}h2{font-size:16px;margin:22px 0 6px;color:#b4531a}.r{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0002}
+.r b{flex:1;font-size:14px}button{font-size:15px;padding:8px 14px;border:0;border-radius:8px;background:#2a7de1;color:#fff}
+textarea{width:100%;box-sizing:border-box;font-size:15px;padding:8px;border-radius:8px;border:1px solid #ccc;margin-top:14px}#ok{color:green}</style></head><body>
+<h1>Teen Karim – samples</h1><p>Tap ▶ to compare. Pick a version and comment at the bottom.</p><div id="L"></div>
+<textarea id="c" rows="4" placeholder="Which version? Any notes…"></textarea><button onclick="save()">Save</button> <span id="ok"></span>
+<script>
+const SB='https://uadeadufficsfsjirabz.supabase.co',KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4',B=SB+'/storage/v1/object/public/voicework/vc/teen_';
+const LINES=[['2_1_0_0',"Zena! Wake up, we're late for madrase"],['2_1_1_0','Here it is! Did you pack your kteb'],['2_7_3_0',"Let's go swimming! Jump in, Zena!"]];
+const V=['Current Karim','1 · Light teen (+2)','2 · Stronger teen (+3)','3 · Converter, teen reference (+3)','4 · Converter, teen reference (+4)'];
+let au=new Audio(),h='';
+for(const[l,t]of LINES){h+=`<h2>${t}</h2>`;V.forEach((n,i)=>h+=`<div class="r"><b>${n}</b><button onclick="p('${l}_${i}')">▶</button></div>`)}
+document.getElementById('L').innerHTML=h;
+function p(n){au.pause();au=new Audio(B+n+'.mp3?v=1');au.play()}
+async function save(){const c=document.getElementById('c').value.trim();if(!c)return;
+const r=await fetch(SB+'/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:'Sami',comment:c.slice(0,2000),lesson:'teen karim',step:0,item_type:'teen_karim',item:{page:'teen-karim'},screen_text:'',page:location.href.slice(0,300)})});
+document.getElementById('ok').textContent=r.ok?'Saved ✓':'Error '+r.status}
+</script></body></html>
