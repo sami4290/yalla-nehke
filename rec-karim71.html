@@ -67,6 +67,6 @@ $('flt').onchange=()=>{vis();cur=0;render()};
 $('go').onchange=()=>{$('flt').value='all';vis();const i=D.findIndex(r=>r[0]===+$('go').value);if(i>=0){cur=i;render()}};
 (async()=>{const {data:{session}}=await SB.auth.getSession();
  if(!session){$('cnt').textContent='';$('main').innerHTML=`<div class="gate"><h2>Sign in first</h2><p>Open the <a href="beta.html">Yalla Nehke app</a> on this device, sign in with your parent account, then come back to this page.</p></div>`;return}
- user=session.user;const {data,error}=await SB.from('voice_recs').select('line_id').eq('voice',VOICE).limit(5000);if(!error)data.forEach(x=>done.add(x.line_id));
+ user=session.user;const {data,error}=await SB.from('voice_recs').select('line_id').eq('voice',VOICE).limit(5000);const DK=new Set(D.map(r=>r[1]));if(!error)data.forEach(x=>{if(DK.has(x.line_id))done.add(x.line_id)});
  vis();cur=Math.max(0,view.findIndex(r=>!done.has(r[1])));counts();render()})();
 </script></body></html>
