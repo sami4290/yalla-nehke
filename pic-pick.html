@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick new pictures</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:12px;color:#123;background:#f6f8fb;max-width:720px;margin:auto}h2{font-size:18px;margin:18px 0 6px}.r{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.o{background:#fff;border:3px solid #dde;border-radius:12px;padding:4px;text-align:center;font-size:14px;cursor:pointer}.o img{width:100%;border-radius:8px}.o.on{border-color:#1cc5b7;background:#e6fbf8}.o.old{opacity:.8}button{font-size:17px;padding:12px 18px;border-radius:12px;border:0;background:#ff8a1a;color:#fff;font-weight:700;width:100%;margin:18px 0 6px}textarea{width:100%;box-sizing:border-box;padding:10px;font-size:15px;border-radius:10px;border:2px solid #cde;min-height:60px;margin-top:14px}#msg{font-weight:700}</style></head><body>
+<h1 style="font-size:21px">Pick the new pictures</h1><p>Tap the best picture for each word (first one = current picture, for comparison). Tap again to unselect if none are good. Then tap Save.</p>
+<div id="L"></div><textarea id="cm" placeholder="Comment (optional)"></textarea><button id="save">Save</button><p id="msg"></p>
+<script>
+const KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4';
+const D=[['kaake','kaʿke – sesame bread'],['sabahnour','ṣabāḥ el-nūr – good morning (reply)'],['banadura','banadūra – tomato'],['berid','bárid – cold'],['byujaani','youjaʿneh – it hurts'],['dou','dūʾ – taste!'],['hkeye','ʾoṣṣa – story']];
+const P={};const L=document.getElementById('L');
+D.forEach(([k,t])=>{const h=document.createElement('h2');h.textContent=t;L.appendChild(h);const r=document.createElement('div');r.className='r';
+ r.innerHTML='<div class="o old"><img src="pics/'+k+'.webp?v=o"><div>now</div></div>'+[1,2,3].map(n=>'<div class="o" data-n="'+n+'"><img src="pics-new/'+k+'_'+n+'.webp"><div>option '+n+'</div></div>').join('');
+ r.querySelectorAll('.o[data-n]').forEach(o=>o.onclick=()=>{const was=o.classList.contains('on');r.querySelectorAll('.o').forEach(x=>x.classList.remove('on'));if(!was){o.classList.add('on');P[k]=o.dataset.n}else delete P[k]});L.appendChild(r)});
+document.getElementById('save').onclick=async()=>{const s=D.map(([k])=>k+'='+(P[k]||'none')).join(',');const row={tester:'Sami',comment:'pic pick: '+s+(document.getElementById('cm').value?' | '+document.getElementById('cm').value:''),item_type:'pic-pick',item:s,page:'pic-pick'};
+ const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+ document.getElementById('msg').textContent=r.ok?'Saved ✔ ('+Object.keys(P).length+' of 7 picked)':'Save failed ('+r.status+') – try again'};
+</script></body></html>
