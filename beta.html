@@ -842,8 +842,23 @@ const learned=()=>Object.keys(G.w).filter(k=>W[k]);
 
 // ---------- spaced repetition ----------
 const INT=[0,1,2,4,7,14].map(d=>d*864e5);
-function mark(id,ok){if(!W[id])return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=Date.now()+INT[r.s];G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
-function dueWords(n,exclude=[]){const now=Date.now();return learned().filter(k=>!exclude.includes(k)).sort((a,b)=>(G.w[a].due-G.w[b].due)||(G.w[a].s-G.w[b].s)).filter((k,i)=>G.w[k].due<=now||i<n).slice(0,n)}
+// per-skill tracking: mean (pick meaning), say (produce Lebanese), hear (listen), use (convo, boy/girl)
+const SKT={meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear'};
+function skUp(r,sk,ok){if(!sk)return;r.k=r.k||{};const q=r.k[sk]||{s:0,ok:0,bad:0};if(ok){q.s=Math.min(5,q.s+1);q.ok++}else{q.s=Math.max(0,q.s-2);q.bad++}r.k[sk]=q}
+function curSk(){const it=RUN&&RUN.items&&RUN.items[RUN.i];return it?SKT[it.t]:null}
+function mark(id,ok,sk){if(!W[id])return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
+// a word met again inside new content counts as a light correct review (only when it was due)
+function seenAgain(id){const r=G.w[id];if(!r||!W[id]||r.due>Date.now()||r.seen===today())return;r.seen=today();r.s=Math.min(5,r.s+1);r.due=Date.now()+INT[r.s]}
+const skMin=id=>{const r=G.w[id],k=r&&r.k?Object.values(r.k):[];return k.length?Math.min(r.s,...k.map(q=>q.s)):(r?r.s:0)};
+const strong=id=>skMin(id)>=3;
+function dueWords(n,exclude=[]){const now=Date.now();return learned().filter(k=>!exclude.includes(k)).map(k=>({k,d:G.w[k].due<=now?0:1,m:skMin(k),due:G.w[k].due})).sort((a,b)=>(a.d-b.d)||(a.m-b.m)||(a.due-b.due)).filter((x,i)=>x.d===0||i<n).slice(0,n).map(x=>x.k)}
+// pick a question type for an old word: its weakest skill, never the type it got last time
+function revType(id){const r=G.w[id]||{},k=r.k||{},sv=s=>(k[s]?k[s].s:-1);const mic=(SR||navigator.mediaDevices)&&!micBlocked;
+ const c=[{t:'meaning',sk:'mean'},{t:'arabic',sk:'say'}];if(mic)c.push({t:'say',sk:'say'});if(isG(id))c.push({t:'gender',sk:'use'});
+ const ok=c.filter(x=>x.t!==r.lt);const pool=ok.length?ok:c;const lo=Math.min(...pool.map(x=>sv(x.sk)));const best=pool.filter(x=>sv(x.sk)===lo);return shuffle(best)[0].t}
+function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...extra};if(t==='meaning'||t==='arabic')it.pool=null;if(t==='gender')it.tg=Math.random()<.5?'b':'g';return it}
+// missed in a lesson or practice: the word comes back a few questions later in a different form (once)
+function requeue(it,ok){if(ok||!RUN||RUN.mode==='test'||!it||!it.id||it.retry||!['meaning','arabic','say','gender'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
 let tab='map',viewLevel=1;
@@ -905,7 +920,11 @@ function startLesson(L,n){
  ls.talk.forEach((tk,j)=>items.push({t:'convo',tk,vb:vb+'_'+j}));
  items.push({t:'match',ids:shuffle(newW).slice(0,4)});
  shuffle(newW).forEach(id=>items.push({t:'arabic',id,pool:newW}));
- const rev=dueWords(3,newW);rev.forEach(id=>items.push(Math.random()<.5?{t:'meaning',id,pool:null,review:true}:{t:'say',id,review:true}));
+ const rev=dueWords(Math.max(8,Math.min(10,learned().filter(k=>!newW.includes(k)&&G.w[k].due<=Date.now()).length)),newW);
+ if(rev.length){const bd=[];for(let i=2;i<=items.length;i++){const x=items[i],p=items[i-1];if(!x||['convo','match','arabic'].includes(x.t)&&p.t!==x.t||x.t==='teach'&&x.g!=='g'||x.t==='meaning'&&p.t!=='meaning')bd.push(i)}
+  const at=rev.map((id,k)=>({id,i:bd[Math.min(bd.length-1,Math.floor((k+.5)*bd.length/rev.length))]}));for(let k=at.length-1;k>=0;k--)items.splice(at[k].i,0,revItem(at[k].id))}
+ const oldTr=learned().filter(k=>!newW.includes(k)).map(k=>[k,[].concat(W[k].tr).map(t=>String(t).toLowerCase().replace(/[^a-zʿʾḥṣḍṭẓāīūē' -]/g,'').trim()).filter(t=>t.length>=4)]);
+ items.forEach(x=>{if(x.t!=='convo')return;const txt=' '+[x.tk.q&&x.tk.q.tr,x.tk.a&&(typeof x.tk.a==='string'?'':x.tk.a.tr)].flat().join(' ').toLowerCase().replace(/[^a-zʿʾḥṣḍṭẓāīūē' -]/g,' ')+' ';x.seen=oldTr.filter(([k,ts])=>ts.some(t=>txt.includes(' '+t+' '))).map(([k])=>k)});
  RUN={title:ls.title,items,i:0,ok:0,n:0,mode:'lesson',key:n.k,L,u:n.u,li:n.i};
  step();
 }
@@ -1031,7 +1050,7 @@ function exCblank(it){
 function startPractice(){
  const ws=dueWords(8);if(ws.length<2){toast('Finish a lesson first, then practise here!');return}
  vwarm(['w','p']);const items=[{t:'talk',vid:'practice_intro',text:'Practice time! Let’s make your words super strong!'}];
- ws.forEach((id,i)=>items.push(i%3===2?{t:'say',id,review:true}:i%3===1?{t:'arabic',id,pool:learned(),review:true}:{t:'meaning',id,pool:learned(),review:true}));
+ ws.forEach(id=>items.push(revItem(id)));
  if(ws.length>=4)items.push({t:'match',ids:ws.slice(0,4)});
  RUN={title:'Practice',items,i:0,ok:0,n:0,mode:'practice'};step();
 }
@@ -1051,7 +1070,7 @@ function foot(ok,msg,extra=''){
 }
 function checkBtn(onCheck){const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn wide" id="chk" disabled>Check</button>`;const old=$('foot');if(old)old.remove();app.appendChild(f);$('chk').onclick=onCheck}
 function result(ok,id,correctTxt){
- RUN.n++;if(ok)RUN.ok++;if(id)mark(id,ok);
+ RUN.n++;if(ok)RUN.ok++;if(id)mark(id,ok);requeue(RUN.items[RUN.i],ok);
  ok?sfx.ok():sfx.no();react(ok);
  if(!ok)say('p_tryagain');foot(ok,ok?praise()+' '+IC('star','in'):'Not quite!',ok?'':`<div style="margin-bottom:10px">Correct answer: <b>${correctTxt}</b></div>`);
 }
@@ -1127,6 +1146,7 @@ function convoPics(text,ans){
  return out.length?`<div class="cpics ${out.length>2?'many':''}">${out.join('')}</div>`:'';
 }
 function exConvo(it){
+ (it.seen||[]).forEach(seenAgain);
  const tk=it.tk,q={ar:gx(tk.q.ar),tr:gx(tk.q.tr),en:tk.q.en};const cpic=RUN.scene?'':convoPics((q.tr||'').match(EMRX)?q.tr:q.ar,tk.a);q.ar=noEmo(q.ar);q.tr=noEmo(q.tr);
  const ans=typeof tk.a==='string'?word(tk.a):{ar:fillName(gx(tk.a.ar)),tr:fillName(gx(tk.a.tr))};
  const chk=tk.check?{ar:tk.check.ar,tr:tk.check.tr}:ans;const wid=typeof tk.a==='string'?tk.a:null;const qv='q_'+it.vb,av=vkey('a_'+it.vb)?'a_'+it.vb:(wid?'w_'+wid:null),fv='after_'+it.vb;if(!vkey(fv)&&!CHAIN[fv]&&wid&&typeof tk.after==='string'){const m=/^(Yes|Bravo)! (.+?)!$/.exec(tk.after);if(m)CHAIN[fv]=m[2]==='Perfect'?['p_bravo']:['p_'+m[1].toLowerCase(),'w_'+wid]}say(qv);
@@ -1144,7 +1164,7 @@ function exSay(it){
  const w=word(it.id);
  say('ex_say');frame(guideHTML(`${it.review?'<span class="note">Review · </span>':''}Say this in Lebanese:<div style="font-size:24px;font-weight:800">“${esc(w.en)}”</div>`,'think',null,'ex_say')+`${w.pic?`<div style="text-align:center">${optVisual(w.pic)}</div>`:''}<div class="yourturn" id="sy"></div><div id="hb" style="margin-top:10px"></div>`);
  const reveal=()=>{if(!$('hb'))return;$('hb').innerHTML=`<div class="hint"><span class="ar" style="font-size:26px">${w.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(w.tr)}</b></div>`};
- const done=ok=>{RUN.n++;if(ok)RUN.ok++;mark(it.id,ok);ok?sfx.ok():sfx.no();react(ok);reveal();if(!ok)say('w_'+it.id);foot(ok,ok?praise()+' '+IC('star','in'):'Keep practising!',ok?'':'')};
+ const done=ok=>{RUN.n++;if(ok)RUN.ok++;mark(it.id,ok);requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);reveal();if(!ok)say('w_'+it.id);foot(ok,ok?praise()+' '+IC('star','in'):'Keep practising!',ok?'':'')};
  if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,$('sy'),res=>{if(res===null)return self();G.speak.n++;if(res){G.speak.ok++;questTick('say')}done(!!res)},'Tap the mic and say it!');
   if(RUN.mode!=='test'){$('hb').innerHTML=`<div style="text-align:center"><button class="btn ghost" id="hnt">Show me</button></div>`;$('hnt').onclick=reveal}
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>{RUN.i++;step()}}
