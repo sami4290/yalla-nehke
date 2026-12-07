@@ -851,7 +851,7 @@ const learned=()=>Object.keys(G.w).filter(k=>W[k]);
 // ---------- spaced repetition ----------
 const INT=[0,1,2,4,7,14].map(d=>d*864e5);
 // per-skill tracking: mean (pick meaning), say (produce Lebanese), hear (listen), use (convo, boy/girl)
-const SKT={meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear'};
+const SKT={meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear',odd:'mean'};
 function skUp(r,sk,ok){if(!sk)return;r.k=r.k||{};const q=r.k[sk]||{s:0,ok:0,bad:0};if(ok){q.s=Math.min(5,q.s+1);q.ok++}else{q.s=Math.max(0,q.s-2);q.bad++}r.k[sk]=q}
 function curSk(){const it=RUN&&RUN.items&&RUN.items[RUN.i];return it?SKT[it.t]:null}
 function mark(id,ok,sk){if(!W[id])return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
@@ -862,11 +862,11 @@ const strong=id=>skMin(id)>=3;
 function dueWords(n,exclude=[]){const now=Date.now();return learned().filter(k=>!exclude.includes(k)).map(k=>({k,d:G.w[k].due<=now?0:1,m:skMin(k),due:G.w[k].due})).sort((a,b)=>(a.d-b.d)||(a.m-b.m)||(a.due-b.due)).filter((x,i)=>x.d===0||i<n).slice(0,n).map(x=>x.k)}
 // pick a question type for an old word: its weakest skill, never the type it got last time
 function revType(id){const r=G.w[id]||{},k=r.k||{},sv=s=>(k[s]?k[s].s:-1);const mic=(SR||navigator.mediaDevices)&&!micBlocked;
- const c=[{t:'meaning',sk:'mean'},{t:'arabic',sk:'say'}];if(mic)c.push({t:'say',sk:'say'});if(isG(id))c.push({t:'gender',sk:'use'});
+ const c=[{t:'meaning',sk:'mean'},{t:'arabic',sk:'say'}];if(mic)c.push({t:'say',sk:'say'});if(isG(id))c.push({t:'gender',sk:'use'});c.push(hasPic(id)?{t:'hearpic',sk:'hear'}:{t:'hear',sk:'hear'});
  const ok=c.filter(x=>x.t!==r.lt);const pool=ok.length?ok:c;const lo=Math.min(...pool.map(x=>sv(x.sk)));const best=pool.filter(x=>sv(x.sk)===lo);return shuffle(best)[0].t}
 function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...extra};if(t==='meaning'||t==='arabic')it.pool=null;if(t==='gender')it.tg=Math.random()<.5?'b':'g';return it}
 // missed in a lesson or practice: the word comes back a few questions later in a different form (once)
-function requeue(it,ok){if(ok||!RUN||RUN.mode==='test'||!it||!it.id||it.retry||!['meaning','arabic','say','gender'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
+function requeue(it,ok){if(ok||!RUN||RUN.mode==='test'||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
 let tab='map',viewLevel=1;
@@ -927,7 +927,9 @@ function startLesson(L,n){
  newW.forEach((id,i)=>{if(isG(id)){const o=shuffle(['b','g']);items.push({t:'teach',id,g:'b'},{t:'teach',id,g:'g'},{t:'gender',id,tg:o[0]},{t:'gender',id,tg:o[1]})}else items.push({t:'teach',id});if(i%2===1||i===newW.length-1){const pair=newW.slice(i-(i%2===1?1:0),i+1);pair.forEach(p=>items.push({t:'meaning',id:p,pool:newW}))}});
  ls.talk.forEach((tk,j)=>items.push({t:'convo',tk,vb:vb+'_'+j}));
  items.push({t:'match',ids:shuffle(newW).slice(0,4)});
- shuffle(newW).forEach(id=>items.push({t:'arabic',id,pool:newW}));
+ shuffle(newW).forEach(id=>items.push(isG(id)&&Math.random()<.5?{t:'gender',id,tg:Math.random()<.5?'b':'g'}:{t:'arabic',id,pool:newW}));
+ shuffle(newW).slice(0,2).forEach(id=>items.push({t:hasPic(id)?'hearpic':'hear',id,pool:newW}));
+ {const od=oddItem([...learned(),...newW]);if(od)items.push(od)}
  const rev=dueWords(Math.max(8,Math.min(10,learned().filter(k=>!newW.includes(k)&&G.w[k].due<=Date.now()).length)),newW);
  if(rev.length){const bd=[];for(let i=2;i<=items.length;i++){const x=items[i],p=items[i-1];if(!x||['convo','match','arabic'].includes(x.t)&&p.t!==x.t||x.t==='teach'&&x.g!=='g'||x.t==='meaning'&&p.t!=='meaning')bd.push(i)}
   const at=rev.map((id,k)=>({id,i:bd[Math.min(bd.length-1,Math.floor((k+.5)*bd.length/rev.length))]}));for(let k=at.length-1;k>=0;k--)items.splice(at[k].i,0,revItem(at[k].id))}
@@ -1060,6 +1062,7 @@ function startPractice(){
  vwarm(['w','p']);const items=[{t:'talk',vid:'practice_intro',text:'Practice time! Let’s make your words super strong!'}];
  ws.forEach(id=>items.push(revItem(id)));
  if(ws.length>=4)items.push({t:'match',ids:ws.slice(0,4)});
+ {const od=oddItem(learned());if(od)items.splice(Math.max(1,items.length-1),0,{...od,review:true})}
  RUN={title:'Practice',items,i:0,ok:0,n:0,mode:'practice'};step();
 }
 const TEST=true;
@@ -1115,7 +1118,7 @@ function result(ok,id,correctTxt){
 function step(){
  if(typeof chatClear==='function')chatClear();if(typeof ST2TOK!=='undefined')ST2TOK++;if(typeof vnStop==='function')vnStop();
  if(RUN.i>=RUN.items.length)return finish();
- const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2}[it.t])(it);
+ const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd}[it.t])(it);
 }
 function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,it.vid));foot(null,'');say(it.vid)}
 function exPick(it){let sel=null;
@@ -1155,6 +1158,27 @@ function exTeach(it){
  if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,yt,(res)=>{if(RUN.items[RUN.i]!==it||!$('yt'))return;G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};if(res===null)return manual();G.speak.n++;if(res){G.speak.ok++;questTick('say')}res?(sfx.ok(),react(true),foot(true,praise()+' Great speaking! '+IC('star','in'))):foot(null,'Good try! Keep going.')});
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>{G.w[it.id]=G.w[it.id]||{s:0,due:0,ok:0,bad:0};RUN.i++;step()};}
  else manual();
+}
+// ---------- step 2: listening, odd one out ----------
+const hasPic=id=>{const p=W[id]&&String(W[id].pic||'');return !!p&&(p.startsWith('num:')||p.startsWith('col:')||p.startsWith('img:')&&!!IMG[p.slice(4)])};
+const wkey=id=>{if(isG(id)){const k='w_'+id+'_'+(boy()?'b':'g');if(vkey(k))return k}return 'w_'+id};
+function pickOpts(id,ok,pool){const n=4,pick=[];for(const x of [...shuffle(pool||[]),...shuffle(learned()),...shuffle(Object.keys(W))]){if(pick.length>=n-1)break;if(W[x]&&ok(x)&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}return shuffle([id,...pick])}
+function hearBox(k){return `<div style="text-align:center;margin:6px 0 14px"><button class="btn" id="hplay" style="font-size:20px;padding:14px 26px">${IC('speaker','in')} Listen again</button></div>`}
+function exHear(it){
+ const w=word(it.id),k=wkey(it.id),pic=it.t==='hearpic',opts=pic?pickOpts(it.id,hasPic,it.pool):pickOpts(it.id,()=>true,it.pool);
+ say(k);frame(guideHTML(`${it.review?'<span class="note">Review · </span>':''}Listen! ${pic?'Tap the right picture':'What does it mean?'}`,'think',null,null)+hearBox(k)+`<div class="opts${pic?'':' list'}">${opts.map(o=>{const x=word(o);return `<button class="opt" data-o="${o}" data-k="${o===it.id?1:0}">${pic?optVisual(x.pic):`<span>${esc(x.en)}</span>`}</button>`}).join('')}</div>`);
+ $('hplay').onclick=()=>{sfx.tap();say(k)};
+ choose(it,o=>o===it.id,`${w.tr} = ${w.en}`);
+}
+const CATS={animal:'bisse kalb asfour samake arnab baqara kharuf djeje hmar hsan asad fil zarafe dibb saaden farashe nemle nahle difda salhafe hut dilfin akhtabut batta fara hayye nimer bume',number:'n1 n2 n3 n4 n5 n6 n7 n8 n9 n10 n11 n12 n13 n14 n15 n16 n17 n18 n19 n20',colour:'ahmar azraa asfar akhdar abyad aswad zahr orange mauve binny',fruit:'tiffaha moze enab frez r_ananas battikh khukh injas kraz r_laymune',vegetable:'banadura khyara batata jazara basal khass lubye betinjen flayfle arnabit',body:'ras ein id ijr timm menkhar dene sinn shaar wejj batn dahrb isba rkbe ktef',family:'mama baba khayyi ikhti teta jeddo ammo khalto amto',clothes:'kanze jaket ubbaa sobbat kfuf',job:'hakim shurti r_khebbez falleh r_hallaa',day:'jemaa sabt ahad tanen taleta',sweet:'shokola boza r_bonbon gato knefe baalewe',season:'sef kharif rabi elshiti'};
+const CATN={animal:'animals',number:'numbers',colour:'colours',fruit:'fruit',vegetable:'vegetables',body:'body parts',family:'family',clothes:'clothes',job:'jobs',day:'days',sweet:'sweets',season:'seasons'};
+const FOOD=['fruit','vegetable','sweet','colour'];
+function oddItem(known){const K=new Set(known.filter(k=>W[k]));const cats=shuffle(Object.keys(CATS)).map(c=>[c,CATS[c].split(' ').filter(k=>K.has(k))]).filter(x=>x[1].length>=3);
+ for(const [c,ws] of cats){const others=Object.keys(CATS).filter(o=>o!==c&&!(FOOD.includes(c)&&FOOD.includes(o)));const pool=shuffle(others.flatMap(o=>CATS[o].split(' ').filter(k=>K.has(k)).map(k=>[k,o])));if(!pool.length)continue;const [odd,oc]=pool[0];const three=shuffle(ws).slice(0,3);if(three.some(x=>clash(x,odd)))continue;return {t:'odd',ids:shuffle([...three,odd]),odd,cat:c,id:odd}}return null}
+function exOdd(it){
+ frame(guideHTML(`${it.review?'<span class="note">Review · </span>':''}Odd one out! Which word is <b>not</b> like the others?<div class="note">Tap a word to hear it</div>`,'think',null,null)+`<div class="opts list">${it.ids.map(o=>{const x=word(o);return `<button class="opt" data-o="${o}" data-k="${o===it.odd?1:0}"><span class="ot">${esc(x.tr)}</span><span class="oa ar">${x.ar}</span></button>`}).join('')}</div>`);
+ app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>say(wkey(b.dataset.o))));
+ const o=word(it.odd);choose(it,x=>x===it.odd,`${o.tr} (${o.en}) – the others are ${CATN[it.cat]}`);
 }
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
