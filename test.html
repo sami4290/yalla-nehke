@@ -866,7 +866,7 @@ function revType(id){const r=G.w[id]||{},k=r.k||{},sv=s=>(k[s]?k[s].s:-1);const 
  const ok=c.filter(x=>x.t!==r.lt);const pool=ok.length?ok:c;const lo=Math.min(...pool.map(x=>sv(x.sk)));const best=pool.filter(x=>sv(x.sk)===lo);return shuffle(best)[0].t}
 function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...extra};if(t==='meaning'||t==='arabic')it.pool=null;if(t==='gender')it.tg=Math.random()<.5?'b':'g';return it}
 // missed in a lesson or practice: the word comes back a few questions later in a different form (once)
-function requeue(it,ok){if(ok||!RUN||RUN.mode==='test'||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
+function requeue(it,ok){if(ok||!RUN||['test','boss','surprise','try'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
 let tab='map',viewLevel=1;
@@ -879,7 +879,7 @@ function shell(inner){
  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();tab=b.dataset.t;route()});
  window.scrollTo(0,0);
 }
-function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
+function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(TRYQ==='l45'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL45()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){if(typeof TEST!=='undefined')return testHome();
@@ -887,7 +887,7 @@ function mapScreen(){if(typeof TEST!=='undefined')return testHome();
  const hN=L.soon?[]:nodes(L),hD=hN.filter(n=>G.done[n.k]).length;
  let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Level ${L.id} · ${L.name}</span><div class="bubble">${L.soon?`Level ${L.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}</div>
  <div class="hero-ch"><div class="av full" style="background-image:url(${CH().wave})"></div></div></div></section>`;
- h+=streakNote()+questsHTML();
+ h+=streakNote()+bossCard()+questsHTML();
  h+=`<div class="jhead"><h2>${IC('learn','h')} My learning journey</h2></div><div class="ltabs">${COURSE.map(l=>`<button class="ltab ${l.id===viewLevel?'on':''}" data-l="${l.id}">Level ${l.id} · ${l.name}${l.soon?' (soon)':!levelOpen(l)?' '+IC('lock','in'):''}</button>`).join('')}</div>`;
  if(L.soon){h+=L.units.map(u=>`<div class="unit" style="background:${u.color};opacity:.75"><div class="ui">${UI(L,u)}</div><div><b>Unit ${u.id} · ${u.title}</b><span>Coming soon</span></div></div><div class="soon note"><b>Planned:</b> ${esc(u.plan)}</div>`).join('');shell(h);bindMap();return}
  const cur=currentNode(L);
@@ -905,6 +905,7 @@ function mapScreen(){if(typeof TEST!=='undefined')return testHome();
  if(lvDone)h+=`<button class="btn y wide" id="certb">${IC('cert','in')} Level ${L.id} certificate</button>`;
  shell(h);bindMap();
  const cb=$('certb');if(cb)cb.onclick=()=>certificate(L);
+ const bb=$('bossb');if(bb)bb.onclick=()=>{sfx.tap();startBoss()};maybeSurprise();
  const cn=app.querySelector('.node.cur');if(cn)setTimeout(()=>cn.scrollIntoView({block:'center',behavior:'smooth'}),150);
 }
 function greetLine(){const n=esc(P.name);const opts=[`Marḥaba ${n}! Ready for today's island?`,`${boy()?'Kīfak':'Kīfik'} ${n}? Yalla, let's learn!`,`Ahla w sahla ${n}! Bisseh is waiting for you!`];return pick(opts)}
@@ -1188,6 +1189,19 @@ function startTry(){const all=Object.keys(W),pics=shuffle(all.filter(hasPic)),gs
  RUN={title:'New question types',items:shuffle(its),i:0,ok:0,n:0,mode:'try'};
  app.innerHTML=`<div class="screen center"><h1>New questions</h1><p class="sub">Listen &amp; tap the picture, listen &amp; tap the meaning, odd one out, boy or girl. Nothing is saved.</p><p class="note">Turn your sound up (and the silent switch off on iPhone).</p><button class="btn wide" id="tgo">Start</button></div>`;
  $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading sounds…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));const ix=VO.idx[VC()]||{};const gs=[...new Set(RUN.items.flatMap(x=>[x.id,...(x.ids||[])]).filter(Boolean).map(id=>(ix[wkey(id)]||ix['w_'+id+'_b']||[])[0]).filter(Boolean))];await Promise.all(gs.map(g=>vbuf(g).catch(()=>{})));step()}}
+// ---------- Layer 4: surprise reviews · Layer 5: boss rounds ----------
+let SURP=0;
+const lessonsDone=()=>Object.entries(G.done).filter(([k,v])=>/^\d+-\d+-\d+$/.test(k)&&!v.skipped).length;
+const bossReady=()=>learned().length>=8&&Math.floor(lessonsDone()/5)>(G.bossN||0);
+function bossItems(ws,all){const items=[{t:'talk',text:`Boss round! ${ws.length} questions on everything you have learned. Show me how strong you are!`}];ws.forEach(id=>items.push(revItem(id)));const od=oddItem(all);if(od)items.splice(Math.ceil(items.length/2),0,od);return items}
+function startBoss(){const ws=dueWords(12);RUN={title:'Boss round',items:bossItems(ws,learned()),i:0,ok:0,n:0,mode:'boss'};vwarm(['w','p']);step()}
+function surpriseSheet(go){sheet(`<h2>Surprise question! ${IC('star','in')}</h2><p class="sub">One quick word from before. It only takes a few seconds!</p><button class="btn wide" id="sgo">Yalla!</button><div style="height:10px"></div><button class="btn ghost wide" id="sno">Later</button>`,()=>{$('sgo').onclick=()=>{try{vctx().resume()}catch(e){}closeSheet();go()};$('sno').onclick=()=>{G.surpAt=Date.now();save();closeSheet()}})}
+function maybeSurprise(){if(SURP||RUN||!P||TRYQ)return;if(Date.now()-(G.surpAt||0)<2*36e5)return;const now=Date.now();if(!learned().some(k=>G.w[k].due<=now))return;SURP=1;
+ setTimeout(()=>{if(RUN||tab!=='map'||$('sheet'))return;surpriseSheet(()=>{const id=dueWords(1)[0];G.surpAt=Date.now();RUN={title:'Surprise',items:[revItem(id)],i:0,ok:0,n:0,mode:'surprise'};step()})},900)}
+function bossCard(){return bossReady()?`<div class="card" style="margin:12px 0;text-align:center;border:3px solid var(--yellow)"><h2 style="margin:4px 0">${IC('rewards','in')} Boss round!</h2><p class="sub" style="margin:4px 0 10px">You finished ${lessonsDone()} islands. Beat the boss: 12 questions on all your words.</p><button class="btn y wide" id="bossb">Start the boss round (+20 XP)</button></div>`:''}
+function startTryL45(){app.innerHTML=`<div class="screen center"><h1>Surprise reviews &amp; boss round</h1><p class="sub">Nothing is saved.</p><p class="note">Turn your sound up (and the silent switch off on iPhone).</p><button class="btn wide" id="t1">Show the surprise question</button><div style="height:10px"></div><button class="btn y wide" id="t2">Play a boss round</button></div>`;
+ $('t1').onclick=()=>{try{vctx().resume()}catch(e){}surpriseSheet(()=>{RUN={title:'Surprise',items:[revItem(shuffle(Object.keys(W).filter(hasPic))[0])],i:0,ok:0,n:0,mode:'try',back:startTryL45};step()})};
+ $('t2').onclick=()=>{try{vctx().resume()}catch(e){}const all=Object.keys(W);RUN={title:'Boss round',items:bossItems(shuffle(all).slice(0,12),all),i:0,ok:0,n:0,mode:'try',back:startTryL45};step()}}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
@@ -1263,7 +1277,9 @@ function exSay(it){
 function addXP(x){G.xp+=x;const d=today();G.daily[d]=(G.daily[d]||0)+x;
  bumpStreak(d);questTick('xp',x);leaguePush()}
 function finish(){
- if(RUN&&RUN.mode==='try'){const R=RUN;sfx.done();app.innerHTML=`<div class="screen center"><h1>Done!</h1><p class="sub">${R.ok} of ${R.n} right. Nothing was saved.</p><button class="btn wide" id="again">Again</button><div style="height:10px"></div><button class="btn ghost wide" id="home">Back to the app</button></div>`;$('again').onclick=startTry;$('home').onclick=()=>{RUN=null;tab='map';route()};return}
+ if(RUN&&RUN.mode==='surprise'){const R=RUN;RUN=null;const ok=R.ok===R.n;if(ok)addXP(5);save();ok?sfx.done():0;app.innerHTML=`<div class="screen center">${guideHTML(ok?'Bravo! You remembered it! +5 XP':'Good try! That word will come back soon.',ok?'cheer':'oops')}<button class="btn wide" id="sb">Back to my islands</button></div>`;say(ok?'p_bravo':'p_tryagain');$('sb').onclick=()=>{tab='map';route()};return}
+ if(RUN&&RUN.mode==='boss'){const R=RUN,pct=R.n?Math.round(R.ok/R.n*100):100;RUN=null;G.bossN=(G.bossN||0)+1;addXP(20);save();sfx.done();confetti();app.innerHTML=`<div class="screen center"><div class="bigstar">${IC('rewards','big')}</div><h1>${pct>=70?'Boss beaten!':'Good fight!'}</h1><p class="sub">${R.ok} of ${R.n} right (${pct}%). Words you missed will come back soon.</p><div class="chips"><div class="chip">+20<small>XP</small></div><div class="chip">${pct}%<small>correct</small></div></div><button class="btn wide" id="sb">Back to my islands</button></div>`;say(pct>=70?'p_bravo':'p_yalla');$('sb').onclick=()=>{tab='map';route()};return}
+ if(RUN&&RUN.mode==='try'){const R=RUN;sfx.done();app.innerHTML=`<div class="screen center"><h1>Done!</h1><p class="sub">${R.ok} of ${R.n} right. Nothing was saved.</p><button class="btn wide" id="again">Again</button><div style="height:10px"></div><button class="btn ghost wide" id="home">Back to the app</button></div>`;$('again').onclick=R.back||startTry;$('home').onclick=()=>{RUN=null;tab='map';route()};return}
 if(RUN&&RUN.mode==='qa'){const k=RUN.key;RUN=null;const d=store.get('yn_qa_done',{});d[k]=1;store.set('yn_qa_done',d);toast('Part finished – thank you!');tab='map';route();return}
  if(RUN&&RUN.mode==='lesson'&&RUN.n>0&&RUN.ok===RUN.n&&!RUN.err&&!RUN.cel){RUN.cel=1;return perfectParty(finish)}
  const R=RUN,pct=R.n?Math.round(R.ok/R.n*100):100;let html='',extra='';
