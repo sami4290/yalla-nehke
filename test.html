@@ -1185,7 +1185,9 @@ const TRYQ=new URLSearchParams(location.search).get('try');
 function startTry(){const all=Object.keys(W),pics=shuffle(all.filter(hasPic)),gs=shuffle(all.filter(isG)),any=shuffle(all);const its=[];
  for(let i=0;i<4;i++){its.push({t:'hearpic',id:pics[i]},{t:'hear',id:any[i]});const od=oddItem(all);if(od)its.push(od)}
  gs.slice(0,3).forEach(id=>its.push({t:'gender',id,tg:Math.random()<.5?'b':'g'}));
- RUN={title:'New question types',items:[{t:'talk',vid:'practice_intro',text:'Test the new questions: listen & tap the picture, listen & tap the meaning, odd one out, boy or girl.'},...shuffle(its)],i:0,ok:0,n:0,mode:'try'};step()}
+ RUN={title:'New question types',items:shuffle(its),i:0,ok:0,n:0,mode:'try'};
+ app.innerHTML=`<div class="screen center"><h1>New questions</h1><p class="sub">Listen &amp; tap the picture, listen &amp; tap the meaning, odd one out, boy or girl. Nothing is saved.</p><p class="note">Turn your sound up (and the silent switch off on iPhone).</p><button class="btn wide" id="tgo">Start</button></div>`;
+ $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading sounds…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));const ix=VO.idx[VC()]||{};const gs=[...new Set(RUN.items.flatMap(x=>[x.id,...(x.ids||[])]).filter(Boolean).map(id=>(ix[wkey(id)]||ix['w_'+id+'_b']||[])[0]).filter(Boolean))];await Promise.all(gs.map(g=>vbuf(g).catch(()=>{})));step()}}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
