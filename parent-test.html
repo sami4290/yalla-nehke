@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent account test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:auto;padding:12px;color:#123;background:#f6f8fb}h1{font-size:21px}.s{background:#fff;border-radius:12px;padding:12px;margin:10px 0;border-left:6px solid #cde}.s.ok{border-color:#1f9d55}.s.bad{border-color:#e5484d}.s b{display:block;margin-bottom:4px}.s p{margin:4px 0;font-size:14px;color:#4a5a70}.bt{display:flex;gap:8px;margin-top:8px}.bt button{flex:1;font-size:15px;padding:10px;border-radius:10px;border:2px solid #cde;background:#fff}.s.ok .y{background:#1f9d55;color:#fff}.s.bad .n{background:#e5484d;color:#fff}textarea{width:100%;box-sizing:border-box;margin-top:8px;padding:8px;font-size:14px;border-radius:8px;border:1px solid #ccd;display:none}.s.bad textarea{display:block}#save{width:100%;font-size:17px;padding:13px;border-radius:12px;border:0;background:#ff8a1a;color:#fff;font-weight:700;margin:14px 0 4px}#msg{font-weight:700}a{color:#2e7be6}</style></head><body>
+<h1>Real parent-account test</h1><p>Use a device / browser that has <b>never</b> opened the app (or a private window). Open <a href="https://sami4290.github.io/yalla-nehke/beta.html" target="_blank">the beta app</a> in another tab. For each step tap ✓ Works or ✗ Problem (and write what happened). You can Save part-way and again at the end.</p>
+<div id="L"></div><button id="save">Save</button><p id="msg"></p>
+<script>
+const KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4';
+const S=[
+['Sign up','Create a new parent account with a fresh email. Did you get in (or get the confirm email and could log in)?'],
+['Add a child','Add a child: name, boy/girl, Zena or Karim. Does the map open with the right character?'],
+['First lesson','Play Level 1 · Unit 1 · Lesson 1 to the end. Sound plays, pictures show, stars at the end?'],
+['Old-word questions','Play lesson 2 or 3. Do "Review ·" questions appear mixed in, plus a listening question?'],
+['Speaking','Tap the mic on a "say it" question and speak. Does it hear you (or offer "I said it")?'],
+['Practice tab','Open Practice and play one round. Works and gives XP?'],
+['Close and reopen','Close the app fully, open it again. Still logged in, progress and stars still there?'],
+['Second device','Log in with the same account on another device. Same child and progress show?'],
+['Parents page','Open the parents page (parent gate). Child stats look right?'],
+['Second child','Add a second child (other gender/character). Switch between children – each keeps their own progress?'],
+['Surprise question','After 2+ hours (or next day) open the app: does the surprise-question pop-up show? (Can tick later)'],
+['Boss round','After finishing 5 islands: does the Boss round card appear on the map, and does it play?'],
+['Log out','Log out and back in. Everything still there?']];
+const R={};const L=document.getElementById('L');
+S.forEach(([t,d],i)=>{const e=document.createElement('div');e.className='s';e.innerHTML='<b>'+(i+1)+'. '+t+'</b><p>'+d+'</p><div class="bt"><button class="y">✓ Works</button><button class="n">✗ Problem</button></div><textarea placeholder="What happened?"></textarea>';
+ e.querySelector('.y').onclick=()=>{e.className='s ok';R[i]='ok'};e.querySelector('.n').onclick=()=>{e.className='s bad';R[i]='bad'};L.appendChild(e)});
+document.getElementById('save').onclick=async()=>{const out=S.map(([t],i)=>{const e=L.children[i],c=e.querySelector('textarea').value.trim();return (i+1)+'.'+t+'='+(R[i]||'-')+(R[i]==='bad'&&c?' ('+c+')':'')});
+ const row={tester:'Sami',comment:'parent test: '+out.join('; '),item_type:'parent-test',item:out.map(x=>x.split('=')[1].split(' ')[0]).join(','),page:'parent-test'};
+ const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+ document.getElementById('msg').textContent=r.ok?'Saved ✔':'Save failed ('+r.status+') – try again'};
+</script></body></html>
