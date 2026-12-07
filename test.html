@@ -879,7 +879,7 @@ function shell(inner){
  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();tab=b.dataset.t;route()});
  window.scrollTo(0,0);
 }
-function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(TRYQ==='l45'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL45()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
+function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(TRYQ==='l2'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL2()}if(TRYQ==='l45'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL45()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){if(typeof TEST!=='undefined')return testHome();
@@ -927,6 +927,7 @@ function startLesson(L,n){
  items.push({t:'talk',vid:'intro_'+vb,text:`Marḥaba ${esc(P.name)}! Today on “${esc(ls.title)}” island we learn ${newW.length} new words. Yalla!`});
  newW.forEach((id,i)=>{if(isG(id)){const o=shuffle(['b','g']);items.push({t:'teach',id,g:'b'},{t:'teach',id,g:'g'},{t:'gender',id,tg:o[0]},{t:'gender',id,tg:o[1]})}else items.push({t:'teach',id});if(i%2===1||i===newW.length-1){const pair=newW.slice(i-(i%2===1?1:0),i+1);pair.forEach(p=>items.push({t:'meaning',id:p,pool:newW}))}});
  ls.talk.forEach((tk,j)=>items.push({t:'convo',tk,vb:vb+'_'+j}));
+ l2Items(newW).forEach(x=>items.push(x));
  items.push({t:'match',ids:shuffle(newW).slice(0,4)});
  shuffle(newW).forEach(id=>items.push(isG(id)&&Math.random()<.5?{t:'gender',id,tg:Math.random()<.5?'b':'g'}:{t:'arabic',id,pool:newW}));
  shuffle(newW).slice(0,2).forEach(id=>items.push({t:hasPic(id)?'hearpic':'hear',id,pool:newW}));
@@ -1199,9 +1200,21 @@ function surpriseSheet(go){sheet(`<h2>Surprise question! ${IC('star','in')}</h2>
 function maybeSurprise(){if(SURP||RUN||!P||TRYQ)return;if(Date.now()-(G.surpAt||0)<2*36e5)return;const now=Date.now();if(!learned().some(k=>G.w[k].due<=now))return;SURP=1;
  setTimeout(()=>{if(RUN||tab!=='map'||$('sheet'))return;surpriseSheet(()=>{const id=dueWords(1)[0];G.surpAt=Date.now();RUN={title:'Surprise',items:[revItem(id)],i:0,ok:0,n:0,mode:'surprise'};step()})},900)}
 function bossCard(){return bossReady()?`<div class="card" style="margin:12px 0;text-align:center;border:3px solid var(--yellow)"><h2 style="margin:4px 0">${IC('rewards','in')} Boss round!</h2><p class="sub" style="margin:4px 0 10px">You finished ${lessonsDone()} islands. Beat the boss: 12 questions on all your words.</p><button class="btn y wide" id="bossb">Start the boss round (+20 XP)</button></div>`:''}
+function startTryL2(){app.innerHTML=`<div class="screen center"><h1>Old words in conversations</h1><p class="sub">Zena or Karim asks “shu hayda?” / “mīn hayda?” about a word from an earlier island. Answer out loud (or tap “I said it”). Nothing is saved.</p><p class="note">Turn your sound up (and the silent switch off on iPhone).</p><button class="btn wide" id="tgo">Start</button></div>`;
+ $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));const ids=shuffle(Object.keys(L2G).filter(l2ok));const byT={};ids.forEach(k=>{(byT[L2G[k]]=byT[L2G[k]]||[]).push(k)});const pickN=[...(byT.a||[]).slice(0,3),...(byT.e||[]).slice(0,3),...(byT.ma||[]).slice(0,1),...(byT.me||[]).slice(0,1)];
+  RUN={title:'Old words in conversations',items:shuffle(pickN.map(l2Item).filter(Boolean)),i:0,ok:0,n:0,mode:'try',back:startTryL2};step()}}
 function startTryL45(){app.innerHTML=`<div class="screen center"><h1>Surprise reviews &amp; boss round</h1><p class="sub">Nothing is saved.</p><p class="note">Turn your sound up (and the silent switch off on iPhone).</p><button class="btn wide" id="t1">Show the surprise question</button><div style="height:10px"></div><button class="btn y wide" id="t2">Play a boss round</button></div>`;
  $('t1').onclick=()=>{try{vctx().resume()}catch(e){}surpriseSheet(()=>{RUN={title:'Surprise',items:[revItem(shuffle(Object.keys(W).filter(hasPic))[0])],i:0,ok:0,n:0,mode:'try',back:startTryL45};step()})};
  $('t2').onclick=()=>{try{vctx().resume()}catch(e){}const all=Object.keys(W);RUN={title:'Boss round',items:bossItems(shuffle(all).slice(0,12),all),i:0,ok:0,n:0,mode:'try',back:startTryL45};step()}}
+// ---------- Layer 2: old words inside conversations (reuses recorded "shu hayda?" / "mīn hayda?" questions) ----------
+const L2G=(()=>{const H={a:'kalb asfour arnab kharuf hmar hsan asad fil dibb saaden hut dilfin akhtabut nimer enab frez r_ananas battikh khukh injas kraz basal khass betinjen arnabit ras timm menkhar sinn shaar wejj isba jaket sobbat kteb daftar alam khebz halib dabdub balon',e:'bisse samake baqara djeje zarafe farashe nemle nahle difda salhafe batta fara hayye bume tiffaha moze r_laymune banadura khyara batata jazara lubye flayfle ein id ijr dene rkbe kanze ubbaa jebne boza liibe',ma:'baba khayyi jeddo ammo',me:'mama ikhti teta khalto amto'};const m={};for(const [t,s] of Object.entries(H))s.split(' ').forEach(k=>m[k]=t);return m})();
+const L2Q={a:'shu hayda?',e:'shu hayde?',ma:'mīn hayda?',me:'mīn hayde?'},L2AR={a:'شو هيدا؟',e:'شو هيدي؟',ma:'مين هيدا؟',me:'مين هيدي؟'};
+function l2Clips(){if(l2Clips.c)return l2Clips.c;const c={a:[],e:[],ma:[],me:[]};
+ COURSE.forEach(L=>{if(L.soon)return;nodes(L).filter(n=>n.type==='lesson').forEach(n=>{const vb=(L.id>1?L.id+'_':'')+`${n.u.id}_${n.i+1}`;(n.ls.talk||[]).forEach((tk,j)=>{const t=noEmo(String([].concat(tk.q&&tk.q.tr)[0]||'')).replace(/\s+/g,' ').trim().toLowerCase();for(const [k,q] of Object.entries(L2Q))if(t===q&&vkey('q_'+vb+'_'+j))c[k].push(vb+'_'+j)})})});
+ return Object.values(c).every(x=>x.length)?(l2Clips.c=c):c}
+const l2ok=id=>L2G[id]&&W[id]&&String(W[id].pic||'').startsWith('img:')&&IMG[W[id].pic.slice(4)];
+function l2Item(id){const t=L2G[id],cl=l2Clips()[t];if(!cl||!cl.length)return null;const w=word(id);return {t:'convo',l2:true,vb:'l2x_'+id,qvb:pick(cl),tk:{q:{ar:L2AR[t]+' 👀',tr:L2Q[t]+' 👀',en:t[0]==='m'?'Who is this?':'What is this?'},a:id,after:`Bravo! ${w.tr}!`}}}
+function l2Items(newW,n=2){return dueWords(40,newW).filter(l2ok).slice(0,n).map(l2Item).filter(Boolean)}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
@@ -1249,7 +1262,7 @@ function exConvo(it){
  (it.seen||[]).forEach(seenAgain);
  const tk=it.tk,q={ar:gx(tk.q.ar),tr:gx(tk.q.tr),en:tk.q.en};const cpic=RUN.scene?'':convoPics((q.tr||'').match(EMRX)?q.tr:q.ar,tk.a);q.ar=noEmo(q.ar);q.tr=noEmo(q.tr);
  const ans=typeof tk.a==='string'?word(tk.a):{ar:fillName(gx(tk.a.ar)),tr:fillName(gx(tk.a.tr))};
- const chk=tk.check?{ar:tk.check.ar,tr:tk.check.tr}:ans;const wid=typeof tk.a==='string'?tk.a:null;const qv='q_'+it.vb,av=vkey('a_'+it.vb)?'a_'+it.vb:(wid?'w_'+wid:null),fv='after_'+it.vb;if(!vkey(fv)&&!CHAIN[fv]&&wid&&typeof tk.after==='string'){const m=/^(Yes|Bravo)! (.+?)!$/.exec(tk.after);if(m)CHAIN[fv]=m[2]==='Perfect'?['p_bravo']:['p_'+m[1].toLowerCase(),'w_'+wid]}say(qv);
+ const chk=tk.check?{ar:tk.check.ar,tr:tk.check.tr}:ans;const wid=typeof tk.a==='string'?tk.a:null;const qv='q_'+(it.qvb||it.vb),av=vkey('a_'+it.vb)?'a_'+it.vb:(wid?'w_'+wid:null),fv='after_'+it.vb;if(!vkey(fv)&&!CHAIN[fv]&&wid&&typeof tk.after==='string'){const m=/^(Yes|Bravo)! (.+?)!$/.exec(tk.after);if(m)CHAIN[fv]=m[2]==='Perfect'?['p_bravo']:['p_'+m[1].toLowerCase(),'w_'+wid]}say(qv);
  frame(guideHTML(`${cpic}${q.ar?`<div class="ar" style="font-size:28px">${q.ar}</div>`:''}${q.tr?`<div class="qline">${esc(q.tr)}</div>`:''}<div class="note">${esc(q.en)}</div>`,'happy',null,qv)+`<p class="note" style="text-align:center;margin:4px 0">${IC('mic','in')} Answer ${CH().name} out loud!</p><div class="yourturn" id="cy"></div><div id="hb" style="margin-top:12px"></div>`);
  let hinted=RUN.mode==='test';
  const hb=$('hb');const showHint=()=>{hinted=true;say(av);hb.innerHTML=`<div class="hint">You can say:<br><span class="ar" style="font-size:26px">${ans.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(ans.tr)}</b></div>`};
