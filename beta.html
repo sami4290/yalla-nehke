@@ -846,7 +846,7 @@ const INT=[0,1,2,4,7,14].map(d=>d*864e5);
 const SKT={meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear',odd:'mean'};
 function skUp(r,sk,ok){if(!sk)return;r.k=r.k||{};const q=r.k[sk]||{s:0,ok:0,bad:0};if(ok){q.s=Math.min(5,q.s+1);q.ok++}else{q.s=Math.max(0,q.s-2);q.bad++}r.k[sk]=q}
 function curSk(){const it=RUN&&RUN.items&&RUN.items[RUN.i];return it?SKT[it.t]:null}
-function mark(id,ok,sk){if(!W[id])return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
+function mark(id,ok,sk){if(!W[id]||RUN&&RUN.mode==='try')return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
 // a word met again inside new content counts as a light correct review (only when it was due)
 function seenAgain(id){const r=G.w[id];if(!r||!W[id]||r.due>Date.now()||r.seen===today())return;r.seen=today();r.s=Math.min(5,r.s+1);r.due=Date.now()+INT[r.s]}
 const skMin=id=>{const r=G.w[id],k=r&&r.k?Object.values(r.k):[];return k.length?Math.min(r.s,...k.map(q=>q.s)):(r?r.s:0)};
@@ -871,7 +871,7 @@ function shell(inner){
  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();tab=b.dataset.t;route()});
  window.scrollTo(0,0);
 }
-function route(){if(!P)return setup(true);if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
+function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){
@@ -1126,6 +1126,12 @@ function exOdd(it){
  app.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>say(wkey(b.dataset.o))));
  const o=word(it.odd);choose(it,x=>x===it.odd,`${o.tr} (${o.en}) – the others are ${CATN[it.cat]}`);
 }
+// ---------- tester mode: ?try=new runs only the newest question types (no progress saved) ----------
+const TRYQ=new URLSearchParams(location.search).get('try');
+function startTry(){const all=Object.keys(W),pics=shuffle(all.filter(hasPic)),gs=shuffle(all.filter(isG)),any=shuffle(all);const its=[];
+ for(let i=0;i<4;i++){its.push({t:'hearpic',id:pics[i]},{t:'hear',id:any[i]});const od=oddItem(all);if(od)its.push(od)}
+ gs.slice(0,3).forEach(id=>its.push({t:'gender',id,tg:Math.random()<.5?'b':'g'}));
+ RUN={title:'New question types',items:[{t:'talk',vid:'practice_intro',text:'Test the new questions: listen & tap the picture, listen & tap the meaning, odd one out, boy or girl.'},...shuffle(its)],i:0,ok:0,n:0,mode:'try'};step()}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
@@ -1201,6 +1207,7 @@ function exSay(it){
 function addXP(x){G.xp+=x;const d=today();G.daily[d]=(G.daily[d]||0)+x;
  bumpStreak(d);questTick('xp',x);leaguePush()}
 function finish(){
+ if(RUN&&RUN.mode==='try'){const R=RUN;sfx.done();app.innerHTML=`<div class="screen center"><h1>Done!</h1><p class="sub">${R.ok} of ${R.n} right. Nothing was saved.</p><button class="btn wide" id="again">Again</button><div style="height:10px"></div><button class="btn ghost wide" id="home">Back to the app</button></div>`;$('again').onclick=startTry;$('home').onclick=()=>{RUN=null;tab='map';route()};return}
  if(RUN&&RUN.mode==='lesson'&&RUN.n>0&&RUN.ok===RUN.n&&!RUN.err&&!RUN.cel){RUN.cel=1;return perfectParty(finish)}
  const R=RUN,pct=R.n?Math.round(R.ok/R.n*100):100;let html='',extra='';
  if(R.mode==='lesson'){
