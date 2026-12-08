@@ -776,7 +776,7 @@ function winBest(h,t){if(!h||!t)return 0;if(h.includes(t))return 1;const hw=h.sp
 function score(alts,ar,tr){let b=0;const ta=normAr(ar),tl=normLat(tr);for(const h of alts)b=Math.max(b,winBest(normAr(h),ta),winBest(normLat(h),tl));return b}
 
 // iPad/iPhone fallback: speech engine heard nothing -> check the microphone level directly
-let srDead=false;
+let srDead=false,srWorked=false;
 function levelCheck(box,onDone,label){
  srDead=true;
  const show=(m,live,extra='')=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${m}</div><div class="meter"><i id="mt"></i></div>${extra}`;const b=box.querySelector('#mic');if(b&&!live)b.onclick=run};
@@ -808,27 +808,29 @@ function levelCheck(box,onDone,label){
 function listen(ar,tr,box,onDone,label,maxT){
  const lab=label||`Tap the mic and say <b>${esc(tr)}</b>`;if(micBlocked)return onDone(null);if(!SR||srDead)return levelCheck(box,onDone,lab);
  let tries=0,errs=0;
- const ui=(msg,live)=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${msg}</div><div class="meter"><i id="mt"></i></div>`;box.querySelector('#mic').onclick=go};
+ const ui=(msg,live)=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${msg}</div><div class="meter"><i id="mt"></i></div>`;if(!live)box.querySelector('#mic').onclick=go};
  let langs=['ar-LB','ar-SA','ar'],li=0;
- const go=()=>{vstop();let rec;try{rec=new SR()}catch(e){return levelCheck(box,onDone,lab)}
+ let running=false;
+ const go=()=>{if(running)return;vstop();let rec;try{rec=new SR()}catch(e){return levelCheck(box,onDone,lab)}running=true;
   // iPad/iPhone: release the audio session used for voice playback so the mic can capture
   try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
   const resumeAudio=()=>{try{if(actx&&actx.state==='suspended')actx.resume()}catch(e){}};
   rec.lang=langs[li];rec.maxAlternatives=5;rec.interimResults=false;rec.continuous=false;ui('Listening… say it now!',true);let got=false,failed=false,done=false;
   const guard=setTimeout(()=>{if(!got){try{rec.stop()}catch(e){}}},8000);
-  rec.onresult=e=>{got=true;clearTimeout(guard);resumeAudio();const alts=[];for(const r of e.results)for(let k=0;k<r.length;k++)alts.push(r[k].transcript);
+  rec.onresult=e=>{got=true;srWorked=true;clearTimeout(guard);resumeAudio();const alts=[];for(const r of e.results)for(let k=0;k<r.length;k++)alts.push(r[k].transcript);
    const sc=score(alts,ar,tr),pct=Math.round(sc*100);tries++;const col=sc>=PASS?'var(--green)':'var(--yellow)';
    if(sc>=PASS){ui(`I heard: “${esc(alts[0])}” · ${pct}% match`,false);setTimeout(()=>onDone(true,pct),700)}
    else if(maxT&&tries>=maxT){ui(`${pct}% match. Let's try it another way!`,false);setTimeout(()=>onDone(false,pct),1100)}
    else ui(`Almost! ${pct}% match. Tap the mic and try again.${maxT?` (${maxT-tries} more ${maxT-tries===1?'try':'tries'})`:''}`,false);
    const m=box.querySelector('#mt');if(m){m.style.width=pct+'%';m.style.background=col}};
-  rec.onerror=e=>{failed=true;clearTimeout(guard);
+  rec.onerror=e=>{failed=true;clearTimeout(guard);running=false;
+   if(e.error==='aborted'){resumeAudio();ui('Tap the mic and try again!',false);return}
    if(e.error==='language-not-supported'&&li<langs.length-1){li++;ui('Tap the mic and try again!',false);return}
-   if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){srDead=true;resumeAudio();levelCheck(box,onDone,lab)}else{errs++;li=(li+1)%langs.length;if(errs>=2){resumeAudio();levelCheck(box,onDone,lab)}else ui("I didn't hear you. Tap the mic and try again!",false)}};
-  rec.onend=()=>{clearTimeout(guard);if(done)return;done=true;resumeAudio();
-   if(!got&&!failed){errs++;li=(li+1)%langs.length;if(errs>=2)levelCheck(box,onDone,lab);else ui("I didn't hear you. Tap the mic and say it a bit louder!",false)}
+   if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){srDead=true;resumeAudio();levelCheck(box,onDone,lab)}else{errs++;li=(li+1)%langs.length;if(errs>=2&&!srWorked){resumeAudio();levelCheck(box,onDone,lab)}else ui("I didn't hear you. Tap the mic and try again!",false)}};
+  rec.onend=()=>{clearTimeout(guard);running=false;if(done)return;done=true;resumeAudio();
+   if(!got&&!failed){errs++;li=(li+1)%langs.length;if(errs>=2&&!srWorked)levelCheck(box,onDone,lab);else ui("I didn't hear you. Tap the mic and say it a bit louder!",false)}
    else{const m=$('mic');if(!got&&m)m.classList.remove('live')}};
-  try{rec.start()}catch(e){resumeAudio();levelCheck(box,onDone,lab)}};
+  try{rec.start()}catch(e){running=false;resumeAudio();if(e&&e.name==='InvalidStateError'){ui('Tap the mic and try again!',false);return}levelCheck(box,onDone,lab)}};
  ui(label||`Tap the mic and say <b>${esc(tr)}</b>`,false);
 }
 
