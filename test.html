@@ -813,7 +813,7 @@ function levelCheck(box,onDone,label){
  }
  show(label||'Tap the mic and say it!',false);
 }
-function listen(ar,tr,box,onDone,label){
+function listen(ar,tr,box,onDone,label,maxT){
  const lab=label||`Tap the mic and say <b>${esc(tr)}</b>`;if(micBlocked)return onDone(null);if(!SR||srDead)return levelCheck(box,onDone,lab);
  let tries=0,errs=0;
  const ui=(msg,live)=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${msg}</div><div class="meter"><i id="mt"></i></div>`;box.querySelector('#mic').onclick=go};
@@ -827,7 +827,8 @@ function listen(ar,tr,box,onDone,label){
   rec.onresult=e=>{got=true;clearTimeout(guard);resumeAudio();const alts=[];for(const r of e.results)for(let k=0;k<r.length;k++)alts.push(r[k].transcript);
    const sc=score(alts,ar,tr),pct=Math.round(sc*100);tries++;const col=sc>=PASS?'var(--green)':'var(--yellow)';
    if(sc>=PASS){ui(`I heard: “${esc(alts[0])}” · ${pct}% match`,false);setTimeout(()=>onDone(true,pct),700)}
-   else ui(`Almost! ${pct}% match. Tap the mic and try again.`,false);
+   else if(maxT&&tries>=maxT){ui(`${pct}% match. Let's keep going – listen to the answer!`,false);setTimeout(()=>onDone(false,pct),900)}
+   else ui(`Almost! ${pct}% match. Tap the mic and try again.${maxT?` (${maxT-tries} more ${maxT-tries===1?'try':'tries'})`:''}`,false);
    const m=box.querySelector('#mt');if(m){m.style.width=pct+'%';m.style.background=col}};
   rec.onerror=e=>{failed=true;clearTimeout(guard);
    if(e.error==='language-not-supported'&&li<langs.length-1){li++;ui('Tap the mic and try again!',false);return}
@@ -1222,22 +1223,23 @@ function repLines(){if(repLines.c)return repLines.c;const out=[];let ord=0;
   if(tk.q&&tk.q.en)out.push({k:'q_'+vb+'_'+j,ar:tk.q.ar,tr:tk.q.tr,en:tk.q.en,ord,vb});
   if(tk.a&&typeof tk.a==='object'&&tk.a.en)out.push({k:'a_'+vb+'_'+j,ar:tk.a.ar,tr:tk.a.tr,en:tk.a.en,ord,vb})})})});
  return repLines.c=out}
-const repOk=x=>{const t=noEmo(fillName(gx(x.tr)||'')).trim();return vkey(x.k)&&gx(x.ar)&&t.split(/\s+/).length>=2&&!/…|\.\.\./.test(t)};
-function repItem(x){return {t:'repeat',k:x.k,ar:noEmo(fillName(gx(x.ar))).trim(),tr:noEmo(fillName(gx(x.tr))).trim(),en:fillName(x.en)}}
-function repFor(vb,n=1){const L=repLines(),me=L.find(x=>x.vb===vb);const ord=me?me.ord:1e9;const nw=x=>noEmo(fillName(gx(x.tr)||'')).trim().split(/\s+/).length,lg=a=>[...a.filter(x=>nw(x)>=3),...a.filter(x=>nw(x)<3)];const cur=lg(shuffle(L.filter(x=>x.vb===vb&&repOk(x)))),old=lg(shuffle(L.filter(x=>x.ord<ord&&repOk(x))));return [...cur.slice(0,1),...old].slice(0,n).map(repItem)}
+const repClean=v=>noEmo(fillName(gx(v)||'')).replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+const repOk=x=>{const t=repClean(x.tr);return vkey(x.k)&&repClean(x.ar)&&!/\d/.test(t)&&t.split(/\s+/).length>=2&&!/…|\.\.\./.test(t)};
+function repItem(x){return {t:'repeat',k:x.k,ar:repClean(x.ar),tr:repClean(x.tr),en:fillName(x.en)}}
+function repFor(vb,n=1){const L=repLines(),me=L.find(x=>x.vb===vb);const ord=me?me.ord:1e9;const nw=x=>repClean(x.tr).split(/\s+/).length,lg=a=>[...a.filter(x=>nw(x)>=3),...a.filter(x=>nw(x)<3)];const cur=lg(shuffle(L.filter(x=>x.vb===vb&&repOk(x)))),old=lg(shuffle(L.filter(x=>x.ord<ord&&repOk(x))));return [...cur.slice(0,1),...old].slice(0,n).map(repItem)}
 function exRepeat(it){
  const who=P&&P.char==='zena'?'Zena':'Karim';say(it.k);
  frame(guideHTML(`Repeat after ${who}!`,'happy',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="rplay" style="margin-bottom:8px">${IC('speaker','in')} Listen again</button><div class="ar" style="font-size:28px">${it.ar}</div><b style="font-size:22px;color:var(--teal-d)">${esc(it.tr)}</b></div><div class="yourturn" id="ry"></div>`);
  $('rplay').onclick=()=>{sfx.tap();say(it.k)};
  const end=ok=>{if(ok!==null){RUN.n++;if(ok)RUN.ok++;G.speak.n++;if(ok){G.speak.ok++;questTick('say')}ok?sfx.ok():sfx.no();react(ok)}
-  foot(ok,`${ok?praise()+' '+IC('star','in'):ok===false?'Good try!':''}<div style="font-weight:600;margin-top:6px">Meaning: ${esc(it.en)}</div>`)};
- if((SR||navigator.mediaDevices)&&!micBlocked){listen(it.ar,it.tr,$('ry'),res=>end(res===null?null:!!res),'Tap the mic and say it!');
+  if(ok===false)say(it.k);foot(ok,`${ok?praise()+' '+IC('star','in'):ok===false?'Good try! Listen once more.':''}<div style="font-weight:600;margin-top:6px">Meaning: ${esc(it.en)}</div>`)};
+ if((SR||navigator.mediaDevices)&&!micBlocked){listen(it.ar,it.tr,$('ry'),res=>end(res===null?null:!!res),'Tap the mic and say it!',3);
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>end(null)}
  else end(null);
 }
 function startTryRep(){app.innerHTML=`<div class="screen center"><h1>Repeat after Zena / Karim</h1><p class="sub">Listen to a whole sentence, then say it back. Nothing is saved.</p><p class="note">Use a normal (not private) browser tab so the word check works. Sound up!</p><button class="btn wide" id="tgo">Start</button></div>`;
  $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));
-  RUN={title:'Repeat after me',items:shuffle(repLines().filter(x=>repOk(x)&&noEmo(fillName(gx(x.tr)||'')).trim().split(/\s+/).length>=3)).slice(0,8).map(repItem),i:0,ok:0,n:0,mode:'try',back:startTryRep};step()}}
+  RUN={title:'Repeat after me',items:(()=>{const seen=new Set(),u=shuffle(repLines().filter(repOk)).filter(x=>{const t=repClean(x.tr);if(seen.has(t))return false;seen.add(t);return true});const nw=x=>repClean(x.tr).split(/\s+/).length;return [...u.filter(x=>nw(x)>=3),...u.filter(x=>nw(x)<3)].slice(0,8).map(repItem)})(),i:0,ok:0,n:0,mode:'try',back:startTryRep};step()}}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
@@ -1301,7 +1303,7 @@ function exSay(it){
  say('ex_say');frame(guideHTML(`${it.review?'<span class="note">Review · </span>':''}Say this in Lebanese:<div style="font-size:24px;font-weight:800">“${esc(w.en)}”</div>`,'think',null,'ex_say')+`${w.pic?`<div style="text-align:center">${optVisual(w.pic)}</div>`:''}<div class="yourturn" id="sy"></div><div id="hb" style="margin-top:10px"></div>`);
  const reveal=()=>{if(!$('hb'))return;$('hb').innerHTML=`<div class="hint"><span class="ar" style="font-size:26px">${w.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(w.tr)}</b></div>`};
  const done=ok=>{RUN.n++;if(ok)RUN.ok++;mark(it.id,ok);requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);reveal();if(!ok)say('w_'+it.id);foot(ok,ok?praise()+' '+IC('star','in'):'Keep practising!',ok?'':'')};
- if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,$('sy'),res=>{if(res===null)return self();G.speak.n++;if(res){G.speak.ok++;questTick('say')}done(!!res)},'Tap the mic and say it!');
+ if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,$('sy'),res=>{if(res===null)return self();G.speak.n++;if(res){G.speak.ok++;questTick('say')}done(!!res)},'Tap the mic and say it!',3);
   if(RUN.mode!=='test'){$('hb').innerHTML=`<div style="text-align:center"><button class="btn ghost" id="hnt">Show me</button></div>`;$('hnt').onclick=reveal}
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>{RUN.i++;step()}}
  else self();
