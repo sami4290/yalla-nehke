@@ -827,7 +827,7 @@ function listen(ar,tr,box,onDone,label,maxT){
   rec.onresult=e=>{got=true;clearTimeout(guard);resumeAudio();const alts=[];for(const r of e.results)for(let k=0;k<r.length;k++)alts.push(r[k].transcript);
    const sc=score(alts,ar,tr),pct=Math.round(sc*100);tries++;const col=sc>=PASS?'var(--green)':'var(--yellow)';
    if(sc>=PASS){ui(`I heard: “${esc(alts[0])}” · ${pct}% match`,false);setTimeout(()=>onDone(true,pct),700)}
-   else if(maxT&&tries>=maxT){ui(`${pct}% match. Let's keep going – listen to the answer!`,false);setTimeout(()=>onDone(false,pct),900)}
+   else if(maxT&&tries>=maxT){ui(`${pct}% match. Let's try it another way!`,false);setTimeout(()=>onDone(false,pct),1100)}
    else ui(`Almost! ${pct}% match. Tap the mic and try again.${maxT?` (${maxT-tries} more ${maxT-tries===1?'try':'tries'})`:''}`,false);
    const m=box.querySelector('#mt');if(m){m.style.width=pct+'%';m.style.background=col}};
   rec.onerror=e=>{failed=true;clearTimeout(guard);
@@ -852,7 +852,7 @@ const learned=()=>Object.keys(G.w).filter(k=>W[k]);
 // ---------- spaced repetition ----------
 const INT=[0,1,2,4,7,14].map(d=>d*864e5);
 // per-skill tracking: mean (pick meaning), say (produce Lebanese), hear (listen), use (convo, boy/girl)
-const SKT={meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear',odd:'mean'};
+const SKT={gap:'use',meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear',odd:'mean'};
 function skUp(r,sk,ok){if(!sk)return;r.k=r.k||{};const q=r.k[sk]||{s:0,ok:0,bad:0};if(ok){q.s=Math.min(5,q.s+1);q.ok++}else{q.s=Math.max(0,q.s-2);q.bad++}r.k[sk]=q}
 function curSk(){const it=RUN&&RUN.items&&RUN.items[RUN.i];return it?SKT[it.t]:null}
 function mark(id,ok,sk){if(!W[id]||RUN&&RUN.mode==='try')return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
@@ -880,7 +880,7 @@ function shell(inner){
  app.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{sfx.tap();tab=b.dataset.t;route()});
  window.scrollTo(0,0);
 }
-function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(TRYQ==='rep'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryRep()}if(TRYQ==='l2'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL2()}if(TRYQ==='l45'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL45()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
+function route(){if(!P)return setup(true);if(TRYQ==='new'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTry()}if(TRYQ==='rep'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryRep()}if(TRYQ==='gap'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryRep(true)}if(TRYQ==='l2'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL2()}if(TRYQ==='l45'&&!route.tried){route.tried=1;vwarm(['w','p']);return startTryL45()}if(!route.init){route.init=1;const open=COURSE.filter(l=>levelOpen(l));const act=[...open].reverse().find(l=>l.id<=P.level&&currentNode(l))||open.find(l=>currentNode(l))||open[open.length-1];if(act)viewLevel=act.id}({map:mapScreen,practice:practiceScreen,rewards:rewardsScreen,parents:()=>parentGate(parentScreen)}[tab])()}
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){if(typeof TEST!=='undefined')return testHome();
@@ -1122,7 +1122,7 @@ function result(ok,id,correctTxt){
 function step(){
  if(typeof chatClear==='function')chatClear();if(typeof ST2TOK!=='undefined')ST2TOK++;if(typeof vnStop==='function')vnStop();
  if(RUN.i>=RUN.items.length)return finish();
- const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat}[it.t])(it);
+ const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap}[it.t])(it);
 }
 function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,it.vid));foot(null,'');say(it.vid)}
 function exPick(it){let sel=null;
@@ -1233,13 +1233,28 @@ function exRepeat(it){
  $('rplay').onclick=()=>{sfx.tap();say(it.k)};
  const end=ok=>{if(ok!==null){RUN.n++;if(ok)RUN.ok++;G.speak.n++;if(ok){G.speak.ok++;questTick('say')}ok?sfx.ok():sfx.no();react(ok)}
   if(ok===false)say(it.k);foot(ok,`${ok?praise()+' '+IC('star','in'):ok===false?'Good try! Listen once more.':''}<div style="font-weight:600;margin-top:6px">Meaning: ${esc(it.en)}</div>`)};
- if((SR||navigator.mediaDevices)&&!micBlocked){listen(it.ar,it.tr,$('ry'),res=>end(res===null?null:!!res),'Tap the mic and say it!',3);
+ if((SR||navigator.mediaDevices)&&!micBlocked){listen(it.ar,it.tr,$('ry'),res=>{if(res===false){G.speak.n++;RUN.items[RUN.i]=gapItem(it);return step()}end(res===null?null:!!res)},'Tap the mic and say it!',2);
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>end(null)}
  else end(null);
 }
-function startTryRep(){app.innerHTML=`<div class="screen center"><h1>Repeat after Zena / Karim</h1><p class="sub">Listen to a whole sentence, then say it back. Nothing is saved.</p><p class="note">Use a normal (not private) browser tab so the word check works. Sound up!</p><button class="btn wide" id="tgo">Start</button></div>`;
+function startTryRep(gap){app.innerHTML=`<div class="screen center"><h1>Repeat after Zena / Karim</h1><p class="sub">Listen to a whole sentence, then say it back. Nothing is saved.</p><p class="note">Use a normal (not private) browser tab so the word check works. Sound up!</p><button class="btn wide" id="tgo">Start</button></div>`;
  $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));
-  RUN={title:'Repeat after me',items:(()=>{const seen=new Set(),u=shuffle(repLines().filter(repOk)).filter(x=>{const t=repClean(x.tr);if(seen.has(t))return false;seen.add(t);return true});const nw=x=>repClean(x.tr).split(/\s+/).length;return [...u.filter(x=>nw(x)>=3),...u.filter(x=>nw(x)<3)].slice(0,8).map(repItem)})(),i:0,ok:0,n:0,mode:'try',back:startTryRep};step()}}
+  RUN={title:'Repeat after me',items:(()=>{const seen=new Set(),u=shuffle(repLines().filter(repOk)).filter(x=>{const t=repClean(x.tr);if(seen.has(t))return false;seen.add(t);return true});const nw=x=>repClean(x.tr).split(/\s+/).length;return [...u.filter(x=>nw(x)>=3),...u.filter(x=>nw(x)<3)].slice(0,8).map(repItem).map(x=>gap?gapItem(x):x)})(),i:0,ok:0,n:0,mode:'try',back:()=>startTryRep(gap)};step()}}
+// ---------- Fill the gap: fallback when a child can't say a sentence after 2 tries ----------
+const gtok=t=>t.split(/\s+/).filter(Boolean);
+const gclean=w=>w.replace(/[؟?!.,،:;"“”]/g,'');
+function gapItem(r){const tt=gtok(r.tr),ta=gtok(r.ar);let bi=0;tt.forEach((w,i)=>{if(gclean(w).length>gclean(tt[bi]).length)bi=i});const ans=gclean(tt[bi]);
+ const pool=new Set();repLines().forEach(x=>gtok(repClean(x.tr)).forEach(w=>{const c=gclean(w);if(c.length>=3&&c.toLowerCase()!==ans.toLowerCase())pool.add(c)}));learned().forEach(k=>{const c=gclean(String(word(k).tr));if(c.length>=3&&!/\s/.test(c)&&c.toLowerCase()!==ans.toLowerCase())pool.add(c)});
+ return {t:'gap',k:r.k,tr:r.tr,ar:r.ar,en:r.en,bi,ans,aligned:ta.length===tt.length,opts:shuffle([ans,...shuffle([...pool]).slice(0,3)])}}
+function exGap(it){
+ const tt=gtok(it.tr),ta=gtok(it.ar),blank='<span style="display:inline-block;min-width:70px;border-bottom:3px solid var(--teal-d);margin:0 4px">&nbsp;</span>';
+ const trB=tt.map((w,i)=>i===it.bi?blank+esc(w.slice(gclean(w).length?w.indexOf(gclean(w))+gclean(w).length:w.length)):esc(w)).join(' ');
+ const arB=it.aligned?ta.map((w,i)=>i===it.bi?blank:w).join(' '):'';
+ say(it.k);
+ frame(guideHTML(`Let's try it another way! Fill the gap.<div class="note">${esc(it.en)}</div>`,'think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="rplay" style="margin-bottom:8px">${IC('speaker','in')} Listen again</button>${arB?`<div class="ar" style="font-size:26px">${arB}</div>`:''}<b style="font-size:22px;color:var(--teal-d)">${trB}</b></div><div class="opts list">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}" data-k="${o===it.ans?1:0}"><span class="ot">${esc(o)}</span></button>`).join('')}</div>`);
+ $('rplay').onclick=()=>{sfx.tap();say(it.k)};
+ choose(it,o=>o===it.ans,`${it.tr}`);
+}
 const NOPAIR=[['khalto','amto']];function clash(a,b){return a===b||word(a).en===word(b).en||NOPAIR.some(p=>p.includes(a)&&p.includes(b))}
 function options(id,pool,n=4){const pick=[];const add=l=>{for(const x of shuffle(l)){if(pick.length>=n-1)break;if(W[x]&&!clash(x,id)&&!pick.some(p=>clash(p,x)))pick.push(x)}};
  add(pool||learned());add(learned());if(RUN&&RUN.u)add(RUN.u.lessons.slice(0,(RUN.li==null?RUN.u.lessons.length-1:RUN.li)+1).flatMap(l=>l.words));if(pick.length<n-1)add(Object.keys(W));return shuffle([id,...pick])}
@@ -1303,7 +1318,7 @@ function exSay(it){
  say('ex_say');frame(guideHTML(`${it.review?'<span class="note">Review · </span>':''}Say this in Lebanese:<div style="font-size:24px;font-weight:800">“${esc(w.en)}”</div>`,'think',null,'ex_say')+`${w.pic?`<div style="text-align:center">${optVisual(w.pic)}</div>`:''}<div class="yourturn" id="sy"></div><div id="hb" style="margin-top:10px"></div>`);
  const reveal=()=>{if(!$('hb'))return;$('hb').innerHTML=`<div class="hint"><span class="ar" style="font-size:26px">${w.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(w.tr)}</b></div>`};
  const done=ok=>{RUN.n++;if(ok)RUN.ok++;mark(it.id,ok);requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);reveal();if(!ok)say('w_'+it.id);foot(ok,ok?praise()+' '+IC('star','in'):'Keep practising!',ok?'':'')};
- if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,$('sy'),res=>{if(res===null)return self();G.speak.n++;if(res){G.speak.ok++;questTick('say')}done(!!res)},'Tap the mic and say it!',3);
+ if((SR||navigator.mediaDevices)&&!micBlocked){listen(w.ar,w.tr,$('sy'),res=>{if(res===null)return self();G.speak.n++;if(res){G.speak.ok++;questTick('say')}if(res===false){G.speak.n++;RUN.items[RUN.i]={t:'arabic',id:it.id,pool:it.pool||learned(),review:it.review};return step()}done(!!res)},'Tap the mic and say it!',2);
   if(RUN.mode!=='test'){$('hb').innerHTML=`<div style="text-align:center"><button class="btn ghost" id="hnt">Show me</button></div>`;$('hnt').onclick=reveal}
   const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>{RUN.i++;step()}}
  else self();
