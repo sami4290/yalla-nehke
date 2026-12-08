@@ -1197,7 +1197,7 @@ function exGap(it){
  const trB=tt.map((w,i)=>i===it.bi?blank+esc(w.slice(gclean(w).length?w.indexOf(gclean(w))+gclean(w).length:w.length)):esc(w)).join(' ');
  const arB=it.aligned?ta.map((w,i)=>i===it.bi?blank:w).join(' '):'';
  say(it.k);
- frame(guideHTML(`Let's try it another way! Fill the gap.<div class="note">${esc(it.en)}</div>`,'think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="rplay" style="margin-bottom:8px">${IC('speaker','in')} Listen again</button>${arB?`<div class="ar" style="font-size:26px">${arB}</div>`:''}<b style="font-size:22px;color:var(--teal-d)">${trB}</b></div><div class="opts list">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}" data-k="${o===it.ans?1:0}"><span class="ot">${esc(o)}</span></button>`).join('')}</div>`);
+ frame(guideHTML(`Let's try it another way! Fill the gap.`,'think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="rplay" style="margin-bottom:8px">${IC('speaker','in')} Listen again</button>${arB?`<div class="ar" style="font-size:26px">${arB}</div>`:''}<b style="font-size:22px;color:var(--teal-d)">${trB}</b><div style="margin-top:8px;font-size:18px;font-weight:600;color:var(--ink,#123)">${esc(it.en)}</div></div><div class="opts list">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}" data-k="${o===it.ans?1:0}"><span class="ot">${esc(o)}</span></button>`).join('')}</div>`);
  $('rplay').onclick=()=>{sfx.tap();say(it.k)};
  choose(it,o=>o===it.ans,`${it.tr}`);
 }
