@@ -34,16 +34,18 @@ let done={},cur=0,stream=null,mr=null,chunks=[],user=null;
 function counts(){const n=Object.keys(done).length;$('cnt').textContent=`${n} of ${G.length} lessons recorded · ${G.length-n} to go`;$('pb').style.width=(n/G.length*100)+'%'}
 function render(){const g=G[cur],d=done[g.id];
  $('main').innerHTML=`<div class="card"><div class="num">Lesson ${cur+1} of ${G.length} · <b style="color:#2E7BE6">${esc(g.t)}</b> ${d?`<span class="done">✓ recorded (${d} found)</span>`:''}</div>
- <p class="note" style="margin:10px 0">Tap 🎙 once. Read all ${g.lines.length} lines <b>in order</b>. After each line, pause and count "one" in your head. Tap 🎙 to stop.</p>
+ <p class="note" style="margin:10px 0">Tap 🎙 once. Read all ${g.lines.length} lines <b>in order</b>. After each line, pause and count "one, two" in your head (a longer pause than any comma). Tap 🎙 to stop.</p>
  <ol style="padding-left:24px;margin:0">${g.lines.map(x=>`<li style="margin:10px 0"><div style="font-size:21px;font-weight:700;color:#2E7BE6">${esc(x[1])}</div><div class="ar" style="font-size:24px;text-align:right;direction:rtl">${esc(x[2])}</div><div class="small" style="color:#678">${esc(x[3])}</div></li>`).join('')}</ol>
  <div class="ctr"><button id="pv">◀ Prev</button><button class="rec" id="rb">🎙</button>${d?'<button id="pl">▶ Play</button>':''}<button id="nx">Next ▶</button></div><div class="st" id="st">${d?'Tap 🎙 to re-record this lesson':'Tap 🎙 to start'}</div></div>
  <div class="list">${G.map((x,i)=>`<div class="row ${i===cur?'cur':''}" data-i="${i}"><span class="small">${i+1}</span><span class="small">${esc(x.t)}</span><span class="done">${done[x.id]?'✓':''}</span></div>`).join('')}</div>`;
  $('pv').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}};$('nx').onclick=()=>{if(cur<G.length-1){cur++;render();scrollTo(0,0)}};$('rb').onclick=toggle;if($('pl'))$('pl').onclick=()=>play(g.id);
  document.querySelectorAll('.row').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render();scrollTo(0,0)})}
-async function countSegs(blob){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());const x=buf.getChannelData(0),sr=buf.sampleRate,hop=Math.round(sr*0.02),E=[];
- for(let i=0;i+hop<=x.length;i+=hop){let s=0;for(let j=i;j<i+hop;j++)s+=x[j]*x[j];E.push(Math.sqrt(s/hop))}
+async function countSegs(blob,want){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());const x=buf.getChannelData(0),sr=buf.sampleRate,hop=Math.round(sr*0.02),E=[];
+ for(let i=0;i+hop<=x.length;i+=hop){let s=0;for(let j=i;j<i+hop;j++)s+=x[j]*x[j];E.push(Math.sqrt(s/hop))}ac.close();
  const so=[...E].sort((a,b)=>a-b),thr=Math.max(so[Math.floor(so.length*0.95)]*0.12,so[Math.floor(so.length*0.2)]*3,0.004);
- let segs=0,inS=false,sil=0,len=0;for(const e of E){if(e>thr){if(!inS){inS=true;len=0}len++;sil=0}else if(inS){sil++;if(sil>=22){if(len>=7)segs++;inS=false}}}if(inS&&len>=7)segs++;ac.close();return segs}catch(e){return -1}}
+ const segs=[];let s0=-1,last=-1;E.forEach((e,i)=>{if(e>thr){if(s0<0)s0=i;last=i}else if(s0>=0&&i-last>=10){if(last-s0>=5)segs.push([s0,last]);s0=-1}});if(s0>=0&&last-s0>=5)segs.push([s0,last]);
+ if(segs.length<want)return segs.length;const gaps=segs.slice(1).map((s,i)=>s[0]-segs[i][1]).sort((a,b)=>b-a);
+ if(segs.length===want)return want;const g1=gaps[want-2],g2=gaps[want-1];return (g1>=25&&g1>=g2*1.5)?want:segs.length}catch(e){return -1}}
 async function toggle(){
  if(mr&&mr.state==='recording'){mr.stop();return}
  try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){$('st').textContent='Microphone blocked – allow it in the browser settings.';return}
@@ -51,7 +53,7 @@ async function toggle(){
  chunks=[];mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:96000}:{});const g=G[cur];
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
  mr.onstop=async()=>{$('rb').classList.remove('live');$('st').textContent='Checking…';const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
-  const n=await countSegs(b),want=g.lines.length;
+  const want=g.lines.length,n=await countSegs(b,want);
   const b64=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result.split(',')[1]);f.readAsDataURL(b)});
   const {error}=await SB.from('voice_recs').upsert({user_id:user.id,voice:'l3',line_id:g.id,num:cur+1,mime:b.type,audio_b64:b64,clean_b64:null,clean_mime:null,clean_info:JSON.stringify({found:n,want}),updated_at:new Date().toISOString()});
   if(error){$('st').textContent='Not saved: '+error.message;return}
