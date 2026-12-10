@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ElevenLabs word test</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:16px auto;padding:0 12px;color:#123}.c{border:2px solid #dde7ee;border-radius:14px;padding:10px 12px;margin:10px 0}
+.ar{font-size:28px;direction:rtl;text-align:right}.tr{font-weight:700}.en{color:#567}.row{display:flex;gap:8px;align-items:center;margin-top:8px}.row b{width:60px}
+button{font-size:16px;padding:8px 12px;border-radius:10px;border:2px solid #cde;background:#fff}button.ok{background:#1cc5b7;color:#fff;border-color:#1cc5b7}button.no{background:#e66;color:#fff;border-color:#e66}
+#save{width:100%;font-size:18px;padding:14px;border:0;border-radius:14px;background:#1cc5b7;color:#fff;font-weight:700;margin-top:10px}textarea{width:100%;box-sizing:border-box;min-height:60px;font-size:15px;margin-top:10px}</style></head><body>
+<h1 style="font-size:21px">ElevenLabs v3 · Lebanese accent test (words)</h1><p>Zena = Mimi (Native Lebanese) · Karim = Rami. Tap ▶ to hear each word. Tap ✓ if the accent is right, ✗ if not. Then <b>Save</b>.</p>
+<div id="L"></div><textarea id="cm" placeholder="Comment (optional)"></textarea><button id="save">Save</button><p id="msg" style="font-weight:700"></p>
+<audio id="az" src="eltest/zena_w1.mp3" preload="auto"></audio><audio id="ak" src="eltest/karim_w1.mp3" preload="auto"></audio>
+<script>
+const D=[{"ar": "جرس", "tr": "jaras", "en": "doorbell", "z": [0.1, 0.8], "k": [0.2, 1.2]}, {"ar": "قهوة", "tr": "ʾahwe", "en": "coffee", "z": [1.3, 2.2], "k": [1.58, 2.12]}, {"ar": "طحين", "tr": "ṭḥīn", "en": "flour", "z": [2.45, 3.1], "k": [2.82, 3.48]}, {"ar": "عجينة", "tr": "ʿajīne", "en": "dough", "z": [3.6, 4.55], "k": [4.38, 5.08]}, {"ar": "غيمة", "tr": "ghayme", "en": "cloud", "z": [4.85, 5.42], "k": [6.02, 6.68]}, {"ar": "مكنسة", "tr": "mekense", "en": "broom", "z": [6.0, 6.8], "k": [7.58, 8.24]}];const KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4';const M={};let tm;
+function play(v,s,e){const a=document.getElementById(v==='z'?'az':'ak');document.querySelectorAll('audio').forEach(x=>x.pause());clearTimeout(tm);a.currentTime=s;a.play();tm=setTimeout(()=>a.pause(),(e-s)*1000)}
+D.forEach((d,i)=>{const c=document.createElement('div');c.className='c';c.innerHTML='<div class="ar">'+d.ar+'</div><div class="tr">'+d.tr+'</div><div class="en">'+d.en+'</div>'+['z','k'].map(v=>'<div class="row"><b>'+(v==='z'?'Zena':'Karim')+'</b><button data-p="'+v+'">▶</button><button data-v="'+v+'" data-r="1">✓</button><button data-v="'+v+'" data-r="0">✗</button></div>').join('');
+ c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>play(b.dataset.p,...d[b.dataset.p]));
+ c.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const v=b.dataset.v;M[d.tr+'_'+v]=+b.dataset.r;c.querySelectorAll('[data-v="'+v+'"]').forEach(x=>x.className='');b.className=b.dataset.r==='1'?'ok':'no'});
+ document.getElementById('L').appendChild(c)});
+document.getElementById('save').onclick=async()=>{const s=Object.entries(M).map(([k,v])=>k+(v?' ✓':' ✗')).join(', ');const cm=document.getElementById('cm').value;
+ const row={tester:'Sami',comment:'eleven v3 word accent test: '+s+(cm?' | '+cm:''),item_type:'el-test',item:JSON.stringify(M),page:'el-word-test'};
+ const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+ document.getElementById('msg').textContent=r.ok?'Saved ✔':'Save failed ('+r.status+')'};
+</script></body></html>
