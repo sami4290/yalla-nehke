@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick Teta & Jiddo voices</title>
+<style>body{font-family:system-ui,sans-serif;max-width:560px;margin:16px auto;padding:0 12px;color:#123}h2{color:#0a7d74;margin-top:22px}.o{border:2px solid #dde7ee;border-radius:14px;padding:10px;margin:8px 0;display:flex;gap:10px;align-items:center}.o.sel{border-color:#1cc5b7;background:#effbfa}audio{flex:1}button{font-size:16px;padding:8px 14px;border-radius:10px;border:2px solid #cde;background:#fff}#save{width:100%;font-size:18px;padding:14px;border:0;border-radius:14px;background:#1cc5b7;color:#fff;font-weight:700;margin-top:14px}</style></head><body>
+<h1 style="font-size:21px">Pick the voice for Teta and Jiddo</h1><p>Only the <b>sound of the voice</b> matters (age, warmth). The accent will come from your own recordings.</p>
+<div id="L"></div><textarea id="cm" placeholder="Comment (optional)" style="width:100%;min-height:50px;margin-top:10px"></textarea><button id="save">Save</button><p id="msg" style="font-weight:700"></p>
+<script>
+const KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4',P={};
+[['teta','Teta 👵'],['jiddo','Jiddo 👴']].forEach(([k,t])=>{const h=document.createElement('h2');h.textContent=t;L.appendChild(h);
+ [1,2,3].forEach(i=>{const d=document.createElement('div');d.className='o';d.innerHTML=`<b>${i}</b><audio controls preload="none" src="vpick/${k}${i}.mp3"></audio><button>Pick</button>`;
+ d.querySelector('button').onclick=()=>{P[k]=i;document.querySelectorAll('.o[data-k="'+k+'"]').forEach(x=>x.classList.remove('sel'));d.classList.add('sel')};d.dataset.k=k;L.appendChild(d)})});
+save.onclick=async()=>{const s='teta='+(P.teta||'-')+', jiddo='+(P.jiddo||'-');const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:'Sami',comment:'voice pick: '+s+(cm.value?' | '+cm.value:''),item_type:'voice-pick',item:JSON.stringify(P),page:'voice-pick'})});msg.textContent=r.ok?'Saved ✔ ('+s+')':'Save failed'};
+</script></body></html>
