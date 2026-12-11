@@ -32,42 +32,36 @@ const SB=window.supabase.createClient('https://uadeadufficsfsjirabz.supabase.co'
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done={},cur=0,stream=null,mr=null,chunks=[],user=null;
 function counts(){const n=Object.keys(done).length;$('cnt').textContent=`${n} of ${G.length} lessons recorded · ${G.length-n} to go`;$('pb').style.width=(n/G.length*100)+'%'}
+let marks=[],li=0,t0=0;
 function render(){const g=G[cur],d=done[g.id];
- $('main').innerHTML=`<div class="card"><div class="num">Lesson ${cur+1} of ${G.length} · <b style="color:#2E7BE6">${esc(g.t)}</b> ${d?`<span class="done">✓ recorded (${d} found)</span>`:''}</div>
- <p class="note" style="margin:10px 0">Tap 🎙 once. Read all ${g.lines.length} lines <b>in order</b>. After each line, pause and count "one, two" in your head (a longer pause than any comma). Tap 🎙 to stop.</p>
- <ol style="padding-left:24px;margin:0">${g.lines.map(x=>`<li style="margin:10px 0"><div style="font-size:21px;font-weight:700;color:#2E7BE6">${esc(x[1])}</div><div class="ar" style="font-size:24px;text-align:right;direction:rtl">${esc(x[2])}</div><div class="small" style="color:#678">${esc(x[3])}</div></li>`).join('')}</ol>
- <div class="ctr"><button id="pv">◀ Prev</button><button class="rec" id="rb">🎙</button>${d?'<button id="pl">▶ Play</button>':''}<button id="nx">Next ▶</button></div><div class="st" id="st">${d?'Tap 🎙 to re-record this lesson':'Tap 🎙 to start'}</div></div>
+ $('main').innerHTML=`<div class="card"><div class="num">Lesson ${cur+1} of ${G.length} · <b style="color:#2E7BE6">${esc(g.t)}</b> ${d?'<span class="done">✓ recorded</span>':''}</div>
+ <p class="note" style="margin:10px 0">Tap 🎙 to start. Say the line shown, then tap <b>Next ▶</b>. Keep going to the last line – it stops by itself.</p>
+ <div id="stage"><ol style="padding-left:24px;margin:0">${g.lines.map(x=>`<li style="margin:8px 0"><b style="color:#2E7BE6">${esc(x[1])}</b> <span class="small" style="color:#678">${esc(x[3])}</span></li>`).join('')}</ol></div>
+ <div class="ctr" id="ctr"><button id="pv">◀ Prev</button><button class="rec" id="rb">🎙</button>${d?'<button id="pl">▶ Play</button>':''}<button id="nx">Next lesson ▶</button></div><div class="st" id="st">${d?'Tap 🎙 to re-record this lesson':'Tap 🎙 to start'}</div></div>
  <div class="list">${G.map((x,i)=>`<div class="row ${i===cur?'cur':''}" data-i="${i}"><span class="small">${i+1}</span><span class="small">${esc(x.t)}</span><span class="done">${done[x.id]?'✓':''}</span></div>`).join('')}</div>`;
- $('pv').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}};$('nx').onclick=()=>{if(cur<G.length-1){cur++;render();scrollTo(0,0)}};$('rb').onclick=toggle;if($('pl'))$('pl').onclick=()=>play(g.id);
+ $('pv').onclick=()=>{if(cur>0){cur--;render();scrollTo(0,0)}};$('nx').onclick=()=>{if(cur<G.length-1){cur++;render();scrollTo(0,0)}};$('rb').onclick=start;if($('pl'))$('pl').onclick=()=>play(g.id);
  document.querySelectorAll('.row').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render();scrollTo(0,0)})}
-async function countSegs(blob,want){try{const ac=new (window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(await blob.arrayBuffer());const x=buf.getChannelData(0),sr=buf.sampleRate,hop=Math.round(sr*0.02),E=[];
- for(let i=0;i+hop<=x.length;i+=hop){let s=0;for(let j=i;j<i+hop;j++)s+=x[j]*x[j];E.push(Math.sqrt(s/hop))}ac.close();
- const so=[...E].sort((a,b)=>a-b),thr=Math.max(so[Math.floor(so.length*0.95)]*0.12,so[Math.floor(so.length*0.2)]*3,0.004);
- const segs=[];let s0=-1,last=-1;E.forEach((e,i)=>{if(e>thr){if(s0<0)s0=i;last=i}else if(s0>=0&&i-last>=10){if(last-s0>=5)segs.push([s0,last]);s0=-1}});if(s0>=0&&last-s0>=5)segs.push([s0,last]);
- if(segs.length<want)return segs.length;const gaps=segs.slice(1).map((s,i)=>s[0]-segs[i][1]).sort((a,b)=>b-a);
- if(segs.length===want)return want;const g1=gaps[want-2],g2=gaps[want-1];return (g1>=25&&g1>=g2*1.5)?want:segs.length}catch(e){return -1}}
-async function toggle(){
- if(mr&&mr.state==='recording'){mr.stop();return}
+function showLine(){const g=G[cur],x=g.lines[li];
+ $('stage').innerHTML=`<div style="text-align:center;padding:10px 0"><div class="small">Line ${li+1} of ${g.lines.length}</div><div style="font-size:30px;font-weight:800;color:#2E7BE6;margin:10px 0">${esc(x[1])}</div><div class="ar" style="font-size:30px;direction:rtl">${esc(x[2])}</div><div class="small" style="color:#678;margin-top:6px">${esc(x[3])}</div></div>`;
+ $('ctr').innerHTML=`<button id="nl" style="flex:1;font-size:24px;padding:22px;background:#2E7BE6;color:#fff;border:0;border-radius:18px">${li<g.lines.length-1?'Next ▶':'Done ✓'}</button>`;
+ $('nl').onclick=nextLine;$('st').textContent='● Recording – say the line, then tap'}
+function nextLine(){marks.push(+(performance.now()-t0).toFixed(0)/1000);li++;if(li>=G[cur].lines.length){mr.stop()}else showLine()}
+async function start(){
  try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){$('st').textContent='Microphone blocked – allow it in the browser settings.';return}
  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
- chunks=[];mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:96000}:{});const g=G[cur];
+ chunks=[];marks=[];li=0;mr=new MediaRecorder(stream,mt?{mimeType:mt,audioBitsPerSecond:96000}:{});const g=G[cur];
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- mr.onstop=async()=>{$('rb').classList.remove('live');$('st').textContent='Checking…';const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
-  const want=g.lines.length,n=await countSegs(b,want);
+ mr.onstop=async()=>{$('st').textContent='Saving…';const b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
   const b64=await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result.split(',')[1]);f.readAsDataURL(b)});
-  const {error}=await SB.from('voice_recs').upsert({user_id:user.id,voice:'l3',line_id:g.id,num:cur+1,mime:b.type,audio_b64:b64,clean_b64:null,clean_mime:null,clean_info:JSON.stringify({found:n,want}),updated_at:new Date().toISOString()});
-  if(error){$('st').textContent='Not saved: '+error.message;return}
-  done[g.id]=n+'/'+want;counts();
-  if(n===want){if(cur<G.length-1)cur++;render();scrollTo(0,0);$('st').textContent=`✓ Saved – found all ${want} lines. Next lesson ready.`}
-  else{render();$('st').innerHTML=`<b style="color:#d35400">Saved, but I found ${n<0?'?':n} lines, expected ${want}.</b> Re-record this lesson with a clear pause after each line.`}
- };
- mr.start();$('rb').classList.add('live');$('st').textContent='● Recording… read all lines, then tap to stop';
-}
+  const {error}=await SB.from('voice_recs').upsert({user_id:user.id,voice:'l3',line_id:g.id,num:cur+1,mime:b.type,audio_b64:b64,clean_b64:null,clean_mime:null,clean_info:JSON.stringify({marks,want:g.lines.length,ids:g.lines.map(x=>x[0])}),updated_at:new Date().toISOString()});
+  if(error){render();$('st').textContent='Not saved: '+error.message;return}
+  done[g.id]=1;counts();if(cur<G.length-1)cur++;render();scrollTo(0,0);$('st').textContent='✓ Saved. Next lesson ready.'};
+ mr.start();t0=performance.now();showLine()}
 async function play(id){$('st').textContent='Loading…';const {data,error}=await SB.from('voice_recs').select('audio_b64,mime').eq('voice','l3').eq('line_id',id).single();
  if(error){$('st').textContent=error.message;return}new Audio('data:'+data.mime+';base64,'+data.audio_b64).play().catch(()=>{});$('st').textContent='Playing'}
 (async()=>{const {data:{session}}=await SB.auth.getSession();
  if(!session){$('cnt').textContent='';$('main').innerHTML=`<div class="gate"><h2>Sign in first</h2><p>Open the <a href="beta.html">Yalla Nehke app</a> on this device, sign in with your parent account, then come back to this page.</p></div>`;return}
  user=session.user;const {data,error}=await SB.from('voice_recs').select('line_id,clean_info').eq('voice','l3').like('line_id','l3g_%').limit(500);
- if(!error)data.forEach(x=>{let i={};try{i=JSON.parse(x.clean_info||'{}')}catch(e){}done[x.line_id]=(i.found??'?')+'/'+(i.want??'?')});
+ if(!error)data.forEach(x=>{let i={};try{i=JSON.parse(x.clean_info||'{}')}catch(e){}if(i.marks)done[x.line_id]=1});
  cur=Math.max(0,G.findIndex(g=>!done[g.id]));counts();render()})();
 </script></body></html>
