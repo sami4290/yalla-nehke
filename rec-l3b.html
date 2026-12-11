@@ -32,10 +32,10 @@ const SB=window.supabase.createClient('https://uadeadufficsfsjirabz.supabase.co'
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done={},cur=0,stream=null,mr=null,chunks=[],user=null;
 function counts(){const n=Object.keys(done).length;$('cnt').textContent=`${n} of ${G.length} lessons recorded · ${G.length-n} to go`;$('pb').style.width=(n/G.length*100)+'%'}
-let marks=[],li=0,t0=0;
+let marks=[],li=0,t0=0,ls=0;const now=()=>+((performance.now()-t0)/1000).toFixed(3);
 function render(){const g=G[cur],d=done[g.id];
  $('main').innerHTML=`<div class="card"><div class="num">Lesson ${cur+1} of ${G.length} · <b style="color:#2E7BE6">${esc(g.t)}</b> ${d?'<span class="done">✓ recorded</span>':''}</div>
- <p class="note" style="margin:10px 0">Tap 🎙 to start. Say the line shown, then tap <b>Next ▶</b>. Keep going to the last line – it stops by itself.</p>
+ <p class="note" style="margin:10px 0">Tap 🎙 to start. Say the line shown, then tap <b>Next ▶</b>. Made a mistake? Tap <b>↺ Redo</b> and say it again (or <b>◀ Back</b> for the line before). It stops by itself after the last line.</p>
  <div id="stage"><ol style="padding-left:24px;margin:0">${g.lines.map(x=>`<li style="margin:8px 0"><b style="color:#2E7BE6">${esc(x[1])}</b> <span class="small" style="color:#678">${esc(x[3])}</span></li>`).join('')}</ol></div>
  <div class="ctr" id="ctr"><button id="pv">◀ Prev</button><button class="rec" id="rb">🎙</button>${d?'<button id="pl">▶ Play</button>':''}<button id="nx">Next lesson ▶</button></div><div class="st" id="st">${d?'Tap 🎙 to re-record this lesson':'Tap 🎙 to start'}</div></div>
  <div class="list">${G.map((x,i)=>`<div class="row ${i===cur?'cur':''}" data-i="${i}"><span class="small">${i+1}</span><span class="small">${esc(x.t)}</span><span class="done">${done[x.id]?'✓':''}</span></div>`).join('')}</div>`;
@@ -43,9 +43,9 @@ function render(){const g=G[cur],d=done[g.id];
  document.querySelectorAll('.row').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render();scrollTo(0,0)})}
 function showLine(){const g=G[cur],x=g.lines[li];
  $('stage').innerHTML=`<div style="text-align:center;padding:10px 0"><div class="small">Line ${li+1} of ${g.lines.length}</div><div style="font-size:30px;font-weight:800;color:#2E7BE6;margin:10px 0">${esc(x[1])}</div><div class="ar" style="font-size:30px;direction:rtl">${esc(x[2])}</div><div class="small" style="color:#678;margin-top:6px">${esc(x[3])}</div></div>`;
- $('ctr').innerHTML=`<button id="nl" style="flex:1;font-size:24px;padding:22px;background:#2E7BE6;color:#fff;border:0;border-radius:18px">${li<g.lines.length-1?'Next ▶':'Done ✓'}</button>`;
- $('nl').onclick=nextLine;$('st').textContent='● Recording – say the line, then tap'}
-function nextLine(){marks.push(+(performance.now()-t0).toFixed(0)/1000);li++;if(li>=G[cur].lines.length){mr.stop()}else showLine()}
+ $('ctr').innerHTML=`<button id="bk" style="font-size:18px;padding:14px" ${li?'':'disabled'}>◀ Back</button><button id="rd" style="font-size:18px;padding:14px">↺ Redo</button><button id="nl" style="flex:1;font-size:24px;padding:22px;background:#2E7BE6;color:#fff;border:0;border-radius:18px">${li<g.lines.length-1?'Next ▶':'Done ✓'}</button>`;
+ $('nl').onclick=nextLine;$('rd').onclick=()=>{ls=now();$('st').textContent='↺ Say this line again, then tap Next'};$('bk').onclick=()=>{if(!li)return;marks.pop();li--;ls=now();showLine();$('st').textContent='◀ Say the previous line again, then tap Next'};$('st').textContent='● Recording – say the line, then tap'}
+function nextLine(){const t=now();marks.push([ls,t]);ls=t;li++;if(li>=G[cur].lines.length){mr.stop()}else showLine()}
 async function start(){
  try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){$('st').textContent='Microphone blocked – allow it in the browser settings.';return}
  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
@@ -56,7 +56,7 @@ async function start(){
   const {error}=await SB.from('voice_recs').upsert({user_id:user.id,voice:'l3',line_id:g.id,num:cur+1,mime:b.type,audio_b64:b64,clean_b64:null,clean_mime:null,clean_info:JSON.stringify({marks,want:g.lines.length,ids:g.lines.map(x=>x[0])}),updated_at:new Date().toISOString()});
   if(error){render();$('st').textContent='Not saved: '+error.message;return}
   done[g.id]=1;counts();if(cur<G.length-1)cur++;render();scrollTo(0,0);$('st').textContent='✓ Saved. Next lesson ready.'};
- mr.start();t0=performance.now();showLine()}
+ mr.start();t0=performance.now();ls=0;showLine()}
 async function play(id){$('st').textContent='Loading…';const {data,error}=await SB.from('voice_recs').select('audio_b64,mime').eq('voice','l3').eq('line_id',id).single();
  if(error){$('st').textContent=error.message;return}new Audio('data:'+data.mime+';base64,'+data.audio_b64).play().catch(()=>{});$('st').textContent='Playing'}
 (async()=>{const {data:{session}}=await SB.auth.getSession();
