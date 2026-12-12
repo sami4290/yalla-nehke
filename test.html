@@ -1134,7 +1134,7 @@ function step(){
  if(RUN.i>=RUN.items.length)return finish();
  const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair,dbuild:exDbuild,dfill:exDfill}[it.t])(it);
 }
-function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,it.vid));foot(null,'');say(it.vid)}
+function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,vkey(it.vid)?it.vid:'p_letsgo'));foot(null,'');say(vkey(it.vid)?it.vid:'p_letsgo')}
 function exPick(it){let sel=null;
  frame(`<h2 style="margin:10px 0 4px">${it.title}</h2><p class="sub" style="margin:0 0 12px">${it.sub}</p>
  <div class="pk">${it.opts.map(o=>`<div class="pkrow"><button class="btn ghost pkplay" data-v="${o.vid}">▶ ${o.l}</button><span>${esc(o.n)}</span></div>`).join('')}</div>

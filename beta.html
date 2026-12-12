@@ -1096,7 +1096,7 @@ function step(){
  if(RUN.i>=RUN.items.length)return finish();
  const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair,dbuild:exDbuild,dfill:exDfill}[it.t])(it);
 }
-function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,it.vid));foot(null,'');say(it.vid)}
+function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,vkey(it.vid)?it.vid:'p_letsgo'));foot(null,'');say(vkey(it.vid)?it.vid:'p_letsgo')}
 const isG=id=>W[id]&&Array.isArray(W[id].ar);
 function gPair(id){const w=W[id];return `<div class="gpair">${[0,1].map(i=>`<button class="gcard ${i===(boy()?0:1)?'me':''}" data-g="${i?'g':'b'}">${gimg(id,i?'g':'b')?`<img class="gsm" src="${gimg(id,i?'g':'b')}" alt="">`:''}<span class="gk">${i?'Girl':'Boy'}</span><span class="ar gar">${w.ar[i]}</span><span class="gtr">${esc(w.tr[i])}</span><span class="gplay">${IC('speaker','in')}</span></button>`).join('')}</div>`}
 function bindPair(id){app.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{sfx.tap();say('w_'+id+'_'+b.dataset.g);app.querySelectorAll('.gcard').forEach(x=>x.classList.remove('on'));b.classList.add('on')})}
