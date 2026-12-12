@@ -27,7 +27,7 @@ button{font:inherit;border:0;border-radius:999px;padding:12px 18px;font-weight:7
 <div id="main"></div>
 <script src="supabase.js"></script>
 <script>
-const G=[{"id": "l3g_redo4", "u": 0, "l": 0, "t": "REDO · 2 lines (for Zena)", "lines": [["l3w_8_3_3_b", "baʾi ilak", "باقي إلك", "here's your change (boy form)"], ["l3s_4_5_1q_b", "shukran innak jīt!", "شكراً إنّك جيت!", "Thanks for coming! (boy form)"]]}];
+const G=[{"id": "l3g_redo5", "u": 0, "l": 0, "t": "NEW LINE · 2 forms", "lines": [["l3w_8_3_3_b", "tfaḍḍal el-bāʾi", "تفضّل الباقي", "here's the change (to a boy)"], ["l3w_8_3_3_g", "tfaḍḍali el-bāʾi", "تفضّلي الباقي", "here's the change (to a girl)"]]}];
 const SB=window.supabase.createClient('https://uadeadufficsfsjirabz.supabase.co','sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4',{auth:{persistSession:true,autoRefreshToken:true}});
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let done={},cur=0,stream=null,mr=null,chunks=[],user=null;
