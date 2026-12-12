@@ -1220,10 +1220,10 @@ function duoFor(vb,lid,li,newW){const u=repUnit(vb),maxT=lid>1?5:3,pool=repUpTo(
  const used=new Set(out.map(o=>o.k));const c=sp.filter(x=>!used.has(x.k)).map(x=>duoBuild(x,pool,maxT)).find(Boolean);if(c){out.push(c);used.add(c.k)}
  const d=sp.filter(x=>!used.has(x.k)).map(x=>duoFill(x)).find(Boolean);if(d)out.push(d);
  const p=duoPairs([...newW,...shuffle(learned()).slice(0,6)]);if(p)out.push(p);return out}
-let TWM=null;const twn=s=>String(s).toLowerCase().replace(/[؟?!.,،:;"“”]/g,'').trim(),tws=s=>s.replace(/^(ʿal-|el-|al-|l-|w-|b-|bel-|bi-)/,'');
+let TWM=null;const twn=s=>String(s).toLowerCase().replace(/3/g,'ʿ').replace(/7/g,'ḥ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’؟?!.,،:;"“”…]/g,'').trim(),tws=s=>s.replace(/^(ʿal-|el-|al-|l-|w-|b-|bel-|bi-)/,'');
 const twslug=t=>'tw_'+[...twn(t)].map(c=>c.charCodeAt(0).toString(36)).join('');
 function tileKey(tr){if(!TWM){TWM={};for(const id in W){const w=W[id],trs=Array.isArray(w.tr)?w.tr:[w.tr];trs.forEach(t=>{const k=twn(t);if(!/\s/.test(k)){TWM[k]=TWM[k]||id;TWM[tws(k)]=TWM[tws(k)]||id}})}}
- const k=twn(tr),sl=twslug(k);if(vkey(sl))return sl;const id=TWM[k]||TWM[tws(k)];if(id&&vkey(wkey(id)))return wkey(id);return null}
+ const k0=twn(tr),k=({'taʿi':'taʿeh'})[k0]||k0,sl=twslug(k0);if(vkey(sl))return sl;const id=TWM[k]||TWM[tws(k)];if(id&&vkey(wkey(id)))return wkey(id);return null}
 function tileSay(t){const k=t&&t.ar!==undefined&&!/^[A-Za-z' ]+$/.test(t.tr)?tileKey(t.tr):null;if(k)say(k)}
 function tileHTML(t,i){return `<button class="dtile" data-i="${i}">${t.ar?`<span class="ar">${t.ar}</span>`:''}<span>${esc(t.tr)}</span></button>`}
 function tileGame(it,head){let picked=[];
