@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pick the best version</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:16px auto;padding:0 12px;color:#123}h2{font-size:17px;color:#0a7d74;margin:22px 0 6px}.c{border:2px solid #dde7ee;border-radius:14px;padding:8px 10px;margin:8px 0}.tr{font-weight:700}.ar{font-size:20px;direction:rtl;text-align:right}.en{color:#567;font-size:14px}.vn{display:inline-block;background:#eef6f5;color:#0a7d74;font-weight:700;font-size:12px;padding:2px 8px;border-radius:8px;margin-top:4px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}button{font-size:15px;padding:7px 11px;border-radius:10px;border:2px solid #cde;background:#fff}button.on{background:#1cc5b7;color:#fff;border-color:#1cc5b7}button.no.on{background:#e66;border-color:#e66}
+#save{position:sticky;bottom:10px;width:100%;font-size:18px;padding:14px;border:0;border-radius:14px;background:#1cc5b7;color:#fff;font-weight:700}</style></head><body>
+<h1 style="font-size:20px">Pick the best version</h1><p>Each line has 3 versions: ▶ to listen, then tap the number of the best one. Tap ✗ if none are good (say why). Every tap saves.</p><div id="L"></div>
+<textarea id="cm" placeholder="General comment" style="width:100%;min-height:50px;margin:10px 0"></textarea><button id="save">Save</button><p id="msg" style="font-weight:700"></p>
+<script>
+const R=[{"id": "l3w_8_3_3_b", "v": "zena", "tr": "baʾi ilak", "ar": "باقي إلك", "en": "here's your change", "o": [["fix4_zena_v1.mp3", 0.3, 1.004], ["fix4_zena_v2.mp3", 0.3, 1.01], ["fix4_zena_v3.mp3", 0.3, 1.004]]}, {"id": "l3s_4_5_1q_b", "v": "zena", "tr": "shukran innak jīt!", "ar": "شكراً إنّك جيت!", "en": "Thanks for coming!", "o": [["fix4_zena_v1.mp3", 1.704, 1.236], ["fix4_zena_v2.mp3", 1.71, 1.213], ["fix4_zena_v3.mp3", 1.704, 1.254]]}],T=[],B='https://uadeadufficsfsjirabz.supabase.co/storage/v1/object/public/voicework/vc/',KEY='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4',M={},A={};let tm,deb;
+const NM={zena:'Zena',karim:'Karim',teta:'Teta',jiddo:'Jiddo',mama:'Mama',khalto:'Khalto',seller:'Seller'};
+try{Object.assign(M,JSON.parse(localStorage.getItem('fix4')||'{}'))}catch(e){}
+function persist(){try{localStorage.setItem('fix4',JSON.stringify(M))}catch(e){}clearTimeout(deb);deb=setTimeout(()=>send(true),2500)}
+function aud(f){if(!A[f]){A[f]=new Audio(B+f+'?v=1');A[f].preload='auto'}return A[f]}
+function play(f,s,d){Object.values(A).forEach(a=>a.pause());clearTimeout(tm);const a=aud(f);const go=()=>{a.currentTime=s;a.play();tm=setTimeout(()=>a.pause(),d*1000+80)};if(a.readyState>=1)go();else a.addEventListener('loadedmetadata',go,{once:true})}
+const h=document.createElement('h2');h.textContent='Lines ('+R.length+')';L.appendChild(h);
+R.forEach(r=>{const k=r.id+':'+r.v,c=document.createElement('div');c.className='c';
+ c.innerHTML=`<div class="tr">${r.tr}</div><div class="ar">${r.ar}</div><div class="en">${r.en}</div><span class="vn">${NM[r.v]}</span><div class="row">${r.o.map((o,i)=>o?`<button data-p="${i}">▶ ${i+1}</button>`:'').join('')}</div><div class="row">${r.o.map((o,i)=>o?`<button data-k="${i+1}">✓ ${i+1}</button>`:'').join('')}<button class="no" data-k="0">✗ none</button></div><input placeholder="why?" style="width:100%;margin-top:6px;font-size:14px;padding:5px;display:none">`;
+ c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>play(...r.o[+b.dataset.p]));const inp=c.querySelector('input');
+ const mark=()=>{c.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',M[k]&&+x.dataset.k===M[k].p));inp.style.display=M[k]&&M[k].p===0?'block':'none';inp.value=(M[k]&&M[k].why)||''};
+ c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{M[k]={p:+b.dataset.k,why:(M[k]&&M[k].why)||''};mark();persist()});inp.oninput=()=>{if(M[k]){M[k].why=inp.value;persist()}};mark();L.appendChild(c)});
+const h2=document.createElement('h2');
+T.forEach(t=>{const c=document.createElement('div');c.className='c';c.innerHTML=`<div class="tr">${t.tok}</div>`+['karim','zena'].map(v=>t[v]?`<div class="row"><b style="width:56px">${NM[v]}</b><button data-p="${v}">▶</button><button data-k="${v}" data-r="1">✓</button><button class="no" data-k="${v}" data-r="0">✗</button></div>`:'').join('');
+ c.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>play(...t[b.dataset.p]));
+ const mark=()=>c.querySelectorAll('[data-k]').forEach(x=>{const m=M['tile:'+t.slug+':'+x.dataset.k];x.classList.toggle('on',!!m&&m.ok===+x.dataset.r)});
+ c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{M['tile:'+t.slug+':'+b.dataset.k]={ok:+b.dataset.r};mark();persist()});mark();L.appendChild(c)});
+async function send(auto){const s=Object.entries(M).map(([k,x])=>k+'='+(x.p!==undefined?x.p:(x.ok?'ok':'bad'))+(x.why?'('+x.why+')':'')).join(' ; ');
+ try{const r=await fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:'Sami',comment:'fix4 picks: '+s+(cm.value?' | '+cm.value:''),item_type:'fix4',item:JSON.stringify(M),page:'fix4-pick'})});msg.textContent=r.ok?(auto?'Auto-saved ✔':'Saved ✔'):'Save failed – keep going, it retries'}catch(e){msg.textContent='Save failed – keep going, it retries'}}
+save.onclick=()=>send(false);
+</script></body></html>
