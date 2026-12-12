@@ -45,7 +45,7 @@ function showLine(){const g=G[cur],x=g.lines[li];
  $('stage').innerHTML=`<div style="text-align:center;padding:10px 0"><div class="small">Line ${li+1} of ${g.lines.length}</div><div style="font-size:30px;font-weight:800;color:#2E7BE6;margin:10px 0">${esc(x[1])}</div><div class="ar" style="font-size:30px;direction:rtl">${esc(x[2])}</div><div class="small" style="color:#678;margin-top:6px">${esc(x[3])}</div></div>`;
  $('ctr').innerHTML=`<button id="bk" style="font-size:18px;padding:14px" ${li?'':'disabled'}>◀ Back</button><button id="rd" style="font-size:18px;padding:14px">↺ Redo</button><button id="nl" style="flex:1;font-size:24px;padding:22px;background:#2E7BE6;color:#fff;border:0;border-radius:18px">${li<g.lines.length-1?'Next ▶':'Done ✓'}</button>`;
  $('nl').onclick=nextLine;$('rd').onclick=()=>{ls=now();$('st').textContent='↺ Say this line again, then tap Next'};$('bk').onclick=()=>{if(!li)return;marks.pop();li--;ls=now();showLine();$('st').textContent='◀ Say the previous line again, then tap Next'};$('st').textContent='● Recording – say the line, then tap'}
-function nextLine(){const t=now();marks.push([ls,t]);ls=t;li++;if(li>=G[cur].lines.length){mr.stop()}else showLine()}
+function nextLine(){const t=now();marks.push([ls,t]);ls=t;li++;if(li>=G[cur].lines.length){setTimeout(()=>mr.stop(),1200)}else showLine()}
 async function start(){
  try{if(!stream)stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})}catch(e){$('st').textContent='Microphone blocked – allow it in the browser settings.';return}
  const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
