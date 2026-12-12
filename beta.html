@@ -186,7 +186,7 @@ button.spk{cursor:pointer;font-family:inherit}
 .dtile{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-weight:800;font-size:17px;color:var(--navy);box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column;align-items:center;line-height:1.15}
 .dtile .ar{font-size:18px;font-weight:600}
 .dtile.used{visibility:hidden}
-.mt .wave{color:var(--teal-d);margin-left:8px;flex:none}
+.mt .wave{color:var(--teal-d);letter-spacing:-2px;margin-left:6px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mt{background:#fff;border:3px solid var(--line);border-radius:var(--r-sm);min-height:64px;padding:6px;font-weight:800;font-size:17px;color:var(--navy);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 4px 0 var(--line)}
 .mt .ar{font-size:24px}
@@ -751,7 +751,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261209duo3';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261209duo1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -1094,7 +1094,7 @@ function result(ok,id,correctTxt){
 function step(){
  if(typeof chatClear==='function')chatClear();if(typeof ST2TOK!=='undefined')ST2TOK++;if(typeof vnStop==='function')vnStop();
  if(RUN.i>=RUN.items.length)return finish();
- const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair}[it.t])(it);
+ const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair,dbuild:exDbuild,dfill:exDfill}[it.t])(it);
 }
 function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,it.vid));foot(null,'');say(it.vid)}
 const isG=id=>W[id]&&Array.isArray(W[id].ar);
@@ -1212,9 +1212,13 @@ function duoTrans(x,pool,maxT){const it=repItem(x),te=dtok(it.en);if(te.length<2
  const have=new Set(te.map(w=>w.toLowerCase()));const dec=[];shuffle(pool).forEach(y=>dtok(y.en).forEach(w=>{if(dec.length<3&&!have.has(w.toLowerCase())&&!dec.some(d=>d.toLowerCase()===w.toLowerCase()))dec.push(w)}));
  return {t:'dtrans',k:it.k,tr:it.tr,ar:it.ar,en:it.en,ans:te,tiles:shuffle([...te,...dec].map(w=>({tr:w,ar:''})))}}
 function duoPairs(ids){const ok=ids.filter(id=>W[id]&&vkey(wkey(id)));const seen=new Set(),u=ok.filter(id=>{const e=word(id).en.toLowerCase();if(seen.has(e))return false;seen.add(e);return true});return u.length>=3?{t:'dpair',ids:shuffle(u).slice(0,4)}:null}
+function duoBuild(x,pool,maxT){const it=duoTap(x,pool,maxT);if(!it)return null;it.t='dbuild';return it}
+function duoFill(x){const r=repItem(x),tt=gtok(r.tr);if(tt.length<2)return null;const g=gapItem(r);g.t='dfill';g.opts=shuffle([g.ans,...g.opts.filter(o=>o!==g.ans).slice(0,2)]);return g}
 function duoFor(vb,lid,li,newW){const u=repUnit(vb),maxT=lid>1?5:3,pool=repUpTo(u,li>=2),out=[];
  const sp=shuffle(pool);const a=sp.map(x=>duoTap(x,pool,maxT)).find(Boolean);if(a)out.push(a);
  const b=sp.filter(x=>!a||x.k!==a.k).map(x=>duoTrans(x,pool,maxT)).find(Boolean);if(b)out.push(b);
+ const used=new Set(out.map(o=>o.k));const c=sp.filter(x=>!used.has(x.k)).map(x=>duoBuild(x,pool,maxT)).find(Boolean);if(c){out.push(c);used.add(c.k)}
+ const d=sp.filter(x=>!used.has(x.k)).map(x=>duoFill(x)).find(Boolean);if(d)out.push(d);
  const p=duoPairs([...newW,...shuffle(learned()).slice(0,6)]);if(p)out.push(p);return out}
 function tileHTML(t,i){return `<button class="dtile" data-i="${i}">${t.ar?`<span class="ar">${t.ar}</span>`:''}<span>${esc(t.tr)}</span></button>`}
 function tileGame(it,head){let picked=[];
@@ -1223,8 +1227,8 @@ function tileGame(it,head){let picked=[];
   $('dans').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{sfx.tap();picked=picked.filter(i=>i!==+b.dataset.i);draw()});const c=$('chk');if(c)c.disabled=!picked.length};
  $('dbank').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;sfx.tap();picked.push(+b.dataset.i);draw()});
  checkBtn(()=>{const ok=dsame(picked.map(i=>it.tiles[i].tr),it.ans);app.querySelectorAll('.dtile').forEach(b=>b.disabled=true);
-  RUN.n++;if(ok)RUN.ok++;requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);if(!ok)say('p_tryagain');
-  foot(ok,ok?praise()+' '+IC('star','in'):'Not quite!',`<div style="margin-bottom:10px">${ok?'':'Correct answer: '}<b>${esc(it.t==='dtap'?it.tr:it.en)}</b>${it.t==='dtap'?`<div style="font-weight:600">${esc(it.en)}</div>`:''}</div>`)});draw()}
+  RUN.n++;if(ok)RUN.ok++;requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);if(it.t==='dbuild')setTimeout(()=>say(it.k),ok?350:900);if(!ok)say('p_tryagain');
+  foot(ok,ok?praise()+' '+IC('star','in'):'Not quite!',`<div style="margin-bottom:10px">${ok?'':'Correct answer: '}<b>${esc(it.t!=='dtrans'?it.tr:it.en)}</b>${it.t!=='dtrans'?`<div class="ar" style="font-size:20px">${it.ar}</div><div style="font-weight:600">${esc(it.en)}</div>`:''}</div>`)});draw()}
 function exDtap(it){say(it.k);
  tileGame(it,guideHTML('Tap what you hear!','think',null,null)+`<div class="dplay"><button class="btn ghost" id="dpn">${IC('speaker','in')} Listen</button><button class="btn ghost" id="dps">🐢 Slow</button></div>`);
  $('dpn').onclick=()=>{sfx.tap();say(it.k)};$('dps').onclick=()=>{sfx.tap();saySlow(it.k)}}
@@ -1232,14 +1236,23 @@ function exDtrans(it){say(it.k);
  tileGame(it,guideHTML('What does it mean?','think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="dpn" style="margin-bottom:8px">${IC('speaker','in')} Listen</button><div class="ar" style="font-size:28px">${it.ar}</div><b style="font-size:22px;color:var(--teal-d)">${esc(it.tr)}</b></div>`);
  $('dpn').onclick=()=>{sfx.tap();say(it.k)}}
 function exDpair(it){const ids=it.ids,right=shuffle(ids);let a=null,b=null,left_=ids.length,mist=0;
- frame(guideHTML('Tap the matching pairs! Listen, then tap the meaning.','think',null,null)+`<div class="match">${shuffle(ids).map((id,i)=>`<button class="mt" data-s="L" data-id="${id}">${IC('speaker','in')}</button><button class="mt" data-s="R" data-id="${right[i]}">${esc(word(right[i]).en)}</button>`).join('')}</div>`);
+ frame(guideHTML('Tap the matching pairs! Listen, then tap the meaning.','think',null,null)+`<div class="match">${shuffle(ids).map((id,i)=>`<button class="mt" data-s="L" data-id="${id}">${IC('speaker','in')} <span class="wave">▂▅▇▅▂▅▇▂</span></button><button class="mt" data-s="R" data-id="${right[i]}">${esc(word(right[i]).en)}</button>`).join('')}</div>`);
  const tryPair=()=>{if(!a||!b)return;const A=a,B=b;a=b=null;if(A.dataset.id===B.dataset.id){sfx.ok();[A,B].forEach(x=>{x.classList.add('done');x.classList.remove('sel')});mark(A.dataset.id,true,'hear');left_--;if(left_===0){RUN.n++;if(mist<=1)RUN.ok++;react(true);foot(true,mist?'All matched! '+IC('star','in'):'Perfect matching! '+IC('star','in')+IC('star','in'))}}else{sfx.no();mist++;mark(A.dataset.id,false,'hear');[A,B].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),400)})}};
  app.querySelectorAll('.mt').forEach(el=>el.onclick=()=>{sfx.tap();if(el.dataset.s==='L'){say(wkey(el.dataset.id));if(a)a.classList.remove('sel');a=el}else{if(b)b.classList.remove('sel');b=el}el.classList.add('sel');tryPair()})}
-function startTryDuo(){app.innerHTML=`<div class="screen center"><h1>New: Duolingo-style questions</h1><p class="sub">Tap what you hear · What does it mean? · Tap the matching pairs. Nothing is saved.</p><p class="note">Sound up!</p><button class="btn wide" id="tgo">Start</button></div>`;
+function exDbuild(it){
+ tileGame(it,guideHTML(`<div style="font-size:13px;font-weight:800;color:var(--teal-d);margin-bottom:4px">Say it in Lebanese!</div><div style="font-size:20px;font-weight:700">${esc(it.en)}</div>`,'think',null,null))}
+function exDfill(it){const tt=gtok(it.tr),ta=gtok(it.ar),blank='<span style="display:inline-block;min-width:64px;border-bottom:3px solid var(--teal-d);margin:0 4px">&nbsp;</span>';
+ const trB=tt.map((w,i)=>i===it.bi?blank+esc(w.slice(gclean(w).length?w.indexOf(gclean(w))+gclean(w).length:w.length)):esc(w)).join(' ');
+ const arB=it.aligned?ta.map((w,i)=>i===it.bi?blank:w).join(' '):'';
+ frame(guideHTML(`<div style="font-size:13px;font-weight:800;color:var(--teal-d);margin-bottom:4px">Fill in the blank</div>${arB?`<div class="ar" style="font-size:24px">${arB}</div>`:''}<b style="font-size:20px;color:var(--teal-d)">${trB}</b><div style="margin-top:6px;font-size:15px;font-weight:600">${esc(it.en)}</div>`,'think',null,null)+`<div class="opts list">${it.opts.map(o=>`<button class="opt" data-o="${esc(o)}"><span class="ot">${esc(o)}</span></button>`).join('')}</div>`);
+ choose(it,o=>o===it.ans,`${it.tr}`);const c=$('chk');if(c){const f=c.onclick;c.onclick=e=>{f&&f(e);setTimeout(()=>say(it.k),400)}}}
+function startTryDuo(){app.innerHTML=`<div class="screen center"><h1>New: Duolingo-style questions</h1><p class="sub">Tap what you hear · What does it mean? · Say it in Lebanese · Fill in the blank · Tap the matching pairs. Nothing is saved.</p><p class="note">Sound up!</p><button class="btn wide" id="tgo">Start</button></div>`;
  $('tgo').onclick=async()=>{try{vctx().resume()}catch(e){}$('tgo').disabled=true;$('tgo').textContent='Loading…';for(let i=0;!VO.idx&&i<40;i++)await new Promise(r=>setTimeout(r,200));
   const lv=new URLSearchParams(location.search).get('u');const pool=REP.filter(x=>vkey(x.k)&&(!lv||x.u===lv));const sp=shuffle(pool),items=[];
   sp.map(x=>duoTap(x,REP.filter(y=>vkey(y.k)),x.u.startsWith('2_')?5:3)).filter(Boolean).slice(0,3).forEach(x=>items.push(x));
   sp.reverse().map(x=>duoTrans(x,REP.filter(y=>vkey(y.k)),x.u.startsWith('2_')?5:3)).filter(Boolean).slice(0,3).forEach(x=>items.push(x));
+  shuffle(pool).map(x=>duoBuild(x,REP.filter(y=>vkey(y.k)),x.u.startsWith('2_')?5:3)).filter(Boolean).slice(0,3).forEach(x=>items.push(x));
+  shuffle(pool).map(x=>duoFill(x)).filter(Boolean).slice(0,3).forEach(x=>items.push(x));
   const ws=Object.keys(W).filter(id=>vkey(wkey(id))&&!isG(id));[0,1].forEach(()=>{const p=duoPairs(shuffle(ws).slice(0,8));if(p)items.push(p)});
   RUN={title:'New questions',items:shuffle(items),i:0,ok:0,n:0,mode:'try',back:()=>startTryDuo()};step()}}
 // ---------- Fill the gap: fallback when a child can't say a sentence after 2 tries ----------
