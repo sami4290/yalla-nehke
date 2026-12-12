@@ -759,7 +759,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261212l3c';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261212l3d';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -776,6 +776,7 @@ async function storySay(id){VO.last=id;if(!G.sound)return;const ks=id.startsWith
 async function say(id){if(id&&/^stb?_/.test(id))return storySay(id);if(id&&CHAIN[id])return sayChain(id);VO.last=id;const k=vkey(id);if(!G.sound||!k)return;
  const [g,off,dur]=VO.idx[VC()][k];
  try{const b=await vbuf(g);if(VO.last!==id)return;vstop();const c=vctx(),src=c.createBufferSource(),gn=c.createGain();src.buffer=b;const vol=k==='p_letsgo'?(P.char==='karim'?.45:.75):1;gn.gain.setValueAtTime(0,c.currentTime);gn.gain.linearRampToValueAtTime(vol,c.currentTime+.06);src.connect(gn);gn.connect(c.destination);src.start(0,off,dur);VO.endAt=c.currentTime+dur;VO.cur=src}catch(e){}}
+function vwarm3(u){if(!VO.idx){setTimeout(()=>vwarm3(u),400);return}const re=new RegExp('^(w_l3|q_3|a_3|after_3|intro_3)_'+u+'_');[...new Set(Object.entries(VO.idx[P.char]||{}).filter(([k])=>re.test(k)).map(([k,v])=>v[0]))].forEach(g=>vbuf(g).catch(()=>{}))}
 function vwarm(gs){if(!VO.idx){setTimeout(()=>vwarm(gs),400);return}const have=new Set(Object.values(VO.idx[P.char]||{}).map(v=>v[0]));gs.filter(g=>have.has(g)).forEach(g=>vbuf(g).catch(()=>{}))}
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b&&b.dataset.v){e.stopPropagation();b.dataset.ch?sayAs(b.dataset.ch,b.dataset.v):say(b.dataset.v)}});
 const sfx={ok:()=>tone([660,880]),no:()=>tone([300,220],.16,'triangle',.12),done:()=>tone([523,659,784,1047],.16,'sine',.12),tap:()=>tone([520],.05)};
@@ -797,7 +798,7 @@ function levelCheck(box,onDone,label){
  const show=(m,live,extra='')=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${m}</div><div class="meter"><i id="mt"></i></div>${extra}`;const b=box.querySelector('#mic');if(b&&!live)b.onclick=run};
  const back=()=>{try{if(actx&&actx.state==='suspended')actx.resume()}catch(e){}};
  let busy=false;
- async function run(){if(busy)return;busy=true;vstop();try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
+ async function run(){if(busy)return;busy=true;VO.last=null;vstop();try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
   const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();try{ac.resume()}catch(e){}
   let st;
   try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
@@ -826,12 +827,13 @@ function listen(ar,tr,box,onDone,label,maxT){
  const ui=(msg,live)=>{if(!box.isConnected)return;box.innerHTML=`<button class="mic ${live?'live':''}" id="mic" aria-label="Speak">${IC('mic')}</button><div class="heard">${msg}</div><div class="meter"><i id="mt"></i></div>`;if(!live)box.querySelector('#mic').onclick=go};
  let langs=['ar-LB','ar-SA','ar'],li=0;
  let running=false;
- const go=()=>{if(running)return;vstop();let rec;try{rec=new SR()}catch(e){return levelCheck(box,onDone,lab)}running=true;
+ const go=()=>{if(running)return;VO.last=null;vstop();let rec;try{rec=new SR()}catch(e){return levelCheck(box,onDone,lab)}running=true;
   // iPad/iPhone: release the audio session used for voice playback so the mic can capture
   try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
   const resumeAudio=()=>{try{if(actx&&actx.state==='suspended')actx.resume()}catch(e){}};
   rec.lang=langs[li];rec.maxAlternatives=5;rec.interimResults=false;rec.continuous=false;ui('Listening… say it now!',true);let got=false,failed=false,done=false;
   const guard=setTimeout(()=>{if(!got){try{rec.stop()}catch(e){}}},8000);
+  setTimeout(()=>{if(done||got||failed)return;done=true;failed=true;running=false;try{rec.onresult=rec.onerror=rec.onend=null;rec.abort()}catch(e){}resumeAudio();errs++;li=(li+1)%langs.length;if(errs>=2&&!srWorked)levelCheck(box,onDone,lab);else ui("I didn't hear you. Tap the mic and try again!",false)},10500);
   rec.onresult=e=>{got=true;srWorked=true;clearTimeout(guard);resumeAudio();const alts=[];for(const r of e.results)for(let k=0;k<r.length;k++)alts.push(r[k].transcript);
    const sc=score(alts,ar,tr),pct=Math.round(sc*100);tries++;const col=sc>=PASS?'var(--green)':'var(--yellow)';
    if(sc>=PASS){ui(`I heard: “${esc(alts[0])}” · ${pct}% match`,false);setTimeout(()=>onDone(true,pct),700)}
@@ -933,7 +935,7 @@ function closeSheet(){const s=$('sheet');if(s)s.remove()}
 let RUN=null; // {title, items, i, mistakes, ok, n, mode, onEnd}
 function startLesson(L,n){
  const ls=n.ls,newW=ls.words,items=[];
- const vb=(L.id>1?L.id+'_':'')+`${n.u.id}_${n.i+1}`;vwarm(L.id>1?['w'+L.id,'l'+L.id+'u'+n.u.id,'p']:['w','u'+n.u.id,'p']);
+ const vb=(L.id>1?L.id+'_':'')+`${n.u.id}_${n.i+1}`;vwarm(L.id>1?['w'+L.id,'l'+L.id+'u'+n.u.id,'p']:['w','u'+n.u.id,'p']);if(L.id===3)vwarm3(n.u.id);
  items.push({t:'talk',vid:'intro_'+vb,text:`Marḥaba ${esc(P.name)}! Today on “${esc(ls.title)}” island we learn ${newW.length} new words. Yalla!`});
  newW.forEach((id,i)=>{if(isG(id)){const o=shuffle(['b','g']);items.push({t:'teach',id,g:'b'},{t:'teach',id,g:'g'},{t:'gender',id,tg:o[0]},{t:'gender',id,tg:o[1]})}else items.push({t:'teach',id});if(i%2===1||i===newW.length-1){const pair=newW.slice(i-(i%2===1?1:0),i+1);pair.forEach(p=>items.push({t:'meaning',id:p,pool:newW}))}});
  ls.talk.forEach((tk,j)=>items.push({t:'convo',tk,vb:vb+'_'+j}));
@@ -1062,7 +1064,7 @@ function exCblank(it){
  const noMic=()=>{vn.innerHTML=`<p class="note" style="text-align:center">Say it out loud, then tap the button.</p>`;const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn wide" id="did">I said it!</button>`;const o=$('foot');if(o)o.remove();app.appendChild(f);$('did').onclick=compare};
  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)||micBlocked)return noMic();
  const ui=live=>{vn.innerHTML=`<button class="mic ${live?'live':''}" id="vrec" aria-label="Record">${IC('mic')}</button><div class="heard">${live?'Recording… tap to stop':'Tap the mic and say the missing word'}</div>`;$('vrec').onclick=live?()=>{try{vnRec.stop()}catch(e){}}:go};
- const go=async()=>{vstop();try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
+ const go=async()=>{VO.last=null;vstop();try{if(actx&&actx.state==='running')actx.suspend()}catch(e){}
   try{vnStream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{if(actx)actx.resume()}catch(_){}micBlocked=true;return noMic()}
   const ch=[];try{vnRec=new MediaRecorder(vnStream)}catch(e){vnStop();return noMic()}
   vnRec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
