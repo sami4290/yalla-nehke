@@ -1220,12 +1220,17 @@ function duoFor(vb,lid,li,newW){const u=repUnit(vb),maxT=lid>1?5:3,pool=repUpTo(
  const used=new Set(out.map(o=>o.k));const c=sp.filter(x=>!used.has(x.k)).map(x=>duoBuild(x,pool,maxT)).find(Boolean);if(c){out.push(c);used.add(c.k)}
  const d=sp.filter(x=>!used.has(x.k)).map(x=>duoFill(x)).find(Boolean);if(d)out.push(d);
  const p=duoPairs([...newW,...shuffle(learned()).slice(0,6)]);if(p)out.push(p);return out}
+let TWM=null;const twn=s=>String(s).toLowerCase().replace(/[؟?!.,،:;"“”]/g,'').trim(),tws=s=>s.replace(/^(ʿal-|el-|al-|l-|w-|b-|bel-|bi-)/,'');
+const twslug=t=>'tw_'+[...twn(t)].map(c=>c.charCodeAt(0).toString(36)).join('');
+function tileKey(tr){if(!TWM){TWM={};for(const id in W){const w=W[id],trs=Array.isArray(w.tr)?w.tr:[w.tr];trs.forEach(t=>{const k=twn(t);if(!/\s/.test(k)){TWM[k]=TWM[k]||id;TWM[tws(k)]=TWM[tws(k)]||id}})}}
+ const k=twn(tr),sl=twslug(k);if(vkey(sl))return sl;const id=TWM[k]||TWM[tws(k)];if(id&&vkey(wkey(id)))return wkey(id);return null}
+function tileSay(t){const k=t&&t.ar!==undefined&&!/^[A-Za-z' ]+$/.test(t.tr)?tileKey(t.tr):null;if(k)say(k)}
 function tileHTML(t,i){return `<button class="dtile" data-i="${i}">${t.ar?`<span class="ar">${t.ar}</span>`:''}<span>${esc(t.tr)}</span></button>`}
 function tileGame(it,head){let picked=[];
  frame(head+`<div class="dans" id="dans"></div><div class="dbank" id="dbank">${it.tiles.map(tileHTML).join('')}</div>`);
  const draw=()=>{$('dans').innerHTML=picked.map(i=>tileHTML(it.tiles[i],i)).join('');$('dbank').querySelectorAll('.dtile').forEach(b=>b.classList.toggle('used',picked.includes(+b.dataset.i)));
-  $('dans').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{sfx.tap();picked=picked.filter(i=>i!==+b.dataset.i);draw()});const c=$('chk');if(c)c.disabled=!picked.length};
- $('dbank').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;sfx.tap();picked.push(+b.dataset.i);draw()});
+  $('dans').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{sfx.tap();tileSay(it.tiles[+b.dataset.i]);picked=picked.filter(i=>i!==+b.dataset.i);draw()});const c=$('chk');if(c)c.disabled=!picked.length};
+ $('dbank').querySelectorAll('.dtile').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;sfx.tap();tileSay(it.tiles[+b.dataset.i]);picked.push(+b.dataset.i);draw()});
  checkBtn(()=>{const ok=dsame(picked.map(i=>it.tiles[i].tr),it.ans);app.querySelectorAll('.dtile').forEach(b=>b.disabled=true);
   RUN.n++;if(ok)RUN.ok++;requeue(it,ok);ok?sfx.ok():sfx.no();react(ok);if(it.t==='dbuild')setTimeout(()=>say(it.k),ok?350:900);if(!ok)say('p_tryagain');
   foot(ok,ok?praise()+' '+IC('star','in'):'Not quite!',`<div style="margin-bottom:10px">${ok?'':'Correct answer: '}<b>${esc(it.t!=='dtrans'?it.tr:it.en)}</b>${it.t!=='dtrans'?`<div class="ar" style="font-size:20px">${it.ar}</div><div style="font-weight:600">${esc(it.en)}</div>`:''}</div>`)});draw()}
@@ -1236,7 +1241,7 @@ function exDtrans(it){say(it.k);
  tileGame(it,guideHTML('What does it mean?','think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="dpn" style="margin-bottom:8px">${IC('speaker','in')} Listen</button><div class="ar" style="font-size:28px">${it.ar}</div><b style="font-size:22px;color:var(--teal-d)">${esc(it.tr)}</b></div>`);
  $('dpn').onclick=()=>{sfx.tap();say(it.k)}}
 function exDpair(it){const ids=it.ids,right=shuffle(ids);let a=null,b=null,left_=ids.length,mist=0;
- frame(guideHTML('Tap the matching pairs! Listen, then tap the meaning.','think',null,null)+`<div class="match">${shuffle(ids).map((id,i)=>`<button class="mt" data-s="L" data-id="${id}">${IC('speaker','in')} <span class="wave">▂▅▇▅▂▅▇▂</span></button><button class="mt" data-s="R" data-id="${right[i]}">${esc(word(right[i]).en)}</button>`).join('')}</div>`);
+ frame(guideHTML('Tap the matching pairs! Listen, then tap the meaning.','think',null,null)+`<div class="match">${shuffle(ids).map((id,i)=>`<button class="mt" data-s="L" data-id="${id}">${IC('speaker','in')}</button><button class="mt" data-s="R" data-id="${right[i]}">${esc(word(right[i]).en)}</button>`).join('')}</div>`);
  const tryPair=()=>{if(!a||!b)return;const A=a,B=b;a=b=null;if(A.dataset.id===B.dataset.id){sfx.ok();[A,B].forEach(x=>{x.classList.add('done');x.classList.remove('sel')});mark(A.dataset.id,true,'hear');left_--;if(left_===0){RUN.n++;if(mist<=1)RUN.ok++;react(true);foot(true,mist?'All matched! '+IC('star','in'):'Perfect matching! '+IC('star','in')+IC('star','in'))}}else{sfx.no();mist++;mark(A.dataset.id,false,'hear');[A,B].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),400)})}};
  app.querySelectorAll('.mt').forEach(el=>el.onclick=()=>{sfx.tap();if(el.dataset.s==='L'){say(wkey(el.dataset.id));if(a)a.classList.remove('sel');a=el}else{if(b)b.classList.remove('sel');b=el}el.classList.add('sel');tryPair()})}
 function exDbuild(it){
@@ -1285,7 +1290,7 @@ function exArabic(it){
 }
 function choose(it,isOk,correctTxt){
  let sel=null;checkBtn(()=>{const ok=isOk(sel);app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.o===sel)b.classList.add(ok?'ok':'no');if(isOk(b.dataset.o))b.classList.add('ok')});result(ok,it.id,correctTxt)});
- app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx.tap();if(it.t==='arabic')say('w_'+b.dataset.o);app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.o;$('chk').disabled=false});
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sfx.tap();if(it.t==='arabic')say('w_'+b.dataset.o);if(it.t==='dfill'||it.t==='gap')tileSay({tr:b.dataset.o,ar:''});app.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b.dataset.o;$('chk').disabled=false});
 }
 function exMatch(it){
  const ids=it.ids.filter(x=>W[x]);const left=shuffle(ids),right=shuffle(ids);let a=null,b=null,left_=ids.length,mist=0;
