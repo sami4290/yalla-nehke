@@ -687,7 +687,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261214l3p"></script>
+<script src="curriculum_beta.js?v=20261214u3"></script>
 <script>
 (function(){
 'use strict';
@@ -706,8 +706,8 @@ PICS.forEach(id=>{if(W[id]){W[id].pic='img:'+id;IMG[id]='pics/'+id+'.webp'}});
 const GPIC={"tisbah":"g","mabsut":"g","zalan":"g","taban":"g","juan":"g","oud":"g","khayef":"g","atshan":"g","ghassil":"g","nem":"g","kol":"g","marid":"g","salamtak":"g","shuf":"g","shimm":"g","rous":"g","rattib":"g","sakker":"g","ghayran":"g","mithammes":"g","shater":"g","barrem":"g","mitakhkhar":"g","r_idhak":"g","rkod":"b","nott":"b","stanna":"b","fiq":"b","naasan":"b","tail":"b","smaa":"b","dou":"b","sbah":"b","tlaa":"b","saedni":"b","ftah":"b","lbes":"b","ghadban":"b","ktirhelo":"b","taalaanna":"b","shut":"b","jarrib":"b","r_zihan":"b","mistahi":"g","oum":"g","laaytak":"b","hakim":"b","falleh":"b","nzal":"b","rfii":"b"},XP=['tisbah','mabsut','zalan','taban','juan','oud','khayef','atshan','ghassil','nem','kol','marid','salamtak','shuf','shimm','rous','rattib','nott','fiq','tail','smaa','sbah','saedni','ftah','sakker','lbes','ghadban','ktirhelo','r_zihan','rkod','stanna','shater','r_idhak','mistahi','taalaanna','shut','jarrib','naasan','dou','tlaa','ghayran','mithammes','barrem','mitakhkhar','hakim','falleh','nzal','oum','laaytak','rfii'];
 const gpath=(id,g)=>l3g(id)?'pics/l3r_'+id.slice(3)+(g==='g'?'_girl':'_boy')+'.webp':GPIC[id]===g?'pics/'+id+'.webp':(XP.includes(id)?'pics/'+id+'_x.webp':null);
 Object.keys(GPIC).forEach(id=>{if(W[id])Object.defineProperty(IMG,id,{get(){return gpath(id,(typeof P!=='undefined'&&P&&!boy())?'g':'b')},configurable:true})});
-// Level 3 word pictures (Units 1–2): pics/l3r_<unit>_<lesson>_<word>.webp; child pictures come as _boy (Karim) and _girl (Zena)
-const L3P=["1_1_1", "1_2_0", "1_2_1", "1_2_2", "1_3_0", "1_3_1", "1_3_2", "1_4_0", "1_4_1", "1_4_2", "2_1_0", "2_1_1", "2_3_2", "2_4_0", "2_5_2"],L3G=["1_1_0", "1_1_2", "1_1_3", "1_2_3", "1_3_3", "1_4_3", "1_5_0", "1_5_1", "1_5_2", "1_5_3", "2_1_2", "2_1_3", "2_2_0", "2_2_1", "2_2_2", "2_2_3", "2_3_0", "2_3_1", "2_3_3", "2_4_1", "2_4_2", "2_4_3", "2_5_0", "2_5_1", "2_5_3"];
+// Level 3 word pictures (Units 1–3): pics/l3r_<unit>_<lesson>_<word>.webp; child pictures come as _boy (Karim) and _girl (Zena)
+const L3P=["1_1_1", "1_2_0", "1_2_1", "1_2_2", "1_3_0", "1_3_1", "1_3_2", "1_4_0", "1_4_1", "1_4_2", "2_1_0", "2_1_1", "2_3_2", "2_4_0", "2_5_2", "3_1_0", "3_1_1", "3_2_2", "3_3_0", "3_3_1", "3_4_0", "3_4_1", "3_4_2", "3_5_0", "3_5_1"],L3G=["1_1_0", "1_1_2", "1_1_3", "1_2_3", "1_3_3", "1_4_3", "1_5_0", "1_5_1", "1_5_2", "1_5_3", "2_1_2", "2_1_3", "2_2_0", "2_2_1", "2_2_2", "2_2_3", "2_3_0", "2_3_1", "2_3_3", "2_4_1", "2_4_2", "2_4_3", "2_5_0", "2_5_1", "2_5_3", "3_1_2", "3_1_3", "3_2_0", "3_2_1", "3_2_3", "3_3_2", "3_3_3", "3_4_3", "3_5_2", "3_5_3"];
 L3P.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;IMG[id]='pics/l3r_'+k+'.webp'}});
 L3G.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;Object.defineProperty(IMG,id,{get(){return 'pics/l3r_'+k+((typeof P!=='undefined'&&P&&!boy())?'_girl':'_boy')+'.webp'},configurable:true,enumerable:true})}});
 const l3g=id=>/^l3_/.test(id)&&L3G.includes(id.slice(3));
