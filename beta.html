@@ -706,6 +706,10 @@ PICS.forEach(id=>{if(W[id]){W[id].pic='img:'+id;IMG[id]='pics/'+id+'.webp'}});
 const GPIC={"tisbah":"g","mabsut":"g","zalan":"g","taban":"g","juan":"g","oud":"g","khayef":"g","atshan":"g","ghassil":"g","nem":"g","kol":"g","marid":"g","salamtak":"g","shuf":"g","shimm":"g","rous":"g","rattib":"g","sakker":"g","ghayran":"g","mithammes":"g","shater":"g","barrem":"g","mitakhkhar":"g","r_idhak":"g","rkod":"b","nott":"b","stanna":"b","fiq":"b","naasan":"b","tail":"b","smaa":"b","dou":"b","sbah":"b","tlaa":"b","saedni":"b","ftah":"b","lbes":"b","ghadban":"b","ktirhelo":"b","taalaanna":"b","shut":"b","jarrib":"b","r_zihan":"b","mistahi":"g","oum":"g","laaytak":"b","hakim":"b","falleh":"b","nzal":"b","rfii":"b"},XP=['tisbah','mabsut','zalan','taban','juan','oud','khayef','atshan','ghassil','nem','kol','marid','salamtak','shuf','shimm','rous','rattib','nott','fiq','tail','smaa','sbah','saedni','ftah','sakker','lbes','ghadban','ktirhelo','r_zihan','rkod','stanna','shater','r_idhak','mistahi','taalaanna','shut','jarrib','naasan','dou','tlaa','ghayran','mithammes','barrem','mitakhkhar','hakim','falleh','nzal','oum','laaytak','rfii'];
 const gpath=(id,g)=>GPIC[id]===g?'pics/'+id+'.webp':(XP.includes(id)?'pics/'+id+'_x.webp':null);
 Object.keys(GPIC).forEach(id=>{if(W[id])Object.defineProperty(IMG,id,{get(){return gpath(id,(typeof P!=='undefined'&&P&&!boy())?'g':'b')},configurable:true})});
+// Level 3 word pictures (Units 1–2): pics/l3r_<unit>_<lesson>_<word>.webp; child pictures come as _boy (Karim) and _girl (Zena)
+const L3P=["1_1_1", "1_2_0", "1_2_1", "1_2_2", "1_3_0", "1_3_1", "1_3_2", "1_4_0", "1_4_1", "1_4_2", "2_1_0", "2_1_1", "2_3_2", "2_4_0", "2_5_2"],L3G=["1_1_0", "1_1_2", "1_1_3", "1_2_3", "1_3_3", "1_4_3", "1_5_0", "1_5_1", "1_5_2", "1_5_3", "2_1_2", "2_1_3", "2_2_0", "2_2_1", "2_2_2", "2_2_3", "2_3_0", "2_3_1", "2_3_3", "2_4_1", "2_4_2", "2_4_3", "2_5_0", "2_5_1", "2_5_3"];
+L3P.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;IMG[id]='pics/l3r_'+k+'.webp'}});
+L3G.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;Object.defineProperty(IMG,id,{get(){return 'pics/l3r_'+k+((typeof P!=='undefined'&&P&&!boy())?'_girl':'_boy')+'.webp'},configurable:true,enumerable:true})}});
 const PTX=['nadif','wesikh','kbir','zghir','tawil','jdid','waaf'];const gimg=(id,g)=>GPIC[id]?(GPIC[id]===g?'pt/'+id+'.webp':(XP.includes(id)?'pt/'+id+'_x.webp':null)):(PTX.includes(id)?'pt/'+id+'.webp':null);
 
 // ---------- storage ----------
@@ -1304,7 +1308,7 @@ function exMatch(it){
 const EMRX=/[\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic}(️|‍\p{Extended_Pictographic}|️‍\p{Extended_Pictographic})*️?/gu;
 const noEmo=t=>(t||'').replace(EMRX,'').replace(/\s+([?!.])/g,'$1').replace(/\s{2,}/g,' ').trim();
 const CSPEC={'👨‍⚕️':['hakim','b'],'👩‍⚕️':['hakim','g'],'🧑‍⚕️':['hakim',null],'👦':['walad','b'],'👧':['binet','g'],'👨':['rajjel'],'👩':['mara'],'🖐️':['id'],'🖐':['id'],'👨‍🏫':['istez'],'📕':['kteb'],'📖':['hkeye'],'🧒':['rfii'],'🥶':['berid'],'👉':null,'👈':null,'❓':null,'💨':null,'🦘':null,'⏰':null,'🙋':null,'💰':null,'💸':null,'🏁':null,'🥵':null,'😔':null,'💬':null};
-function cutSrc(id,g){if(!W[id])return null;if(GPIC[id]){const gg=g||(boy()?'b':'g');return gimg(id,gg)}if(!IMG[id])return null;return 'pt/'+id+'.webp'}
+function cutSrc(id,g){if(!W[id])return null;if(/^l3_/.test(id))return null;if(GPIC[id]){const gg=g||(boy()?'b':'g');return gimg(id,gg)}if(!IMG[id])return null;return 'pt/'+id+'.webp'}
 function convoPics(text,ans){
  const em=(text||'').match(EMRX)||[];if(!em.length)return '';
  const wid=typeof ans==='string'?ans:null;let out=[];
