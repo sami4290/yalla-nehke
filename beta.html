@@ -687,7 +687,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261215u6"></script>
+<script src="curriculum_beta.js?v=20261215u7n"></script>
 <script>
 (function(){
 'use strict';
@@ -710,6 +710,8 @@ Object.keys(GPIC).forEach(id=>{if(W[id])Object.defineProperty(IMG,id,{get(){retu
 const L3P=["1_1_1", "1_2_0", "1_2_1", "1_2_2", "1_3_0", "1_3_1", "1_3_2", "1_4_0", "1_4_1", "1_4_2", "2_1_0", "2_1_1", "2_3_2", "2_4_0", "2_5_2", "3_1_0", "3_1_1", "3_2_2", "3_3_0", "3_3_1", "3_4_0", "3_4_1", "3_4_2", "3_5_0", "3_5_1", "4_1_0", "4_1_1", "4_3_0", "4_3_1", "4_3_2", "4_4_1", "4_5_0", "4_5_1", "4_5_2", "5_1_0", "5_1_1", "5_1_2", "5_1_3", "5_2_2", "5_3_0", "5_3_1", "5_3_2", "5_3_3", "5_4_0", "5_4_1", "5_4_2", "5_4_3", "5_5_0", "5_5_1", "5_5_2", "5_5_3", "6_1_0", "6_1_2", "6_2_0", "6_2_1", "6_2_3", "6_3_0", "6_3_2", "6_3_3", "6_4_0", "6_4_1", "6_4_2", "6_4_3", "6_5_0", "6_5_1", "6_5_2", "6_5_3"],L3G=["1_1_0", "1_1_2", "1_1_3", "1_2_3", "1_3_3", "1_4_3", "1_5_0", "1_5_1", "1_5_2", "1_5_3", "2_1_2", "2_1_3", "2_2_0", "2_2_1", "2_2_2", "2_2_3", "2_3_0", "2_3_1", "2_3_3", "2_4_1", "2_4_2", "2_4_3", "2_5_0", "2_5_1", "2_5_3", "3_1_2", "3_1_3", "3_2_0", "3_2_1", "3_2_3", "3_3_2", "3_3_3", "3_4_3", "3_5_2", "3_5_3", "4_1_2", "4_1_3", "4_2_0", "4_2_1", "4_2_2", "4_2_3", "4_3_3", "4_4_0", "4_4_2", "4_4_3", "4_5_3", "5_2_0", "5_2_1", "5_2_3", "6_1_1", "6_1_3", "6_2_2", "6_3_1"];
 L3P.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;IMG[id]='pics/l3r_'+k+'.webp'}});
 L3G.forEach(k=>{const id='l3_'+k;if(W[id]){W[id].pic='img:'+id;Object.defineProperty(IMG,id,{get(){return 'pics/l3r_'+k+((typeof P!=='undefined'&&P&&!boy())?'_girl':'_boy')+'.webp'},configurable:true,enumerable:true})}});
+// Level 3 Unit 7 numbers use the big-digit display, like the Level 1–2 numbers
+Object.entries({'7_1_0':'30','7_1_1':'40','7_1_2':'50','7_2_0':'60','7_2_1':'70','7_2_2':'80','7_3_0':'90','7_3_1':'100','7_3_2':'21','7_3_3':'35','7_4_0':'1 2 3'}).forEach(([k,n])=>{const id='l3_'+k;if(W[id])W[id].pic='num:'+n});
 const l3g=id=>/^l3_/.test(id)&&L3G.includes(id.slice(3));
 const PTX=['nadif','wesikh','kbir','zghir','tawil','jdid','waaf'];const gimg=(id,g)=>l3g(id)?gpath(id,g):GPIC[id]?(GPIC[id]===g?'pt/'+id+'.webp':(XP.includes(id)?'pt/'+id+'_x.webp':null)):(PTX.includes(id)?'pt/'+id+'.webp':null);
 
