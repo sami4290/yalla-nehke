@@ -668,7 +668,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 .lxp{font-weight:800;color:#B57A06}.lfeed{border-top:2px dashed #EEF0F6;margin-top:8px;padding-top:8px;font-size:14px;display:grid;gap:4px}.lfeed small{color:var(--navy-2)}
 .lcode{font-size:22px;letter-spacing:3px;color:var(--purple-d,#6A3BD6)}
 .gface{height:1.6em;width:auto;vertical-align:middle;border-radius:50%;margin:0 2px}
-.ansb{margin:10px auto 0;width:fit-content;max-width:520px;border:2px dashed var(--teal);border-radius:14px;padding:6px 16px;background:#EFFBF8;text-align:center}.ansb img{display:block;margin:6px auto 0}.ansb .e{display:block;font-size:44px;margin-top:4px}.ansh{font-size:18px;font-weight:800;color:var(--teal-d);letter-spacing:.2px}.ansc{font-size:17px;font-weight:700;color:var(--navy-2);margin-top:2px}
+.qlab{font-size:14px;font-weight:800;color:var(--teal-d);margin-bottom:4px}.ansb{margin:10px auto 0;width:fit-content;max-width:520px;border:2px dashed var(--teal);border-radius:14px;padding:6px 16px;background:#EFFBF8;text-align:center}.ansb img{display:block;margin:6px auto 0}.ansb .e{display:block;font-size:44px;margin-top:4px}.ansh{font-size:18px;font-weight:800;color:var(--teal-d);letter-spacing:.2px}.ansc{font-size:17px;font-weight:700;color:var(--navy-2);margin-top:2px}
 .cpics{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;margin:6px 0}
 .cpics img{width:150px;height:150px;object-fit:contain}
 .cpics.many img{width:70px;height:70px}
@@ -1391,7 +1391,7 @@ function exConvo(it){
  const tk=it.tk,q={ar:gx(tk.q.ar),tr:gx(tk.q.tr),en:tk.q.en};const cpic=RUN.scene?'':convoPics((q.tr||'').match(EMRX)?q.tr:q.ar,tk.a);q.ar=noEmo(q.ar);q.tr=noEmo(q.tr);
  const ans=typeof tk.a==='string'?word(tk.a):{ar:fillName(gx(tk.a.ar)),tr:fillName(gx(tk.a.tr))};
  const chk=tk.check?{ar:tk.check.ar,tr:tk.check.tr}:ans;const wid=typeof tk.a==='string'?tk.a:null;const qv='q_'+(it.qvb||it.vb),av=vkey('a_'+it.vb)?'a_'+it.vb:(wid?'w_'+wid:null),fv='after_'+it.vb;if(!vkey(fv)&&!CHAIN[fv]&&wid&&typeof tk.after==='string'){const m=/^(Yes|Bravo)! (.+?)!$/.exec(tk.after);if(m)CHAIN[fv]=m[2]==='Perfect'?['p_bravo']:['p_'+m[1].toLowerCase(),'w_'+wid]}say(qv);
- frame(guideHTML(`${cpic}${q.ar?`<div class="ar" style="font-size:28px">${q.ar}</div>`:''}${q.tr?`<div class="qline">${esc(q.tr)}</div>`:''}<div class="note">${esc(q.en)}</div>`,'happy',null,qv)+`${ansBox(it,tk)}<p class="note" style="text-align:center;margin:4px 0">${IC('mic','in')} ${convoWho(q.en,qv)} out loud!</p><div class="yourturn" id="cy"></div><div id="hb" style="margin-top:12px"></div>`);
+ frame(guideHTML(`${(q.ar||q.tr)&&!/^Ask\b/.test(q.en||'')?'<div class="qlab">Respond to the question:</div>':''}${cpic}${q.ar?`<div class="ar" style="font-size:28px">${q.ar}</div>`:''}${q.tr?`<div class="qline">${esc(q.tr)}</div>`:''}<div class="note">${esc(q.en)}</div>`,'happy',null,qv)+`${ansBox(it,tk)}<p class="note" style="text-align:center;margin:4px 0">${IC('mic','in')} ${convoWho(q.en,qv)} out loud!</p><div class="yourturn" id="cy"></div><div id="hb" style="margin-top:12px"></div>`);
  let hinted=RUN.mode==='test';
  const hb=$('hb');const showHint=()=>{hinted=true;say(av);hb.innerHTML=`<div class="hint">You can say:<br><span class="ar" style="font-size:26px">${ans.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(ans.tr)}</b></div>`};
  if(RUN.mode!=='test')hb.innerHTML=`<div style="text-align:center"><button class="btn ghost" id="hnt">Need help?</button></div>`,$('hnt').onclick=showHint;
