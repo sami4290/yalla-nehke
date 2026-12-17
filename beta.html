@@ -660,7 +660,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 .lxp{font-weight:800;color:#B57A06}.lfeed{border-top:2px dashed #EEF0F6;margin-top:8px;padding-top:8px;font-size:14px;display:grid;gap:4px}.lfeed small{color:var(--navy-2)}
 .lcode{font-size:22px;letter-spacing:3px;color:var(--purple-d,#6A3BD6)}
 .gface{height:1.6em;width:auto;vertical-align:middle;border-radius:50%;margin:0 2px}
-.ansb{margin:10px auto 0;max-width:520px;border:2px dashed var(--teal);border-radius:14px;padding:8px 12px;background:#EFFBF8;text-align:center}.ansb img{display:block;margin:6px auto 0}.ansb .e{display:block;font-size:44px;margin-top:4px}.ansh{font-size:13px;font-weight:800;color:var(--teal-d);letter-spacing:.2px}.ansc{font-size:17px;font-weight:700;color:var(--navy-2);margin-top:2px}
+.ansb{margin:10px auto 0;width:fit-content;max-width:520px;border:2px dashed var(--teal);border-radius:14px;padding:6px 16px;background:#EFFBF8;text-align:center}.ansb img{display:block;margin:6px auto 0}.ansb .e{display:block;font-size:44px;margin-top:4px}.ansh{font-size:18px;font-weight:800;color:var(--teal-d);letter-spacing:.2px}.ansc{font-size:17px;font-weight:700;color:var(--navy-2);margin-top:2px}
 .cpics{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;margin:6px 0}
 .cpics img{width:150px;height:150px;object-fit:contain}
 .cpics.many img{width:70px;height:70px}
@@ -1331,7 +1331,7 @@ function convoPics(text,ans){
 }
 function convoWho(en,qv){const a=/^Ask ([^:]+):/.exec(en||'');if(a)return 'Ask '+esc(a[1]);const ix=VO.idx&&VO.idx[VC()],k=vkey(qv),g=k&&ix&&ix[k]?ix[k][0]:'';const m=/(teta|jiddo|mama|khalto|seller)/.exec(g);return 'Answer '+(m?{teta:'Teta',jiddo:'Jiddo',mama:'Mama',khalto:'Khalto',seller:'the seller'}[m[1]]:/zena|^sv/.test(g)?'Zena':/karim/.test(g)?'Karim':CH().name)}
 window.__ansBox=(it,tk)=>ansBox(it,tk);
-function ansBox(it,tk){const C=window.YN_CLUES||{};let c=C[it.vb];if(!c&&it.l2)c={en:/^Who/.test(tk.q.en)?'Say who it is':'Say what it is'};if(!c)return '';const ask=/^Ask\b/.test(c.en);const nz=t=>noEmo(String(gx(t)||'')).toLowerCase().replace(/[^a-zʿʾḥṣḍṭẓāīūē ]/g,'').replace(/\s+/g,' ').trim(),same=nz(tk.q.tr)&&nz(tk.q.tr)===nz(typeof tk.a==='string'?word(tk.a).tr:tk.a.tr);const pw=c.pic&&W[c.pic]?optVisual(W[c.pic].pic):'';return `<div class="ansb" id="ansb"><div class="ansh">${ask?'💡 Your turn to ask!':same?'💡 Your turn – say it back!':'💡 Your turn to answer – don’t repeat the question!'}</div><div class="ansc">${esc(fillName(c.en))}</div>${pw}</div>`}
+function ansBox(it,tk){const C=window.YN_CLUES||{};let c=C[it.vb];if(!c&&it.l2)c={en:/^Who/.test(tk.q.en)?'Say who it is':'Say what it is'};if(!c)return '';const ask=/^Ask\b/.test(c.en);const nz=t=>noEmo(String(gx(t)||'')).toLowerCase().replace(/[^a-zʿʾḥṣḍṭẓāīūē ]/g,'').replace(/\s+/g,' ').trim(),same=nz(tk.q.tr)&&nz(tk.q.tr)===nz(typeof tk.a==='string'?word(tk.a).tr:tk.a.tr);const pw=c.pic&&W[c.pic]?optVisual(W[c.pic].pic):'';return `<div class="ansb" id="ansb"><div class="ansh">${ask?'💬 Ask!':same?'💬 Say it back!':'💬 Answer!'}</div>${pw}</div>`}
 function exConvo(it){
  (it.seen||[]).forEach(seenAgain);
  const tk=it.tk,q={ar:gx(tk.q.ar),tr:gx(tk.q.tr),en:tk.q.en};const cpic=RUN.scene?'':convoPics((q.tr||'').match(EMRX)?q.tr:q.ar,tk.a);q.ar=noEmo(q.ar);q.tr=noEmo(q.tr);
