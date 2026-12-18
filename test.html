@@ -697,7 +697,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <div id="app"></div>
 <script src="supabase.js"></script>
 <script src="curriculum_beta.js?v=20261217u9"></script>
-<script src="clues_beta.js?v=20261217key"></script>
+<script src="clues_beta.js?v=20261218k2"></script>
 <script>
 (function(){
 'use strict';
@@ -948,6 +948,7 @@ function startLesson(L,n){
  items.push({t:'talk',vid:'intro_'+vb,text:`Marḥaba ${esc(P.name)}! Today on “${esc(ls.title)}” island we learn ${newW.length} new words. Yalla!`});
  newW.forEach((id,i)=>{if(isG(id)){const o=shuffle(['b','g']);items.push({t:'teach',id,g:'b'},{t:'teach',id,g:'g'},{t:'gender',id,tg:o[0]},{t:'gender',id,tg:o[1]})}else items.push({t:'teach',id});if(i%2===1||i===newW.length-1){const pair=newW.slice(i-(i%2===1?1:0),i+1);pair.forEach(p=>items.push({t:'meaning',id:p,pool:newW}))}});
  ls.talk.forEach((tk,j)=>items.push({t:'convo',tk,vb:vb+'_'+j}));
+ {const tg=new Set(ls.talk.map(tk=>tk.a).filter(a=>typeof a==='string'));newW.filter(id=>!tg.has(id)).forEach(id=>items.push({t:'say',id,pool:newW}))}
  l2Items(newW).forEach(x=>items.push(x));
  repFor(vb,1).forEach(x=>items.push(x));
  duoFor(vb,L.id,n.i,newW).forEach(x=>items.push(x));
@@ -1391,7 +1392,7 @@ function exConvo(it){
  const tk=it.tk,q={ar:gx(tk.q.ar),tr:gx(tk.q.tr),en:tk.q.en};const cpic=RUN.scene?'':convoPics((q.tr||'').match(EMRX)?q.tr:q.ar,tk.a);q.ar=noEmo(q.ar);q.tr=noEmo(q.tr);
  const ans=typeof tk.a==='string'?word(tk.a):{ar:fillName(gx(tk.a.ar)),tr:fillName(gx(tk.a.tr))};
  const ck=((window.YN_CLUES||{})[it.vb]||{}).key||tk.check;const chk=ck?{ar:gx(ck.ar),tr:gx(ck.tr)}:ans;const wid=typeof tk.a==='string'?tk.a:null;const qv='q_'+(it.qvb||it.vb),av=vkey('a_'+it.vb)?'a_'+it.vb:(wid?'w_'+wid:null),fv='after_'+it.vb;if(!vkey(fv)&&!CHAIN[fv]&&wid&&typeof tk.after==='string'){const m=/^(Yes|Bravo)! (.+?)!$/.exec(tk.after);if(m)CHAIN[fv]=m[2]==='Perfect'?['p_bravo']:['p_'+m[1].toLowerCase(),'w_'+wid]}say(qv);
- frame(guideHTML(`${(q.ar||q.tr)&&!/^Ask\b/.test(q.en||'')?'<div class="qlab">Respond to the question:</div>':''}${cpic}${q.ar?`<div class="ar" style="font-size:28px">${q.ar}</div>`:''}${q.tr?`<div class="qline">${esc(q.tr)}</div>`:''}<div class="note">${esc(q.en)}</div>`,'happy',null,qv)+`${ansBox(it,tk)}<p class="note" style="text-align:center;margin:4px 0">${IC('mic','in')} ${convoWho(q.en,qv)} out loud!</p><div class="yourturn" id="cy"></div><div id="hb" style="margin-top:12px"></div>`);
+ frame(guideHTML(`${(q.ar||q.tr)&&!/^Ask\b/.test(q.en||'')?`<div class="qlab">${/[?؟]/.test(q.ar+q.tr)?'Respond to the question:':'Respond:'}</div>`:''}${cpic}${q.ar?`<div class="ar" style="font-size:28px">${q.ar}</div>`:''}${q.tr?`<div class="qline">${esc(q.tr)}</div>`:''}<div class="note">${esc(q.en)}</div>`,'happy',null,qv)+`${ansBox(it,tk)}<p class="note" style="text-align:center;margin:4px 0">${IC('mic','in')} ${convoWho(q.en,qv)} out loud!</p><div class="yourturn" id="cy"></div><div id="hb" style="margin-top:12px"></div>`);
  let hinted=RUN.mode==='test';
  const hb=$('hb');const showHint=()=>{hinted=true;say(av);hb.innerHTML=`<div class="hint">You can say:<br><span class="ar" style="font-size:26px">${ans.ar}</span><br><b style="font-size:22px;color:var(--teal-d)">${esc(ans.tr)}</b></div>`};
  if(RUN.mode!=='test')hb.innerHTML=`<div style="text-align:center"><button class="btn ghost" id="hnt">Need help?</button></div>`,$('hnt').onclick=showHint;
