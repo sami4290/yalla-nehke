@@ -696,8 +696,8 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261219u10"></script>
-<script src="clues_beta.js?v=20261219u10"></script>
+<script src="curriculum_beta.js?v=20261224mp1"></script>
+<script src="clues_beta.js?v=20261224mp1"></script>
 <script>
 (function(){
 'use strict';
@@ -749,7 +749,7 @@ const IC=(n,c='')=>`<img class="ic ${c}" src="ui/i_${n}.webp" alt="" draggable="
 const UIMG={'1-1':'hello','1-2':'family','1-3':'food','1-4':'world','2-1':'school','2-2':'play','2-3':'out','2-4':'weather'};
 const UPIC={'1-5':'bisse','1-6':'hammem','1-7':'daira','1-8':'sahn','1-9':'ein','1-10':'hafle','2-5':'salon','2-6':'alb','2-7':'futbol','2-8':'tayyara','2-9':'sea','2-10':'battikh','3-1':'teta','3-2':'dikkene','3-3':'r_eidmiled','3-4':'jabal','4-1':'bisse','4-2':'sea','4-3':'knefe','4-4':'iraye'};
 const UI=(L,u,c='')=>{const k=L.id+'-'+u.id;if(UIMG[k])return `<img class="ic ${c}" src="ui/u_${UIMG[k]}.webp" alt="" draggable="false">`;const p=UPIC[k];if(p&&W[p]&&String(W[p].pic).startsWith('img:'))return `<img class="ic ${c}" src="pt/${p}.webp" alt="" draggable="false">`;return u.icon};
-const MAP=(L,u)=>(UIMG[L.id+'-'+u.id]||(L.id<=2&&u.id>=5&&u.id<=10))?`ui/map_${L.id}_${u.id}.webp`:'';
+const MAP=(L,u)=>(UIMG[L.id+'-'+u.id]||(L.id<=2&&u.id>=5&&u.id<=10)||(L.id===1&&u.id>=11&&u.id<=13)||(L.id===2&&u.id===11)||(L.id===3&&u.id<=10))?`ui/map_${L.id}_${u.id}.webp`:'';
 function picHTML(p,big){
  if(!p)return '';
  if(p.startsWith('img:'))return IMG[p.slice(4)]?`<div class="pic"><img src="${IMG[p.slice(4)]}" alt=""></div>`:'';
@@ -768,7 +768,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261219u10';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261224mp1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
