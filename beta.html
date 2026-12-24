@@ -692,8 +692,8 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261224mp1"></script>
-<script src="clues_beta.js?v=20261224mp1"></script>
+<script src="curriculum_beta.js?v=20261224st1"></script>
+<script src="clues_beta.js?v=20261224st1"></script>
 <script>
 (function(){
 'use strict';
@@ -764,7 +764,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261224mp1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261224st1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -886,7 +886,11 @@ function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...
 function requeue(it,ok){if(ok||!RUN||['test','boss','surprise','try'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
-let tab='map',viewLevel=1;
+let tab='map',viewLevel=1,viewStage=0;
+const STAGES=[{id:1,name:'First words',L:1,us:[1,2,3,4]},{id:2,name:'Me and my body',L:1,us:[6,9,11,12]},{id:3,name:'My little world',L:1,us:[5,7,8,10,13]},{id:4,name:'School days',L:2,us:[1,2,11,9,4]},{id:5,name:'Home and out',L:2,us:[5,12,13,3,8]},{id:6,name:'Food, feelings and fun',L:2,us:[6,7,10,14,15]},{id:7,name:'Real conversations',L:3,us:[1,2,3,4,5]},{id:8,name:'Everyday life',L:3,us:[6,7,8,9,10]},{id:9,name:'Making sentences',L:4,us:[2]},{id:10,name:'Telling stories',L:4,us:[1,3,4]}];
+const stg=id=>STAGES.find(s=>s.id===id);
+const stUnits=S=>{const L=lvl(S.L);return S.us.map(i=>L.units.find(u=>u.id===i)).filter(Boolean)};
+const stNodes=S=>{const al=nodes(lvl(S.L));return stUnits(S).flatMap(u=>al.filter(n=>n.u===u))};
 function shell(inner){
  const streak=G.streak.n,xpToday=G.daily[today()]||0,goal=Math.min(100,Math.round(xpToday/20*100));
  app.innerHTML=`<div class="stats"><div class="stat fire ${flameCls()}">${IC('flame')} ${streak}</div>${G.shields?`<div class="stat shd" title="Streak shields">${IC('parents','in')} ${G.shields}</div>`:''}<div class="stat xp">${IC('star')} ${G.xp}</div><div class="stat wd">${IC('book')} ${learned().length}</div>
@@ -900,17 +904,17 @@ function route(){if(!P)return setup(true);if(TRYQ==='ask'&&!route.tried){route.t
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){
- migrateR();const L=lvl(viewLevel);
- const hN=L.soon?[]:nodes(L),hD=hN.filter(n=>G.done[n.k]).length;
- let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Level ${L.id} · ${L.name}</span><div class="bubble">${L.soon?`Level ${L.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}</div>
+ migrateR();if(!viewStage||stg(viewStage).L!==viewLevel){const c=STAGES.filter(s=>s.L===viewLevel);viewStage=(c.find(s=>stNodes(s).some(n=>!G.done[n.k]))||c[0]).id}const S=stg(viewStage),L=lvl(S.L);
+ const hN=L.soon?[]:stNodes(S),hD=hN.filter(n=>G.done[n.k]).length;
+ let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Stage ${S.id} · ${S.name}</span><div class="bubble">${L.soon?`Stage ${S.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}</div>
  <div class="hero-ch"><div class="av full" style="background-image:url(${CH().wave})"></div></div></div></section>`;
  h+=streakNote()+bossCard()+questsHTML();
- h+=`<div class="jhead"><h2>${IC('learn','h')} My learning journey</h2></div><div class="ltabs">${COURSE.map(l=>`<button class="ltab ${l.id===viewLevel?'on':''}" data-l="${l.id}">Level ${l.id} · ${l.name}${l.soon?' (soon)':!levelOpen(l)?' '+IC('lock','in'):''}</button>`).join('')}</div>`;
- if(L.soon){h+=L.units.map(u=>`<div class="unit" style="background:${u.color};opacity:.75"><div class="ui">${UI(L,u)}</div><div><b>Unit ${u.id} · ${u.title}</b><span>Coming soon</span></div></div><div class="soon note"><b>Planned:</b> ${esc(u.plan)}</div>`).join('');shell(h);bindMap();return}
- const cur=currentNode(L);
- L.units.forEach(u=>{
+ h+=`<div class="jhead"><h2>${IC('learn','h')} My learning journey</h2></div><div class="ltabs">${STAGES.map(s=>`<button class="ltab ${s.id===viewStage?'on':''}" data-s="${s.id}">${s.id} · ${s.name}${lvl(s.L).soon?' (soon)':''}</button>`).join('')}</div>`;
+ if(L.soon){h+=stUnits(S).map(u=>`<div class="unit" style="background:${u.color};opacity:.75"><div class="ui">${UI(L,u)}</div><div><b>${u.title}</b><span>Coming soon</span></div></div><div class="soon note"><b>Planned:</b> ${esc(u.plan)}</div>`).join('');shell(h);bindMap();return}
+ const cur=stNodes(S).find(n=>isUnlocked(L,n)&&!G.done[n.k]);
+ stUnits(S).forEach((u,ui)=>{
   const uNodes=nodes(L).filter(n=>n.u===u),doneN=uNodes.filter(n=>G.done[n.k]).length,firstLocked=!isUnlocked(L,uNodes[0]);
-  h+=`<div class="unit" style="background:${u.color}"><div class="ui">${UI(L,u)}</div><div><b>Unit ${u.id} · ${u.title}</b><span>${doneN}/${uNodes.length} islands · ${u.lessons.length} lessons + chat + review + test</span><div class="ubar"><i style="width:${Math.round(doneN/uNodes.length*100)}%"></i></div></div>${firstLocked&&u.id>1?`<button class="jump" data-jump="${u.id}">Jump here?</button>`:''}</div>`;
+  h+=`<div class="unit" style="background:${u.color}"><div class="ui">${UI(L,u)}</div><div><b>Unit ${ui+1} · ${u.title}</b><span>${doneN}/${uNodes.length} islands · ${u.lessons.length} lessons + chat + review + test</span><div class="ubar"><i style="width:${Math.round(doneN/uNodes.length*100)}%"></i></div></div>${firstLocked&&u.id>1?`<button class="jump" data-jump="${u.id}">Jump here?</button>`:''}</div>`;
   h+=`<div class="sea${MAP(L,u)?' map':''}"${MAP(L,u)?` style="background-image:url(${MAP(L,u)})"`:''}><div class="wave" style="top:6px"></div><div class="path">`;
   uNodes.forEach((n,i)=>{const off=[0,60,80,40,-30,-70,-40][i%7];const un=isUnlocked(L,n),dn=G.done[n.k]&&!(n.type==='chat'&&G.done[n.k].skipped)?G.done[n.k]:null,isCur=cur&&cur.k===n.k;
    const st=dn&&n.type!=='test'?IC('star','st').repeat(G.done[n.k].stars||1):'';
@@ -918,17 +922,18 @@ function mapScreen(){
     <button class="node ${n.type==='test'?'chest':''} ${un?'':'locked'} ${isCur?'cur':''}" data-k="${n.k}" style="background:${dn?'var(--yellow)':u.color}">${!un?IC('lock'):n.type==='test'?(dn?IC('rewards'):IC('chest')):n.type==='review'?(dn?'✔':IC('practice','in')):n.type==='chat'?(dn?'✔':IC('mic','in')):(dn?'✔':n.i+1)}<span class="stz">${st}</span></button></div>`});
   h+=`</div><div class="wave" style="bottom:4px"></div></div>`;
  });
- const lvDone=nodes(L).every(n=>G.done[n.k]);
+ const lvDone=nodes(L).every(n=>G.done[n.k])&&STAGES.filter(s=>s.L===L.id).pop().id===S.id;
  if(lvDone)h+=`<button class="btn y wide" id="certb">${IC('cert','in')} Level ${L.id} certificate</button>`;
  shell(h);bindMap();
  const cb=$('certb');if(cb)cb.onclick=()=>certificate(L);
  const bb=$('bossb');if(bb)bb.onclick=()=>{sfx.tap();startBoss()};maybeSurprise();
+ const ot=app.querySelector('.ltab.on'),lt=app.querySelector('.ltabs');if(ot&&lt)lt.scrollLeft=Math.max(0,ot.offsetLeft-lt.offsetLeft-40);
  const cn=app.querySelector('.node.cur');if(cn)setTimeout(()=>cn.scrollIntoView({block:'center',behavior:'smooth'}),150);
 }
 function greetLine(){const n=esc(P.name);const opts=[`Marḥaba ${n}! Ready for today's island?`,`${boy()?'Kīfak':'Kīfik'} ${n}? Yalla, let's learn!`,`Ahla w sahla ${n}! Bisseh is waiting for you!`];return pick(opts)}
 function bindMap(){
  bindQuests();
- app.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{viewLevel=+b.dataset.l;mapScreen()});
+ app.querySelectorAll('.ltab').forEach(b=>b.onclick=()=>{viewStage=+b.dataset.s;viewLevel=stg(viewStage).L;mapScreen()});
  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const L=lvl(viewLevel),n=nodes(L).find(x=>x.k===b.dataset.k);if(!isUnlocked(L,n)){b.classList.add('no');sfx.no();toast('Finish the island before this one first!');return}sfx.tap();n.type==='test'?startTest(L,n.u):n.type==='review'?startReview(L,n.u):n.type==='chat'?startChat(L,n.u):startLesson(L,n)});
  app.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const L=lvl(viewLevel),u=L.units.find(x=>x.id===+b.dataset.jump);sheet(`<h2>Jump to Unit ${u.id}?</h2><p class="sub">Pass a short test on Unit ${u.id-1} (${esc(L.units[u.id-2].title)}) to open “${esc(u.title)}”.</p><button class="btn wide" id="jy">Start the test</button><div style="height:10px"></div><button class="btn ghost wide" id="jn">Not now</button>`,()=>{$('jy').onclick=()=>{closeSheet();startTest(L,L.units[u.id-2],u)};$('jn').onclick=closeSheet})});
 }
