@@ -246,6 +246,7 @@ button.spk{cursor:pointer;font-family:inherit}
 .kick{background:rgba(255,255,255,.92);color:var(--purple-d);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:3px 12px;border-radius:var(--r-pill);box-shadow:0 2px 6px rgba(30,42,90,.12)}
 .hero .bubble{flex:none;font-size:19px;font-weight:700;border-radius:var(--r-md) var(--r-md) 6px var(--r-md);box-shadow:var(--sh-2)}
 .hprog{display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,.92);border-radius:var(--r-pill);padding:5px 12px 5px 6px;box-shadow:0 3px 10px rgba(30,42,90,.12)}
+.hprog.ysc b{font-weight:900;font-size:14px;padding-left:8px;white-space:nowrap;color:var(--navy-2)}
 .hbar{flex:1;height:12px;border-radius:var(--r-pill);background:#E7ECF7;overflow:hidden}
 .hbar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--yellow),var(--orange));min-width:6px}
 .hprog span{font-size:13px;font-weight:800;color:var(--navy);white-space:nowrap}
@@ -696,8 +697,8 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261224st1"></script>
-<script src="clues_beta.js?v=20261224st1"></script>
+<script src="curriculum_beta.js?v=20261224ys1"></script>
+<script src="clues_beta.js?v=20261224ys1"></script>
 <script>
 (function(){
 'use strict';
@@ -768,7 +769,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261224st1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261224ys1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -895,6 +896,10 @@ const STAGES=[{id:1,name:'First words',L:1,us:[1,2,3,4]},{id:2,name:'Me and my b
 const stg=id=>STAGES.find(s=>s.id===id);
 const stUnits=S=>{const L=lvl(S.L);return S.us.map(i=>L.units.find(u=>u.id===i)).filter(Boolean)};
 const stNodes=S=>{const al=nodes(lvl(S.L));return stUnits(S).flatMap(u=>al.filter(n=>n.u===u))};
+const yScore=done=>{done=done||{};let s=0;STAGES.forEach(S=>{const ns=stNodes(S);if(ns.length)s+=10*ns.filter(n=>done[n.k]&&!done[n.k].skipped).length/ns.length});return Math.round(s*100)/100};
+const yMax=()=>10*STAGES.filter(S=>stNodes(S).length).length;
+const yCan=s=>s<1?'Just starting out.':s<30?'Learning first everyday words: greetings, family, food, body and animals.':s<60?'Knows everyday words for school, home, food and feelings.':s<80?'Takes part in short real exchanges: visits, cooking, shopping and pets.':'Builds own sentences and tells short stories.';
+const ysRow=()=>{const s=yScore(G.done),n=Math.floor(s+1e-9),top=n>=yMax();return `<div class="hprog ysc" style="margin-top:6px"><b>Yalla Score ${n}</b><div class="hbar"><i style="width:${top?100:Math.round((s-n)*100)}%"></i></div><span>${top?'top score!':'next: '+(n+1)}</span></div>`};
 function shell(inner){
  const streak=G.streak.n,xpToday=G.daily[today()]||0,goal=Math.min(100,Math.round(xpToday/20*100));
  app.innerHTML=`<div class="stats"><div class="stat fire ${flameCls()}">${IC('flame')} ${streak}</div>${G.shields?`<div class="stat shd" title="Streak shields">${IC('parents','in')} ${G.shields}</div>`:''}<div class="stat xp">${IC('star')} ${G.xp}</div><div class="stat wd">${IC('book')} ${learned().length}</div>
@@ -910,7 +915,7 @@ function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{con
 function mapScreen(){if(typeof TEST!=='undefined')return testHome();
  migrateR();if(!viewStage||stg(viewStage).L!==viewLevel){const c=STAGES.filter(s=>s.L===viewLevel);viewStage=(c.find(s=>stNodes(s).some(n=>!G.done[n.k]))||c[0]).id}const S=stg(viewStage),L=lvl(S.L);
  const hN=L.soon?[]:stNodes(S),hD=hN.filter(n=>G.done[n.k]).length;
- let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Stage ${S.id} · ${S.name}</span><div class="bubble">${L.soon?`Stage ${S.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}</div>
+ let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Stage ${S.id} · ${S.name}</span><div class="bubble">${L.soon?`Stage ${S.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}${ysRow()}</div>
  <div class="hero-ch"><div class="av full" style="background-image:url(${CH().wave})"></div></div></div></section>`;
  h+=streakNote()+bossCard()+questsHTML();
  h+=`<div class="jhead"><h2>${IC('learn','h')} My learning journey</h2></div><div class="ltabs">${STAGES.map(s=>`<button class="ltab ${s.id===viewStage?'on':''}" data-s="${s.id}">${s.id} · ${s.name}${lvl(s.L).soon?' (soon)':''}</button>`).join('')}</div>`;
@@ -1628,7 +1633,7 @@ function parentScreen(){
  ${ACC.user?'':`<button class="btn wide" id="acct">Sign in to add more children</button>`}
  <h3 style="margin-top:20px">Family league</h3><div class="card" id="lgbox"><p class="note">Loading…</p></div>
  <h3 style="margin-top:20px">${esc(P.name)}'s progress</h3>
- <div class="grid2 g3"><div class="kpi"><b>${ws.length}</b><span>words learned</span></div><div class="kpi"><b>${IC('flame','in')} ${G.streak.n}</b><span>day streak</span></div><div class="kpi"><b>${acc}%</b><span>answers correct</span></div></div>
+ <div class="kpi" style="margin-bottom:10px"><b>Yalla Score ${Math.floor(yScore(G.done)+1e-9)} / 100</b><span>${yCan(yScore(G.done))}${yMax()<100?` Highest score today is ${yMax()}: Stages 9 and 10 are not open yet.`:''}</span></div><div class="grid2 g3"><div class="kpi"><b>${ws.length}</b><span>words learned</span></div><div class="kpi"><b>${IC('flame','in')} ${G.streak.n}</b><span>day streak</span></div><div class="kpi"><b>${acc}%</b><span>answers correct</span></div></div>
  <details class="pfold"><summary>More detail</summary>
  <div class="grid2" style="margin-top:12px"><div class="kpi"><b>${Object.keys(G.done).filter(k=>!G.done[k].skipped).length}</b><span>islands completed</span></div><div class="kpi"><b>${spk===null?'–':spk+'%'}</b><span>speaking checks passed</span></div></div>
  <h3 style="margin-top:14px">Last 7 days (XP)</h3><div class="card" style="display:flex;align-items:flex-end;gap:8px;height:120px">${days.map(d=>`<div style="flex:1;text-align:center"><div style="height:${Math.round(d.x/mx*70)}px;background:var(--teal);border-radius:6px 6px 0 0;min-height:3px"></div><small class="note">${d.l}</small></div>`).join('')}</div>
@@ -1717,7 +1722,7 @@ async function kidsScreen(){
  if(ACC.user){try{const r=await SB.from('children').select('*').order('created_at');if(!r.error)ACC.kids=r.data}catch(e){}}
  const rows=ACC.kids,orphan=P&&!ACC.child&&!rows.some(r=>r.profile&&r.profile.name===P.name)?P:null;
  app.innerHTML=`<div class="screen kids"><h1>Who's learning today?</h1><p class="sub">Pick a child to continue their adventure.</p>
- <div class="kgrid">${rows.map((r,i)=>{const p=r.profile||{},g=r.progress||{};return `<button class="kid-card" data-i="${i}"><span class="kav" style="background-image:url(${(ASSETS[p.char]||ASSETS.zena).portrait})"></span><b>${esc(p.name||'Child')}</b><span class="kmeta">Level ${p.level||1} · ${IC('star','in')} ${g.xp||0} XP</span></button>`}).join('')}
+ <div class="kgrid">${rows.map((r,i)=>{const p=r.profile||{},g=r.progress||{};return `<button class="kid-card" data-i="${i}"><span class="kav" style="background-image:url(${(ASSETS[p.char]||ASSETS.zena).portrait})"></span><b>${esc(p.name||'Child')}</b><span class="kmeta">Score ${Math.floor(yScore(g.done)+1e-9)} · ${IC('star','in')} ${g.xp||0} XP</span></button>`}).join('')}
  ${orphan?`<button class="kid-card dev" id="kdev"><span class="kav" style="background-image:url(${(ASSETS[orphan.char]||ASSETS.zena).portrait})"></span><b>${esc(orphan.name)}</b><span class="kmeta">On this device · tap to save online</span></button>`:''}
  <button class="kid-card add" id="kadd"><span class="kplus">＋</span><b>Add a child</b><span class="kmeta">New profile</span></button></div>
  <p class="note center" style="margin-top:18px">Signed in as <b>${esc(ACC.user?ACC.user.email||'':'')}</b> · <button class="linkb" id="kout">Sign out</button></p></div>`;
