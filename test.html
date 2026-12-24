@@ -666,7 +666,7 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}.lh b{font-size:18px}
 .lrow{display:grid;grid-template-columns:34px 40px 1fr auto;align-items:center;gap:10px;padding:7px 6px;border-radius:14px}.lrow.me{background:#F1EBFF}
 .lpos{font-size:22px;text-align:center;font-weight:800}.kav.sm{width:38px;height:38px;border-radius:50%;background-size:cover;background-position:center top;display:block}
-.lxp{font-weight:800;color:#B57A06}.lfeed{border-top:2px dashed #EEF0F6;margin-top:8px;padding-top:8px;font-size:14px;display:grid;gap:4px}.lfeed small{color:var(--navy-2)}
+.lxp{font-weight:800;color:#B57A06}.lys{display:inline-block;font-size:12px;font-weight:800;color:var(--sky-d);background:var(--sky-l);border-radius:999px;padding:1px 8px;margin-left:4px;white-space:nowrap}.lfeed{border-top:2px dashed #EEF0F6;margin-top:8px;padding-top:8px;font-size:14px;display:grid;gap:4px}.lfeed small{color:var(--navy-2)}
 .lcode{font-size:22px;letter-spacing:3px;color:var(--purple-d,#6A3BD6)}
 .gface{height:1.6em;width:auto;vertical-align:middle;border-radius:50%;margin:0 2px}
 .qlab{font-size:14px;font-weight:800;color:var(--teal-d);margin-bottom:4px}.ansb{margin:10px auto 0;width:fit-content;max-width:520px;border:2px dashed var(--teal);border-radius:14px;padding:6px 16px;background:#EFFBF8;text-align:center}.ansb img{display:block;margin:6px auto 0}.ansb .e{display:block;font-size:44px;margin-top:4px}.ansh{font-size:18px;font-weight:800;color:var(--teal-d);letter-spacing:.2px}.ansc{font-size:17px;font-weight:700;color:var(--navy-2);margin-top:2px}
@@ -697,8 +697,8 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261224ys1"></script>
-<script src="clues_beta.js?v=20261224ys1"></script>
+<script src="curriculum_beta.js?v=20261224cp1"></script>
+<script src="clues_beta.js?v=20261224cp1"></script>
 <script>
 (function(){
 'use strict';
@@ -769,7 +769,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261224ys1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261224cp1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -876,7 +876,7 @@ const INT=[0,1,2,4,7,14].map(d=>d*864e5);
 const SKT={gap:'use',meaning:'mean',match:'mean',arabic:'say',say:'say',convo:'use',gender:'use',cpick:'use',cblank:'use',story:'use',st2:'use',hear:'hear',hearpic:'hear',odd:'mean'};
 function skUp(r,sk,ok){if(!sk)return;r.k=r.k||{};const q=r.k[sk]||{s:0,ok:0,bad:0};if(ok){q.s=Math.min(5,q.s+1);q.ok++}else{q.s=Math.max(0,q.s-2);q.bad++}r.k[sk]=q}
 function curSk(){const it=RUN&&RUN.items&&RUN.items[RUN.i];return it?SKT[it.t]:null}
-function mark(id,ok,sk){if(!W[id]||RUN&&RUN.mode==='try')return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
+function mark(id,ok,sk){if(!W[id]||RUN&&(RUN.mode==='try'||RUN.mode==='place'))return;const r=G.w[id]||{s:0,due:0,ok:0,bad:0};if(ok){r.s=Math.min(5,r.s+1);r.ok++}else{r.s=Math.max(0,r.s-2);r.bad++}r.due=ok?Date.now()+INT[r.s]:Date.now();skUp(r,sk||curSk(),ok);const it=RUN&&RUN.items&&RUN.items[RUN.i];if(it&&it.id===id)r.lt=it.t;G.w[id]=r;G.acc.n++;if(ok){G.acc.ok++;questTick('right')}}
 // a word met again inside new content counts as a light correct review (only when it was due)
 function seenAgain(id){const r=G.w[id];if(!r||!W[id]||r.due>Date.now()||r.seen===today())return;r.seen=today();r.s=Math.min(5,r.s+1);r.due=Date.now()+INT[r.s]}
 const skMin=id=>{const r=G.w[id],k=r&&r.k?Object.values(r.k):[];return k.length?Math.min(r.s,...k.map(q=>q.s)):(r?r.s:0)};
@@ -888,7 +888,7 @@ function revType(id){const r=G.w[id]||{},k=r.k||{},sv=s=>(k[s]?k[s].s:-1);const 
  const ok=c.filter(x=>x.t!==r.lt);const pool=ok.length?ok:c;const lo=Math.min(...pool.map(x=>sv(x.sk)));const best=pool.filter(x=>sv(x.sk)===lo);return shuffle(best)[0].t}
 function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...extra};if(t==='meaning'||t==='arabic')it.pool=null;if(t==='gender')it.tg=Math.random()<.5?'b':'g';return it}
 // missed in a lesson or practice: the word comes back a few questions later in a different form (once)
-function requeue(it,ok){if(ok||!RUN||['test','boss','surprise','try'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
+function requeue(it,ok){if(ok||!RUN||['test','boss','surprise','try','stage','place'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
 let tab='map',viewLevel=1,viewStage=0;
@@ -897,6 +897,20 @@ const stg=id=>STAGES.find(s=>s.id===id);
 const stUnits=S=>{const L=lvl(S.L);return S.us.map(i=>L.units.find(u=>u.id===i)).filter(Boolean)};
 const stNodes=S=>{const al=nodes(lvl(S.L));return stUnits(S).flatMap(u=>al.filter(n=>n.u===u))};
 const yScore=done=>{done=done||{};let s=0;STAGES.forEach(S=>{const ns=stNodes(S);if(ns.length)s+=10*ns.filter(n=>done[n.k]&&!done[n.k].skipped).length/ns.length});return Math.round(s*100)/100};
+const yInt=()=>Math.floor(yScore(G.done)+1e-9);
+const stageWords=S=>[...new Set(stUnits(S).flatMap(u=>unitWords(u)))].filter(id=>W[id]);
+const stgOK=id=>!!(G.stg&&G.stg[id]&&G.stg[id].ok);
+function stageWarm(S){const L=lvl(S.L);vwarm(L.id>1?['w'+L.id,'w','p']:['w','p']);if(L.id===3)stUnits(S).forEach(u=>vwarm3(u.id))}
+function startStage(S){const us=stUnits(S),pool=stageWords(S),items=[],seen=new Set(),pk=[];stageWarm(S);
+ const qs=us.map(u=>shuffle(unitWords(u).filter(id=>W[id])));for(let i=0;pk.length<26&&i<200;i++){const q=qs[i%qs.length];const id=q.shift();if(id&&!seen.has(id)){seen.add(id);pk.push(id)}}
+ items.push({t:'talk',vid:'test_intro',text:`Checkpoint for Stage ${S.id}, “${esc(S.name)}”! No hints this time. Get 14 out of 20 to win your stage certificate!`});
+ pk.slice(0,8).forEach(id=>items.push({t:'meaning',id,pool,test:true}));pk.slice(8,14).forEach(id=>items.push({t:'arabic',id,pool,test:true}));items.push({t:'match',ids:pk.slice(14,18),test:true});
+ pk.slice(18,22).forEach(id=>items.push({t:'say',id,test:true}));items.push({t:'match',ids:pk.slice(22,26),test:true});
+ RUN={title:`Stage ${S.id} checkpoint`,items,i:0,ok:0,n:0,mode:'stage',S,L:lvl(S.L)};step()}
+function startPlacement(){const items=[];vwarm(['w','w2','p']);
+ items.push({t:'talk',vid:'p_letsgo',text:`Let’s see what you already know, ${esc(P.name)}! 12 quick questions. Just try your best!`});
+ STAGES.filter(S=>S.id<=6).forEach(S=>{const pool=stageWords(S),ws=shuffle(pool);items.push({t:'meaning',id:ws[0],pool,test:true,sid:S.id});items.push({t:'arabic',id:ws[1],pool,test:true,sid:S.id})});
+ RUN={title:'Placement check',items,i:0,ok:0,n:0,mode:'place',res:{}};step()}
 const yMax=()=>10*STAGES.filter(S=>stNodes(S).length).length;
 const yCan=s=>s<1?'Just starting out.':s<30?'Learning first everyday words: greetings, family, food, body and animals.':s<60?'Knows everyday words for school, home, food and feelings.':s<80?'Takes part in short real exchanges: visits, cooking, shopping and pets.':'Builds own sentences and tells short stories.';
 const ysRow=()=>{const s=yScore(G.done),n=Math.floor(s+1e-9),top=n>=yMax();return `<div class="hprog ysc" style="margin-top:6px"><b>Yalla Score ${n}</b><div class="hbar"><i style="width:${top?100:Math.round((s-n)*100)}%"></i></div><span>${top?'top score!':'next: '+(n+1)}</span></div>`};
@@ -913,7 +927,7 @@ function route(){if(!P)return setup(true);if(TRYQ==='ask'&&!route.tried){route.t
 
 function migrateR(){COURSE.filter(l=>!l.soon).forEach(L=>L.units.forEach(u=>{const t=`${L.id}-${u.id}-T`,r=`${L.id}-${u.id}-R`,c=`${L.id}-${u.id}-C`;if(G.done[t]&&!G.done[r])G.done[r]={stars:1,pct:0,skipped:true}}))}
 function mapScreen(){if(typeof TEST!=='undefined')return testHome();
- migrateR();if(!viewStage||stg(viewStage).L!==viewLevel){const c=STAGES.filter(s=>s.L===viewLevel);viewStage=(c.find(s=>stNodes(s).some(n=>!G.done[n.k]))||c[0]).id}const S=stg(viewStage),L=lvl(S.L);
+ migrateR();if(!viewStage||stg(viewStage).L!==viewLevel){const c=STAGES.filter(s=>s.L===viewLevel),un=s=>stNodes(s).some(n=>!G.done[n.k]);viewStage=(c.find(s=>s.id>=(P.stage||1)&&un(s))||c.find(un)||c[0]).id}const S=stg(viewStage),L=lvl(S.L);
  const hN=L.soon?[]:stNodes(S),hD=hN.filter(n=>G.done[n.k]).length;
  let h=`<section class="hero"><div class="hero-in"><div class="hero-txt"><span class="kick">Stage ${S.id} · ${S.name}</span><div class="bubble">${L.soon?`Stage ${S.id} is coming soon!`:!levelOpen(L)?`Finish Level ${L.id-1} to open this level! ${IC('lock','in')}`:greetLine()}</div>${hN.length?`<div class="hprog"><div class="hbar"><i style="width:${Math.round(hD/hN.length*100)}%"></i></div><span>${IC('star','in')} ${hD}/${hN.length} islands</span></div>`:''}${ysRow()}</div>
  <div class="hero-ch"><div class="av full" style="background-image:url(${CH().wave})"></div></div></div></section>`;
@@ -931,10 +945,11 @@ function mapScreen(){if(typeof TEST!=='undefined')return testHome();
     <button class="node ${n.type==='test'?'chest':''} ${un?'':'locked'} ${isCur?'cur':''}" data-k="${n.k}" style="background:${dn?'var(--yellow)':u.color}">${!un?IC('lock'):n.type==='test'?(dn?IC('rewards'):IC('chest')):n.type==='review'?(dn?'✔':IC('practice','in')):n.type==='chat'?(dn?'✔':IC('mic','in')):(dn?'✔':n.i+1)}<span class="stz">${st}</span></button></div>`});
   h+=`</div><div class="wave" style="bottom:4px"></div></div>`;
  });
- const lvDone=nodes(L).every(n=>G.done[n.k])&&STAGES.filter(s=>s.L===L.id).pop().id===S.id;
- if(lvDone)h+=`<button class="btn y wide" id="certb">${IC('cert','in')} Level ${L.id} certificate</button>`;
+ const sg=(G.stg||{})[S.id];
+ h+=`<div class="card" style="margin:10px 0;text-align:center"><b>${IC('target','in')} Stage ${S.id} checkpoint</b><p class="note" style="margin:4px 0 10px">20 questions from every unit in this stage. Get 14 right to win the stage certificate.${sg?` Best so far: ${sg.pct}%.`:''}</p><button class="btn wide" id="stgb">${sg?'Try the checkpoint again':'Start the checkpoint'}</button>${sg&&sg.ok?`<div style="height:10px"></div><button class="btn y wide" id="certb">${IC('cert','in')} Stage ${S.id} certificate</button>`:''}</div>`;
  shell(h);bindMap();
- const cb=$('certb');if(cb)cb.onclick=()=>certificate(L);
+ const sb_=$('stgb');if(sb_)sb_.onclick=()=>{sfx.tap();startStage(S)};
+ const cb=$('certb');if(cb)cb.onclick=()=>certificate(S);
  const bb=$('bossb');if(bb)bb.onclick=()=>{sfx.tap();startBoss()};maybeSurprise();
  const ot=app.querySelector('.ltab.on'),lt=app.querySelector('.ltabs');if(ot&&lt)lt.scrollLeft=Math.max(0,ot.offsetLeft-lt.offsetLeft-40);
  const cn=app.querySelector('.node.cur');if(cn)setTimeout(()=>cn.scrollIntoView({block:'center',behavior:'smooth'}),150);
@@ -1147,7 +1162,7 @@ function foot(ok,msg,extra=''){
 }
 function checkBtn(onCheck){const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn wide" id="chk" disabled>Check</button>`;const old=$('foot');if(old)old.remove();app.appendChild(f);$('chk').onclick=onCheck}
 function result(ok,id,correctTxt){
- RUN.n++;if(ok)RUN.ok++;if(id)mark(id,ok);requeue(RUN.items[RUN.i],ok);
+ RUN.n++;if(ok)RUN.ok++;if(RUN.mode==='place'&&!ok){const s=RUN.items[RUN.i].sid;RUN.res[s]=(RUN.res[s]||0)+1}if(id)mark(id,ok);requeue(RUN.items[RUN.i],ok);
  ok?sfx.ok():sfx.no();react(ok);
  if(!ok)say('p_tryagain');foot(ok,ok?praise()+' '+IC('star','in'):'Not quite!',ok?'':`<div style="margin-bottom:10px">Correct answer: <b>${correctTxt}</b></div>`);
 }
@@ -1434,6 +1449,13 @@ function finish(){
  if(RUN&&RUN.mode==='boss'){const R=RUN,pct=R.n?Math.round(R.ok/R.n*100):100;RUN=null;G.bossN=(G.bossN||0)+1;addXP(20);save();sfx.done();confetti();app.innerHTML=`<div class="screen center"><div class="bigstar">${IC('rewards','big')}</div><h1>${pct>=70?'Boss beaten!':'Good fight!'}</h1><p class="sub">${R.ok} of ${R.n} right (${pct}%). Words you missed will come back soon.</p><div class="chips"><div class="chip">+20<small>XP</small></div><div class="chip">${pct}%<small>correct</small></div></div><button class="btn wide" id="sb">Back to my islands</button></div>`;say(pct>=70?'p_bravo':'p_yalla');$('sb').onclick=()=>{tab='map';route()};return}
  if(RUN&&RUN.mode==='try'){const R=RUN;sfx.done();app.innerHTML=`<div class="screen center"><h1>Done!</h1><p class="sub">${R.ok} of ${R.n} right. Nothing was saved.</p><button class="btn wide" id="again">Again</button><div style="height:10px"></div><button class="btn ghost wide" id="home">Back to the app</button></div>`;$('again').onclick=R.back||startTry;$('home').onclick=()=>{RUN=null;tab='map';route()};return}
 if(RUN&&RUN.mode==='qa'){const k=RUN.key;RUN=null;const d=store.get('yn_qa_done',{});d[k]=1;store.set('yn_qa_done',d);toast('Part finished – thank you!');tab='map';route();return}
+ if(RUN&&RUN.mode==='place'){const R=RUN;RUN=null;let st=7,ms=0;for(let s=1;s<=6;s++){ms+=R.res[s]||0;if(ms>1){st=s;break}}
+  P.stage=st;P.level=stg(st).L;P.placed={at:today(),ok:R.ok,n:R.n};route.init=0;viewStage=0;save();sfx.done();confetti();
+  app.innerHTML=`<div class="screen center">${guideHTML(`Bravo, ${esc(P.name)}! You start at Stage ${st}: ${esc(stg(st).name)}.`,'cheer',null,'p_bravo')}<p class="sub">${R.ok} of ${R.n} right.${st>1?' The earlier stages stay open to practise.':''}</p><button class="btn wide" id="sb">Go to my islands</button></div>`;say('p_bravo');$('sb').onclick=()=>{tab='map';route()};return}
+ if(RUN&&RUN.mode==='stage'){const R=RUN,S=R.S,pct=R.n?Math.round(R.ok/R.n*100):100,pass=pct>=70;RUN=null;G.stg=G.stg||{};const pv=G.stg[S.id]||{};G.stg[S.id]={pct:Math.max(pv.pct||0,pct),ok:!!(pv.ok||pass)};
+  if(pass&&!pv.ok){setEvent(`passed the Stage ${S.id} checkpoint`);addXP(50)}save();
+  if(pass){say('test_pass');return certificate(S)}
+  sfx.done();app.innerHTML=`<div class="screen center"><div class="bigstar">${IC('target','big')}</div><h1>Almost there!</h1><p class="sub">You got ${R.ok} of ${R.n} (${pct}%). You need 70% to win the Stage ${S.id} certificate. Practise the islands again, then try the checkpoint.</p>${guideHTML('Don’t worry, we’ll practise together!','oops',null,'test_fail')}<button class="btn wide" id="sb">Back to my islands</button></div>`;say('test_fail');$('sb').onclick=()=>{tab='map';route()};return}
  if(RUN&&RUN.mode==='lesson'&&RUN.n>0&&RUN.ok===RUN.n&&!RUN.err&&!RUN.cel){RUN.cel=1;return perfectParty(finish)}
  const R=RUN,pct=R.n?Math.round(R.ok/R.n*100):100;let html='',extra='';
  if(R.mode==='lesson'){
@@ -1454,7 +1476,7 @@ if(RUN&&RUN.mode==='qa'){const k=RUN.key;RUN=null;const d=store.get('yn_qa_done'
  const failed=R.mode==='test'&&pct<70,fwho=R.mode==='practice'?'bisseh':P.char;
  app.innerHTML=`<div class="screen center" style="padding-bottom:130px">${failed?'':trioHTML()}${html}${guideHTML(failed?'Don’t worry, we’ll practise together!':btx,failed?'oops':'cheer',R.mode==='practice'?'bisseh':null,R.mode==='test'?(pct>=70?'test_pass':'test_fail'):bk)}</div>`;
  const f=document.createElement('div');f.className='foot good';f.innerHTML=`<button class="btn wide" id="home">Continue</button>`;app.appendChild(f);
- const goHome=()=>{RUN=null;tab='map';route();const L=lvl(viewLevel);if(nodes(L).every(n=>G.done[n.k])&&!G.certs[L.id]){G.certs[L.id]=true;save();certificate(L)}};
+ const goHome=()=>{RUN=null;tab='map';route()};
  const fmode=R.mode,fpass=R.mode==='test'&&pct>=70;
  $('home').onclick=()=>{if(fmode==='lesson')openChest(1,'Island treasure!',()=>offerBonus(goHome));else if(fpass)openChest(2,'Trophy treasure!',goHome);else goHome()};
 }
@@ -1474,8 +1496,8 @@ function perfectParty(next){
  setTimeout(()=>o.onclick=end,800);setTimeout(end,5500);
 }
 function trioHTML(){return `<div class="trio">${['zena','karim','bisseh'].map((n,i)=>`<img class="pp-c pp-${i}" src="${n==='karim'?'karim_cheer2':n+'_cheer'}.webp?v=${AV}" alt="">`).join('')}</div>`}
-function certificate(L){
- app.innerHTML=`<div class="screen"><div class="cert">${clipHTML(P.char,'dabke',200)}<div class="certcap">${IC('cert','big')}</div><p class="note">Certificate of achievement</p><h1>${esc(P.name)}</h1><p class="sub">finished <b>Level ${L.id} · ${L.name}</b> of Yalla Nehke!</p><div class="certstk">${L.units.map(u=>u.sticker?UI(L,u,'mid'):'').join(' ')}</div><p><b>${learned().length} Lebanese words learned</b></p><p class="ar" style="font-size:26px">${boy()?'برافو يا بطل!':'برافو يا بطلة!'}</p></div><div style="height:14px"></div><button class="btn wide" id="bk">Back to the map</button></div>`;
+function certificate(X){const S=X.us?X:null,L=S?lvl(S.L):X,cus=S?stUnits(S):L.units,cttl=S?`Stage ${S.id} · ${esc(S.name)}`:`Level ${L.id} · ${L.name}`;
+ app.innerHTML=`<div class="screen"><div class="cert">${clipHTML(P.char,'dabke',200)}<div class="certcap">${IC('cert','big')}</div><p class="note">Certificate of achievement</p><h1>${esc(P.name)}</h1><p class="sub">finished <b>${cttl}</b> of Yalla Nehke!</p><div class="certstk">${cus.map(u=>u.sticker?UI(L,u,'mid'):'').join(' ')}</div><p><b>${learned().length} Lebanese words learned</b></p><p class="ar" style="font-size:26px">${boy()?'برافو يا بطل!':'برافو يا بطلة!'}</p></div><div style="height:14px"></div><button class="btn wide" id="bk">Back to the map</button></div>`;
  confetti();sfx.done();say('cert');$('bk').onclick=()=>{tab='map';route()};
 }
 
@@ -1552,7 +1574,7 @@ function weekId(){const d=new Date();const k=(d.getDay()+6)%7;const m=new Date(d
 function weekXP(){const m=dayIdx(weekId());return Object.keys(G.daily).filter(k=>dayIdx(k)>=m).reduce((a,k)=>a+G.daily[k],0)}
 function setEvent(t){G.lastEv={t,at:Date.now()}}
 let lgT=null;
-function leaguePush(){if(!SB||!ACC.user||!ACC.child||!G.league||!G.league.code)return;clearTimeout(lgT);lgT=setTimeout(async()=>{try{await SB.rpc('league_push',{p_child:ACC.child,p_wk:weekId(),p_xp:weekXP(),p_last:G.lastEv?G.lastEv.t:'',p_nick:(G.league.nick||P.name),p_ch:P.char})}catch(e){}},1500)}
+function leaguePush(){if(!SB||!ACC.user||!ACC.child||!G.league||!G.league.code)return;clearTimeout(lgT);lgT=setTimeout(async()=>{try{await SB.rpc('league_push',{p_child:ACC.child,p_wk:weekId(),p_xp:weekXP(),p_last:G.lastEv?G.lastEv.t:'',p_nick:(G.league.nick||P.name),p_ch:P.char})}catch(e){}try{await SB.rpc('league_score',{p_child:ACC.child,p_score:yInt()})}catch(e){}},1500)}
 async function leagueBoard(){if(!SB||!ACC.user||!ACC.child)return null;try{const r=await SB.rpc('league_board',{p_child:ACC.child});if(r.error)return null;return r.data}catch(e){return null}}
 const ago=t=>{const s=(Date.now()-new Date(t).getTime())/1000;return s<3600?Math.max(1,Math.round(s/60))+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
 async function leagueCard(el){if(!el)return;if(G.league&&G.league.off){el.innerHTML='';return}
@@ -1563,14 +1585,15 @@ async function leagueCard(el){if(!el)return;if(G.league&&G.league.off){el.innerH
  const med=['<i class="mdl m1">1</i>','<i class="mdl m2">2</i>','<i class="mdl m3">3</i>'];
  const feed=rows.filter(r=>r.last).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,5);
  el.innerHTML=`<div class="league"><div class="lh"><b>${IC('rewards','in')} Family league</b><span class="note">This week · new race every Monday</span></div>
- ${list.map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${med[i]||i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}${r.me?' (you)':''}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
+ ${list.map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${med[i]||i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}${r.me?' (you)':''}${lys(r)}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
  ${feed.length?`<div class="lfeed">${feed.map(r=>`<div>${IC('star','in')} <b>${esc(r.nick)}</b> ${esc(r.last)} <small>${ago(r.updated_at)}</small></div>`).join('')}</div>`:''}</div>`}
-function leagueRows(rows){const wk=weekId();return rows.map(r=>({...r,x:r.wk===wk?r.wk_xp:0})).sort((a,b)=>b.x-a.x).map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${i<3?`<i class="mdl m${i+1}">${i+1}</i>`:i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
+const lys=r=>{const s=r.me?yInt():r.ys;return s==null?'':` <small class="lys">Score ${s}</small>`};
+function leagueRows(rows){const wk=weekId();return rows.map(r=>({...r,x:r.wk===wk?r.wk_xp:0})).sort((a,b)=>b.x-a.x).map((r,i)=>`<div class="lrow ${r.me?'me':''}"><span class="lpos">${i<3?`<i class="mdl m${i+1}">${i+1}</i>`:i+1}</span><span class="kav sm" style="background-image:url(${(ASSETS[r.ch]||ASSETS.zena).portrait})"></span><b>${esc(r.nick)}${lys(r)}</b><span class="lxp">${IC('star','in')} ${r.x}</span></div>`).join('')}
 async function leagueParentHTML(){
  if(!ACC.user)return `<p class="note" style="margin:0">Sign in to a parent account (above) to start a private family league for your children and cousins.</p>`;
  const rows=await leagueBoard(),code=rows&&rows.length?rows[0].code:null;
  return code?`${leagueRows(rows)}<p class="note" style="margin:10px 0 0">Family code: <b class="lcode">${esc(code)}</b></p>
- <details class="lset"><summary>League settings</summary><p class="note">Share the code with family. They enter it in their own Parents tab. Children only see each other's nickname, guide and weekly stars. There is no chat.</p>
+ <details class="lset"><summary>League settings</summary><p class="note">Share the code with family. They enter it in their own Parents tab. Children only see each other's nickname, guide, Yalla Score and weekly stars. There is no chat.</p>
  <label for="lnk">${esc(P.name)}'s nickname</label><input type="text" id="lnk" maxlength="16" value="${esc((G.league&&G.league.nick)||P.name)}"><div style="height:8px"></div>
  <button class="btn ghost wide" id="lsave">Save nickname</button><div style="height:8px"></div>
  <button class="btn ghost wide" id="ltog">League on the child's screen: ${G.league&&G.league.off?'Off':'On'}</button><div style="height:8px"></div>
@@ -1602,11 +1625,11 @@ function rewardsScreen(){
  shell(`<h1>Rewards ${IC('rewards','h')}</h1><div id="lgk"></div>
  <h3>${IC('cert','in')} Sticker album <span class="note">${owned}/${total}</span></h3><p class="note" style="margin-top:0">Open treasure chests after each island to collect stickers. Fill a set to win a set trophy!</p>
  ${sets.map(x=>{const n=x.ws.filter(k=>G.stk&&G.stk[k]).length,done=G.sets&&G.sets[x.key];return `<details class="aset" ${n?'open':''}><summary class="seth"><b>${UI(x.L,x.u,'in')} ${esc(x.u.title)}</b><span class="${done?'done':''}">${done?IC('rewards','in')+' Complete!':n+'/'+x.ws.length}</span></summary><div class="album">${x.ws.map(k=>G.stk&&G.stk[k]?stickerImg(k):`<span class="wstk miss"><img src="${IMG[W[k].pic.slice(4)]}" alt="" loading="lazy"></span>`).join('')}</div></details>`}).join('')}
- ${built.map(L=>`<h3>Level ${L.id} badges</h3><div class="book">${L.units.map(u=>`<div class="stk ${G.stickers[`${L.id}-${u.id}`]?'got':''}"><span class="e">${UI(L,u)}</span>${G.stickers[`${L.id}-${u.id}`]?esc(u.sticker.n):'Unit '+u.id+' test'}</div>`).join('')}</div>`).join('')}
+ ${STAGES.filter(S=>stNodes(S).length).map(S=>{const L=lvl(S.L);return `<h3>Stage ${S.id} · ${esc(S.name)} badges</h3><div class="book">${stUnits(S).map((u,ui)=>`<div class="stk ${G.stickers[`${L.id}-${u.id}`]?'got':''}"><span class="e">${UI(L,u)}</span>${G.stickers[`${L.id}-${u.id}`]?esc(u.sticker.n):'Unit '+(ui+1)+' test'}</div>`).join('')}</div>`}).join('')}
  <h3>Trophies</h3><div class="book">${built.flatMap(L=>L.units.map(u=>`<div class="stk ${G.trophies[`${L.id}-${u.id}-T`]?'got':''}"><span class="e">${IC('rewards')}</span>${esc(u.title)}</div>`)).join('')}</div>
- <h3>Certificates</h3>${COURSE.map(l=>`<div class="stk ${G.certs[l.id]?'got':''}" style="margin-bottom:8px;text-align:left;padding:10px 14px;font-size:15px">${IC('cert','in')} Level ${l.id} · ${l.name} ${G.certs[l.id]?'<button class="btn y" style="float:right;padding:4px 12px;font-size:14px" data-c="'+l.id+'">View</button>':''}</div>`).join('')}
+ <h3>Certificates</h3>${STAGES.map(S=>`<div class="stk ${stgOK(S.id)?'got':''}" style="margin-bottom:8px;text-align:left;padding:10px 14px;font-size:15px">${IC('cert','in')} Stage ${S.id} · ${esc(S.name)} ${stgOK(S.id)?'<button class="btn y" style="float:right;padding:4px 12px;font-size:14px" data-c="s'+S.id+'">View</button>':''}</div>`).join('')}${COURSE.filter(l=>G.certs[l.id]).map(l=>`<div class="stk got" style="margin-bottom:8px;text-align:left;padding:10px 14px;font-size:15px">${IC('cert','in')} Level ${l.id} · ${l.name} <button class="btn y" style="float:right;padding:4px 12px;font-size:14px" data-c="${l.id}">View</button></div>`).join('')}
  <div class="chips"><div class="chip">${G.xp}<small>total XP</small></div><div class="chip">${IC('flame','in')} ${G.streak.n}<small>day streak</small></div><div class="chip">${G.best||G.streak.n}<small>best streak</small></div><div class="chip">${IC('parents','in')} ${G.shields||0}<small>shields</small></div></div>`);
- app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>certificate(lvl(+b.dataset.c)));leagueCard($('lgk'));
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const v=b.dataset.c;certificate(v[0]==='s'?stg(+v.slice(1)):lvl(+v))});leagueCard($('lgk'));
 }
 let parentOK=false;
 function parentGate(next){if(parentOK)return next();const a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*5);
@@ -1638,10 +1661,10 @@ function parentScreen(){
  <div class="grid2" style="margin-top:12px"><div class="kpi"><b>${Object.keys(G.done).filter(k=>!G.done[k].skipped).length}</b><span>islands completed</span></div><div class="kpi"><b>${spk===null?'–':spk+'%'}</b><span>speaking checks passed</span></div></div>
  <h3 style="margin-top:14px">Last 7 days (XP)</h3><div class="card" style="display:flex;align-items:flex-end;gap:8px;height:120px">${days.map(d=>`<div style="flex:1;text-align:center"><div style="height:${Math.round(d.x/mx*70)}px;background:var(--teal);border-radius:6px 6px 0 0;min-height:3px"></div><small class="note">${d.l}</small></div>`).join('')}</div>
  <h3 style="margin-top:14px">Words to practise</h3><div>${weak.length?weak.map(k=>`<span class="pill">${esc(word(k).tr)} · ${esc(word(k).en)}</span>`).join(''):'<span class="note">None yet</span>'}</div>
- ${COURSE.filter(l=>!l.soon).map(L=>`<h3 style="margin-top:14px">Unit progress · Level ${L.id}</h3>`+L.units.map(u=>{const ns=nodes(L).filter(n=>n.u===u),d=ns.filter(n=>G.done[n.k]).length;return `<div class="prow"><span style="width:130px">${UI(L,u,'in')} ${esc(u.title)}</span><div class="pb"><i style="width:${Math.round(d/ns.length*100)}%"></i></div><b>${G.tests[`${L.id}-${u.id}-T`]!=null?G.tests[`${L.id}-${u.id}-T`]+'%':'–'}</b></div>`}).join('')).join('')}<p class="note">The % on the right is the best unit-test score (70% passes).</p>
+ ${STAGES.filter(S=>stNodes(S).length).map(S=>{const L=lvl(S.L),sg=(G.stg||{})[S.id];return `<h3 style="margin-top:14px">Stage ${S.id} · ${esc(S.name)} <span class="note">checkpoint ${sg?sg.pct+'%':'not taken'}</span></h3>`+stUnits(S).map(u=>{const ns=nodes(L).filter(n=>n.u===u),d=ns.filter(n=>G.done[n.k]).length;return `<div class="prow"><span style="width:130px">${UI(L,u,'in')} ${esc(u.title)}</span><div class="pb"><i style="width:${Math.round(d/ns.length*100)}%"></i></div><b>${G.tests[`${L.id}-${u.id}-T`]!=null?G.tests[`${L.id}-${u.id}-T`]+'%':'–'}</b></div>`}).join('')}).join('')}<p class="note">The % on the right is the best unit-test score (70% passes). The stage checkpoint also needs 70%.</p>
  </details>
  <details class="pfold"><summary>Settings and account</summary><div class="card acct" style="margin-top:12px">
- <button class="btn ghost wide" id="edit">Edit name, boy/girl, level</button><div style="height:10px"></div>
+ <button class="btn ghost wide" id="edit">Edit name, boy/girl, starting stage</button><div style="height:10px"></div>
  <button class="btn ghost wide" id="snd">Sound effects: ${G.sound?'On':'Off'}</button><div style="height:10px"></div>
  <button class="btn ghost wide" id="rst" style="color:var(--red)">Reset all progress</button>
  ${ACC.user?`<p class="note" style="margin:14px 0 10px">Signed in as <b>${esc(ACC.user.email||'')}</b></p><button class="btn ghost wide" id="out">Sign out</button>`:''}</div>
@@ -1651,21 +1674,19 @@ function parentScreen(){
 }
 const LEVELS=[{n:'Beginner',d:'No Arabic yet'},{n:'Elementary',d:'Knows some words'},{n:'Intermediate',d:'Understands simple speech'},{n:'Confident',d:'Understands well'}];
 function setup(first){
- const p=P||{name:'',gender:'b',level:1,char:'zena'};
+ const p=P||{name:'',gender:'b',level:1,char:'zena'};const pst=p.stage||(STAGES.find(S=>S.L===(p.level||1)&&stNodes(S).length)||STAGES[0]).id;
  app.innerHTML=`<div class="screen"><div style="text-align:center"><div>${IC('learn','big')}</div><h1>${first?'Yalla Nehke!':'Child settings'}</h1><p class="sub">${first?"Let's talk Lebanese! A parent sets this up once.":'Changes are saved on this device.'}</p></div>
  <div class="card"><label for="nm">Child's first name</label><input type="text" id="nm" value="${esc(p.name)}" placeholder="Maya" maxlength="20">
  <label>Boy or girl? <span class="note">(Lebanese words change: kīfak / kīfik)</span></label><div class="seg" id="gd"><button data-v="b" class="${p.gender==='b'?'on':''}">Boy</button><button data-v="g" class="${p.gender==='g'?'on':''}">Girl</button></div>
  <label>Who will be your guide?</label><div class="seg" id="ch">${['zena','karim'].map(c=>`<button data-v="${c}" class="${p.char===c?'on':''}" style="padding:6px"><div class="av" style="width:70px;height:70px;margin:0 auto;background-image:url(${ASSETS[c].portrait})"></div>${ASSETS[c].name}</button>`).join('')}</div>
- <label>Starting level</label><div class="seg" id="lv">${LEVELS.map((l,i)=>`<button data-v="${i+1}" class="${p.level===i+1?'on':''}">${i+1}. ${l.n}<small>${l.d}</small></button>`).join('')}</div>
- <p class="note">Levels 3–4 are being built. Starting at Level 2 opens it straight away (Level 1 stays available to practise).</p>
+ ${first?`<label>Does your child already speak some Lebanese?</label><div class="seg" id="lv"><button data-v="new" class="on">New to Lebanese<small>Starts at Stage 1</small></button><button data-v="some">Already speaks some<small>12 quick questions find the right stage</small></button></div>`:`<label for="sst">Starting stage</label><select id="sst" style="width:100%;font:inherit;font-weight:700;padding:12px;border-radius:14px;border:2px solid var(--line);background:#fff">${STAGES.filter(S=>stNodes(S).length).map(S=>`<option value="${S.id}" ${S.id===pst?'selected':''}>Stage ${S.id} · ${esc(S.name)}</option>`).join('')}</select><div style="height:10px"></div><button class="btn ghost wide" id="plc">Run the placement check (12 questions)</button>`}
+ <p class="note">Every stage stays open. This only sets where the map opens.</p>
  <p class="err" id="er"></p><button class="btn wide" id="go">${first?"Let's start!":'Save'}</button>${first?'':'<div style="height:10px"></div><button class="btn ghost wide" id="cn">Cancel</button>'}</div></div>`;
+ const rd=()=>{const name=$('nm').value.trim();if(!name){$('er').textContent="Enter your child's first name first.";return false}const sst=$('sst'),st=sst?+sst.value:pst;P={...(P||{}),name,gender:app.querySelector('#gd .on').dataset.v,char:app.querySelector('#ch .on').dataset.v,stage:st,level:stg(st).L};route.init=0;viewStage=0;save();return true};
+ const pl=$('plc');if(pl)pl.onclick=()=>{if(rd())startPlacement()};
  ['gd','ch','lv'].forEach(id=>app.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{app.querySelectorAll(`#${id} button`).forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
  $('nm').oninput=()=>$('er').textContent='';
- $('go').onclick=()=>{const name=$('nm').value.trim();if(!name){$('er').textContent="Enter your child's first name first.";return}
-  const lvl_=+app.querySelector('#lv .on').dataset.v;
-  P={name,gender:app.querySelector('#gd .on').dataset.v,char:app.querySelector('#ch .on').dataset.v,level:lvl_};
-  if(lvl_>=2){['1-2','1-3','1-4'].forEach(k=>G.unlocked[k]=true)}route.init=0;
-  save();tab='map';route()};
+ $('go').onclick=()=>{const sm=app.querySelector('#lv .on');if(!rd())return;if(sm&&sm.dataset.v==='some')return startPlacement();tab='map';route()};
  const c=$('cn');if(c)c.onclick=()=>{tab='parents';route()};
 }
 
