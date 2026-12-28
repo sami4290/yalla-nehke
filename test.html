@@ -697,8 +697,8 @@ body:has(.book)::before,body:has(.grid2)::before,body:has(#pg)::before,body:has(
 <body>
 <div id="app"></div>
 <script src="supabase.js"></script>
-<script src="curriculum_beta.js?v=20261224cp2"></script>
-<script src="clues_beta.js?v=20261224cp2"></script>
+<script src="curriculum_beta.js?v=20261228st1"></script>
+<script src="clues_beta.js?v=20261228st1"></script>
 <script>
 (function(){
 'use strict';
@@ -769,7 +769,7 @@ function optVisual(p){
 // ---------- sound effects (generated, no files) ----------
 let actx;function tone(fs,dur=.12,type='sine',gap=.09){if(!G.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur+.02);t+=gap})}catch(e){}}
 // ---------- character voices (audio sprites per voice) ----------
-const AV='20261224cp2';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
+const AV='20261228st1';const INTRO_OK=new Set(['intro_5_1','intro_6_1','intro_7_1','intro_8_1','intro_9_1','intro_10_1','intro_2_5_1','intro_2_6_1','intro_2_7_1','intro_2_9_1','intro_2_10_1','intro_1_4','intro_2_1_1','intro_2_1_4','intro_2_2_5','intro_4_1','intro_4_2','intro_4_3','intro_5_2','intro_5_3','intro_5_4','intro_5_5','intro_6_2','intro_6_3','intro_6_4','intro_6_5','intro_7_2','intro_7_3','intro_7_4','intro_7_5','intro_8_2','intro_8_3','intro_8_4','intro_8_5','intro_9_2','intro_9_3','intro_9_4','intro_9_5','intro_10_2','intro_10_3','intro_10_4','intro_10_5','intro_2_5_2','intro_2_5_3','intro_2_5_4','intro_2_5_5','intro_2_6_2','intro_2_6_3','intro_2_6_4','intro_2_6_5','intro_2_7_2','intro_2_7_3','intro_2_7_4','intro_2_7_5','intro_2_8_2','intro_2_8_3','intro_2_8_4','intro_2_8_5','intro_2_9_2','intro_2_9_3','intro_2_9_4','intro_2_9_5','intro_2_10_2','intro_2_10_3','intro_2_10_4','intro_2_10_5','intro_1_1','intro_1_2','intro_1_3','intro_1_5','intro_2_1','intro_2_1_2','intro_2_1_3','intro_2_1_5','intro_2_2','intro_2_2_1','intro_2_2_2','intro_2_2_3','intro_2_2_4','intro_2_3','intro_2_3_1','intro_2_3_2','intro_2_3_3','intro_2_3_4','intro_2_3_5','intro_2_4','intro_2_4_1','intro_2_4_2','intro_2_4_3','intro_2_4_4','intro_2_4_5','intro_2_5','intro_3_1','intro_3_2','intro_3_3','intro_3_4','intro_3_5','intro_4_4','intro_4_5','intro_2_8_1']);const VO={idx:null,buf:{},cur:null,last:null};
 fetch('audio/index_beta.json?v='+AV).then(r=>r.json()).then(j=>VO.idx=j).catch(()=>{});
 function vctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx}
 document.addEventListener('pointerdown',()=>{try{vctx()}catch(e){}},{once:true});
@@ -888,12 +888,12 @@ function revType(id){const r=G.w[id]||{},k=r.k||{},sv=s=>(k[s]?k[s].s:-1);const 
  const ok=c.filter(x=>x.t!==r.lt);const pool=ok.length?ok:c;const lo=Math.min(...pool.map(x=>sv(x.sk)));const best=pool.filter(x=>sv(x.sk)===lo);return shuffle(best)[0].t}
 function revItem(id,extra={}){const t=revType(id);const it={t,id,review:true,...extra};if(t==='meaning'||t==='arabic')it.pool=null;if(t==='gender')it.tg=Math.random()<.5?'b':'g';return it}
 // missed in a lesson or practice: the word comes back a few questions later in a different form (once)
-function requeue(it,ok){if(ok||!RUN||['test','boss','surprise','try','stage','place'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
+function requeue(it,ok){if(!ok&&it&&it.sq&&!it.retry&&RUN&&RUN.mode==='lesson'){RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,Object.assign({},it,{retry:true}));return}if(ok||!RUN||['test','boss','surprise','try','stage','place'].includes(RUN.mode)||!it||!it.id||it.retry||!['meaning','arabic','say','gender','hear','hearpic'].includes(it.t))return;const nx=revItem(it.id,{retry:true});if(nx.t===it.t&&it.t!=='meaning')nx.t='meaning';RUN.items.splice(Math.min(RUN.i+4,RUN.items.length),0,nx)}
 
 // ---------- screens ----------
 let tab='map',viewLevel=1,viewStage=0;
 const STAGES=[{id:1,name:'First words',L:1,us:[1,2,3,4]},{id:2,name:'Me and my body',L:1,us:[6,9,11,12]},{id:3,name:'My little world',L:1,us:[5,7,8,10,13]},{id:4,name:'School days',L:2,us:[1,2,11,9,4]},{id:5,name:'Home and out',L:2,us:[5,12,13,3,8]},{id:6,name:'Food, feelings and fun',L:2,us:[6,7,10,14,15]},{id:7,name:'Real conversations',L:3,us:[1,2,3,4,5]},{id:8,name:'Everyday life',L:3,us:[6,7,8,9,10]},{id:9,name:'Making sentences',L:4,us:[2]},{id:10,name:'Telling stories',L:4,us:[1,3,4]}];
-const stg=id=>STAGES.find(s=>s.id===id);
+const stg=id=>STAGES.find(s=>s.id===id);if(window.YN_SENT&&YN_SENT.active){stg(9).us=[11,12,13,14,15];stg(10).us=[16,17,18,19,20]}
 const stUnits=S=>{const L=lvl(S.L);return S.us.map(i=>L.units.find(u=>u.id===i)).filter(Boolean)};
 const stNodes=S=>{const al=nodes(lvl(S.L));return stUnits(S).flatMap(u=>al.filter(n=>n.u===u))};
 const yScore=done=>{done=done||{};let s=0;STAGES.forEach(S=>{const ns=stNodes(S);if(ns.length)s+=10*ns.filter(n=>done[n.k]&&!done[n.k].skipped).length/ns.length});return Math.round(s*100)/100};
@@ -901,7 +901,7 @@ const yInt=()=>Math.floor(yScore(G.done)+1e-9);
 const stageWords=S=>[...new Set(stUnits(S).flatMap(u=>unitWords(u)))].filter(id=>W[id]);
 const stgOK=id=>!!(G.stg&&G.stg[id]&&G.stg[id].ok);
 function stageWarm(S){const L=lvl(S.L);vwarm(L.id>1?['w'+L.id,'w','p']:['w','p']);if(L.id===3)stUnits(S).forEach(u=>vwarm3(u.id))}
-function startStage(S){const us=stUnits(S),pool=stageWords(S),items=[],seen=new Set(),pk=[];stageWarm(S);
+function startStage(S){if(stUnits(S).some(u=>u.sent))return sentStage(S);const us=stUnits(S),pool=stageWords(S),items=[],seen=new Set(),pk=[];stageWarm(S);
  const qs=us.map(u=>shuffle(unitWords(u).filter(id=>W[id])));for(let i=0;pk.length<26&&i<200;i++){const q=qs[i%qs.length];const id=q.shift();if(id&&!seen.has(id)){seen.add(id);pk.push(id)}}
  items.push({t:'talk',vid:'test_intro',text:`Checkpoint for Stage ${S.id}, “${esc(S.name)}”! No hints this time. Get 14 out of 20 to win your stage certificate!`});
  pk.slice(0,8).forEach(id=>items.push({t:'meaning',id,pool,test:true}));pk.slice(8,14).forEach(id=>items.push({t:'arabic',id,pool,test:true}));items.push({t:'match',ids:pk.slice(14,18),test:true});
@@ -937,7 +937,7 @@ function mapScreen(){if(typeof TEST!=='undefined')return testHome();
  const cur=stNodes(S).find(n=>isUnlocked(L,n)&&!G.done[n.k]);
  stUnits(S).forEach((u,ui)=>{
   const uNodes=nodes(L).filter(n=>n.u===u),doneN=uNodes.filter(n=>G.done[n.k]).length,firstLocked=!isUnlocked(L,uNodes[0]);
-  h+=`<div class="unit" style="background:${u.color}"><div class="ui">${UI(L,u)}</div><div><b>Unit ${ui+1} · ${u.title}</b><span>${doneN}/${uNodes.length} islands · ${u.lessons.length} lessons + chat + review + test</span><div class="ubar"><i style="width:${Math.round(doneN/uNodes.length*100)}%"></i></div></div>${firstLocked&&u.id>1?`<button class="jump" data-jump="${u.id}">Jump here?</button>`:''}</div>`;
+  h+=`<div class="unit" style="background:${u.color}"><div class="ui">${UI(L,u)}</div><div><b>Unit ${ui+1} · ${u.title}</b><span>${doneN}/${uNodes.length} islands · ${u.lessons.length} ${u.sent?'sentence lessons':'lessons + chat'} + review + test</span><div class="ubar"><i style="width:${Math.round(doneN/uNodes.length*100)}%"></i></div></div>${firstLocked&&u.id>1?`<button class="jump" data-jump="${u.id}">Jump here?</button>`:''}</div>`;
   h+=`<div class="sea${MAP(L,u)?' map':''}"${MAP(L,u)?` style="background-image:url(${MAP(L,u)})"`:''}><div class="wave" style="top:6px"></div><div class="path">`;
   uNodes.forEach((n,i)=>{const off=[0,60,80,40,-30,-70,-40][i%7];const un=isUnlocked(L,n),dn=G.done[n.k]&&!(n.type==='chat'&&G.done[n.k].skipped)?G.done[n.k]:null,isCur=cur&&cur.k===n.k;
    const st=dn&&n.type!=='test'?IC('star','st').repeat(G.done[n.k].stars||1):'';
@@ -967,7 +967,7 @@ function closeSheet(){const s=$('sheet');if(s)s.remove()}
 
 // ---------- exercise engine ----------
 let RUN=null; // {title, items, i, mistakes, ok, n, mode, onEnd}
-function startLesson(L,n){
+function startLesson(L,n){if(n.u.sent)return sentLesson(L,n);
  const ls=n.ls,newW=ls.words,items=[];
  const vb=(L.id>1?L.id+'_':'')+`${n.u.id}_${n.i+1}`;vwarm(L.id>1?['w'+L.id,'l'+L.id+'u'+n.u.id,'p']:['w','u'+n.u.id,'p']);if(L.id===3)vwarm3(n.u.id);
  items.push({t:'talk',vid:'intro_'+vb,text:`Marḥaba ${esc(P.name)}! Today on “${esc(ls.title)}” island we learn ${newW.length} new words. Yalla!`});
@@ -989,7 +989,47 @@ function startLesson(L,n){
  RUN={title:ls.title,items,i:0,ok:0,n:0,mode:'lesson',key:n.k,L,u:n.u,li:n.i};
  step();
 }
-function startTest(L,u,jumpTo){
+// ---------- Stages 9-10: sentence building ----------
+const sOf=(u,li,i)=>{const l=u.lessons[li],s=l.s[i];return {k:l.kind==='model'?`s_${u.sn}_${li+1}_${i}`:null,tr:gx(s[0]),ar:gx(s[1]),en:s[2]}};
+const sAll=u=>u.lessons.flatMap((l,li)=>l.s.map((s,i)=>sOf(u,li,i)));
+const sRoot=w=>w.toLowerCase().replace(/^(ʿal-|el-|al-|l-|w-|b-|bel-)/,'');
+function sDec(x,pool,n){const tt=dtok(x.tr),have=new Set(tt.map(sRoot)),dec=[];shuffle(pool).forEach(y=>{const yt=dtok(y.tr),ya=dtok(y.ar);yt.forEach((w,j)=>{if(dec.length<n&&w.length>1&&!have.has(sRoot(w))&&!dec.some(d=>sRoot(d.tr)===sRoot(w)))dec.push({tr:w,ar:yt.length===ya.length?ya[j]:''})})});return dec}
+function sBuild(x,pool,t){const tt=dtok(x.tr),ta=dtok(x.ar),al=tt.length===ta.length;if(tt.length<2)return null;return {t:t||'dbuild',sq:1,k:x.k,tr:x.tr,ar:x.ar,en:x.en,ans:tt,tiles:shuffle([...tt.map((w,i)=>({tr:w,ar:al?ta[i]:''})),...sDec(x,pool,3)])}}
+function sTrans(x,pool){const te=dtok(x.en),have=new Set(te.map(w=>w.toLowerCase())),dec=[];shuffle(pool).forEach(y=>dtok(y.en).forEach(w=>{if(dec.length<3&&!have.has(w.toLowerCase())&&!dec.some(d=>d.toLowerCase()===w.toLowerCase()))dec.push(w)}));return {t:'dtrans',sq:1,k:x.k,tr:x.tr,ar:x.ar,en:x.en,ans:te,tiles:shuffle([...te,...dec].map(w=>({tr:w,ar:''})))}}
+function sFill(x,pool){const tt=gtok(x.tr),ta=gtok(x.ar);if(tt.length<2)return null;const cand=tt.map((w,i)=>i).filter(i=>gclean(tt[i]).length>=3);if(!cand.length)return null;const bi=pick(cand),ans=gclean(tt[bi]),mine=new Set(tt.map(w=>gclean(w).toLowerCase())),o=[];
+ shuffle(pool).forEach(y=>gtok(y.tr).forEach(w=>{const c=gclean(w);if(o.length<2&&c.length>=3&&!mine.has(c.toLowerCase())&&!o.some(z=>z.toLowerCase()===c.toLowerCase()))o.push(c)}));if(o.length<2)return null;
+ return {t:'dfill',sq:1,k:x.k,tr:x.tr,ar:x.ar,en:x.en,bi,ans,aligned:ta.length===tt.length,opts:shuffle([ans,...o])}}
+const sSay=x=>({t:'ssay',k:x.k,tr:x.tr,ar:x.ar,en:x.en});
+function exSsay(it){const has=!!vkey(it.k),who=P&&P.char==='zena'?'Zena':'Karim';if(has)say(it.k);
+ frame(guideHTML(has?`Repeat after ${who}!`:'Now say it out loud!','happy',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px">${has?`<button class="btn ghost" id="rplay" style="margin-bottom:8px">${IC('speaker','in')} Listen again</button>`:''}<div class="ar" style="font-size:28px">${it.ar}</div><b style="font-size:22px;color:var(--teal-d)">${esc(it.tr)}</b><div style="font-weight:600;margin-top:6px">${esc(it.en)}</div></div><div class="yourturn" id="ry"></div>`);
+ if(has)$('rplay').onclick=()=>{sfx.tap();say(it.k)};
+ const end=ok=>{if(ok!==null){RUN.n++;if(ok)RUN.ok++;G.speak.n++;if(ok){G.speak.ok++;questTick('say')}ok?sfx.ok():sfx.no();react(ok)}
+  if(ok===false&&has)say(it.k);foot(ok,ok?praise()+' '+IC('star','in'):ok===false?'Good try!':'')};
+ if((SR||navigator.mediaDevices)&&!micBlocked){listen(it.ar,it.tr,$('ry'),res=>{if(res===false){G.speak.n++;const f=sFill(it,RUN.sp||[]);if(f){RUN.items[RUN.i]=f;return step()}return end(false)}end(res===null?null:!!res)},'Tap the mic and say it!',2);
+  const f=document.createElement('div');f.className='foot';f.id='foot';f.innerHTML=`<button class="btn ghost wide" id="skp">Can't speak now</button>`;app.appendChild(f);$('skp').onclick=()=>end(null)}
+ else end(null);
+}
+function sentLesson(L,n){const u=n.u,li=n.i,ls=n.ls,pool=sAll(u),xs=ls.s.map((s,i)=>sOf(u,li,i)),items=[];vwarm(['w','w2','w3','p']);
+ if(ls.kind==='model'){
+  items.push({t:'talk',vid:'p_letsgo',text:`Marḥaba ${esc(P.name)}! Today we make sentences: “${esc(ls.title)}”. Listen, say it, then build it. Yalla!`});
+  for(let i=0;i<xs.length;i+=2){const a=xs[i],b=xs[i+1];items.push(sSay(a));if(b)items.push(sSay(b));items.push(sTrans(a,pool));if(b)items.push(sBuild(b,pool)||sTrans(b,pool))}
+  shuffle(xs).forEach((x,i)=>{const m=i%3;items.push((m===0?sBuild(x,pool,vkey(x.k)?'dtap':'dbuild'):m===1?sFill(x,pool):sBuild(x,pool))||sTrans(x,pool))});
+ }else{
+  items.push({t:'talk',vid:'p_letsgo',text:`Practice time, ${esc(P.name)}! Build ${xs.length} new sentences with words you know, then say each one. Yalla!`});
+  xs.forEach((x,i)=>{const m=i%4;items.push((m===1?sTrans(x,pool):m===3?sFill(x,pool):sBuild(x,pool))||sTrans(x,pool));items.push(sSay(x))});
+ }
+ RUN={title:ls.title,items,i:0,ok:0,n:0,mode:'lesson',key:n.k,L,u,li,sp:pool};step()}
+function sentMix(xs,pool,test,say){const out=[];xs.forEach((x,i)=>{const m=i%3,it=(m===0?sTrans(x,pool):m===1?sBuild(x,pool):sFill(x,pool))||sTrans(x,pool);if(test)it.test=true;out.push(it);if(say&&m===1)out.push(sSay(x))});return out}
+function sentReview(L,u){const pool=sAll(u);vwarm(['w','w2','w3','p']);
+ const items=[{t:'talk',vid:'review_intro',text:`Review time for “${esc(u.title)}”! Let’s practise these sentences before the test!`},...sentMix(shuffle(pool).slice(0,12),pool,false,true)];
+ RUN={title:u.title+' review',items,i:0,ok:0,n:0,mode:'lesson',key:`${L.id}-${u.id}-R`,L,u,sp:pool};step()}
+function sentTest(L,u,jumpTo){const pool=sAll(u);vwarm(['w','w2','w3','p']);
+ const items=[{t:'talk',vid:'test_intro',text:`Test time for “${esc(u.title)}”! No hints this time. Get 7 out of 10 to win the trophy!`},...sentMix(shuffle(pool).slice(0,10),pool,true,false)];
+ RUN={title:u.title+' test',items,i:0,ok:0,n:0,mode:'test',L,u,jumpTo,key:`${L.id}-${u.id}-T`,sp:pool};step()}
+function sentStage(S){const us=stUnits(S),pool=us.flatMap(sAll),per=Math.ceil(20/us.length);let xs=[];vwarm(['w','w2','w3','p']);us.forEach(u=>shuffle(sAll(u)).slice(0,per).forEach(x=>xs.push(x)));xs=shuffle(xs).slice(0,20);
+ const items=[{t:'talk',vid:'test_intro',text:`Checkpoint for Stage ${S.id}, “${esc(S.name)}”! No hints this time. Get 14 out of 20 to win your stage certificate!`},...sentMix(xs,pool,true,false)];
+ RUN={title:`Stage ${S.id} checkpoint`,items,i:0,ok:0,n:0,mode:'stage',S,L:lvl(S.L),sp:pool};step()}
+function startTest(L,u,jumpTo){if(u.sent)return sentTest(L,u,jumpTo);
  const ws=unitWords(u),items=[];
  vwarm(['w','p']);items.push({t:'talk',vid:'test_intro',text:`Test time for “${esc(u.title)}”! No hints this time. Get 7 out of 10 to win the trophy!`});
  const s=shuffle(ws);
@@ -1000,7 +1040,7 @@ function startTest(L,u,jumpTo){
  RUN={title:u.title+' test',items,i:0,ok:0,n:0,mode:'test',L,u,jumpTo,key:`${L.id}-${u.id}-T`};
  step();
 }
-function startReview(L,u){
+function startReview(L,u){if(u.sent)return sentReview(L,u);
  const ws=unitWords(u),items=[];vwarm(L.id>1?['w'+L.id,'p']:['w','p']);
  items.push({t:'talk',vid:'review_intro',text:`Review time for “${esc(u.title)}”! Let’s practise all ${ws.length} words before the test!`});
  const s=shuffle(ws);
@@ -1169,7 +1209,7 @@ function result(ok,id,correctTxt){
 function step(){
  if(typeof chatClear==='function')chatClear();if(typeof ST2TOK!=='undefined')ST2TOK++;if(typeof vnStop==='function')vnStop();
  if(RUN.i>=RUN.items.length)return finish();
- const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair,dbuild:exDbuild,dfill:exDfill}[it.t])(it);
+ const it=RUN.items[RUN.i];GEN=it.gen||null;({talk:exTalk,teach:exTeach,gender:exGender,meaning:exMeaning,arabic:exArabic,match:exMatch,convo:exConvo,say:exSay,pick:exPick,cpick:exCpick,cblank:exCblank,story:exStory,st2:exSt2,hear:exHear,hearpic:exHear,odd:exOdd,repeat:exRepeat,gap:exGap,dtap:exDtap,dtrans:exDtrans,dpair:exDpair,dbuild:exDbuild,dfill:exDfill,ssay:exSsay}[it.t])(it);
 }
 function exTalk(it){const who=RUN.mode==='practice'?'bisseh':P.char;frame(`<div style="height:8px"></div>${clipHTML(who,'wave',220)}`+guideHTML(it.text,'wave',RUN.mode==='practice'?'bisseh':null,vkey(it.vid)?it.vid:'p_letsgo'));foot(null,'');say(vkey(it.vid)?it.vid:'p_letsgo')}
 function exPick(it){let sel=null;
@@ -1330,7 +1370,7 @@ function exDtap(it){say(it.k);
  $('dpn').onclick=()=>{sfx.tap();say(it.k)};$('dps').onclick=()=>{sfx.tap();saySlow(it.k)}}
 function exDtrans(it){say(it.k);
  tileGame(it,guideHTML('What does it mean?','think',null,null)+`<div class="hint" style="text-align:center;margin:6px 0 12px"><button class="btn ghost" id="dpn" style="margin-bottom:8px">${IC('speaker','in')} Listen</button><div class="ar" style="font-size:28px">${it.ar}</div><b style="font-size:22px;color:var(--teal-d)">${esc(it.tr)}</b></div>`);
- $('dpn').onclick=()=>{sfx.tap();say(it.k)}}
+ $('dpn').onclick=()=>{sfx.tap();say(it.k)};if(!vkey(it.k))$('dpn').style.display='none'}
 function exDpair(it){const ids=it.ids,right=shuffle(ids);let a=null,b=null,left_=ids.length,mist=0;
  frame(guideHTML('Tap the matching pairs! Listen, then tap the meaning.','think',null,null)+`<div class="match">${shuffle(ids).map((id,i)=>`<button class="mt" data-s="L" data-id="${id}">${IC('speaker','in')}</button><button class="mt" data-s="R" data-id="${right[i]}">${esc(word(right[i]).en)}</button>`).join('')}</div>`);
  const tryPair=()=>{if(!a||!b)return;const A=a,B=b;a=b=null;if(A.dataset.id===B.dataset.id){sfx.ok();[A,B].forEach(x=>{x.classList.add('done');x.classList.remove('sel')});mark(A.dataset.id,true,'hear');left_--;if(left_===0){RUN.n++;if(mist<=1)RUN.ok++;react(true);foot(true,mist?'All matched! '+IC('star','in'):'Perfect matching! '+IC('star','in')+IC('star','in'))}}else{sfx.no();mist++;mark(A.dataset.id,false,'hear');[A,B].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no','sel'),400)})}};
