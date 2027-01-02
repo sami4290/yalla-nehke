@@ -1012,8 +1012,9 @@ function exSsay(it){const has=!!vkey(it.k),who=P&&P.char==='zena'?'Zena':'Karim'
 function sentLesson(L,n){const u=n.u,li=n.i,ls=n.ls,pool=sAll(u),xs=ls.s.map((s,i)=>sOf(u,li,i)),items=[];vwarm(['w','w2','w3','p']);
  if(ls.kind==='model'){
   items.push({t:'talk',vid:'p_letsgo',text:`Marḥaba ${esc(P.name)}! Today we make sentences: “${esc(ls.title)}”. Listen, say it, then build it. Yalla!`});
-  for(let i=0;i<xs.length;i+=2){const a=xs[i],b=xs[i+1];items.push(sSay(a));if(b)items.push(sSay(b));items.push(sTrans(a,pool));if(b)items.push(sBuild(b,pool)||sTrans(b,pool))}
-  shuffle(xs).forEach((x,i)=>{const m=i%3;items.push((m===0?sBuild(x,pool,vkey(x.k)?'dtap':'dbuild'):m===1?sFill(x,pool):sBuild(x,pool))||sTrans(x,pool))});
+  const ft={};
+  for(let i=0;i<xs.length;i+=2){const a=xs[i],b=xs[i+1];items.push(sSay(a));if(b)items.push(sSay(b));ft[a.k]='dtrans';items.push(sTrans(a,pool));if(b){const ib=sBuild(b,pool)||sTrans(b,pool);ft[b.k]=ib.t;items.push(ib)}}
+  shuffle(xs).forEach((x,i)=>{const tap=()=>vkey(x.k)?sBuild(x,pool,'dtap'):null,c=ft[x.k]==='dtrans'?[i%2?sFill(x,pool):tap(),sBuild(x,pool),sFill(x,pool),tap()]:[i%2?sFill(x,pool):tap(),sFill(x,pool),tap(),sTrans(x,pool)];items.push(c.find(Boolean)||sTrans(x,pool))});
  }else{
   items.push({t:'talk',vid:'p_letsgo',text:`Practice time, ${esc(P.name)}! Build ${xs.length} new sentences with words you know, then say each one. Yalla!`});
   xs.forEach((x,i)=>{const m=i%4;items.push((m===1?sTrans(x,pool):m===3?sFill(x,pool):sBuild(x,pool))||sTrans(x,pool));items.push(sSay(x))});
