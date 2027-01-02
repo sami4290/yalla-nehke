@@ -35,7 +35,7 @@ let RM={};try{RM=JSON.parse(localStorage.getItem('recrm1')||'{}')}catch(e){}
 const LN=g=>g.lines.filter(x=>!RM[x[0]]);
 function saveRm(){try{localStorage.setItem('recrm1',JSON.stringify(RM))}catch(e){}const K='sb_publishable_kZWJRKVXxiinTApZ-WyOBw_DYFNqwa4',ids=Object.keys(RM),nm={};G.forEach(g=>g.lines.forEach(x=>{if(RM[x[0]])nm[x[0]]=x[1]}));
  $('st').textContent='Saving…';fetch('https://uadeadufficsfsjirabz.supabase.co/rest/v1/beta_feedback',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tester:window.__T||'Sami',comment:('rec-remove: '+ids.length+' removed | '+ids.map(i=>i+' ('+(nm[i]||'')+')').join(' ; ')).slice(0,19000),item_type:'rec-remove',item:JSON.stringify(ids),page:'rec-s1115'})}).then(r=>{$('st').textContent=r.ok?'✓ Saved: '+ids.length+' line'+(ids.length===1?'':'s')+' removed in total':'Not saved – check your connection'}).catch(()=>{$('st').textContent='Not saved – check your connection'})}
-function counts(){const n=Object.keys(done).length;$('cnt').textContent=`${n} of ${G.length} lessons recorded · ${G.length-n} to go`;$('pb').style.width=(n/G.length*100)+'%'}
+function counts(){const n=G.filter(g=>done[g.id]).length;$('cnt').textContent=`${n} of ${G.length} lessons recorded · ${G.length-n} to go`;$('pb').style.width=(n/G.length*100)+'%'}
 let marks=[],li=0,t0=0,ls=0;const now=()=>+((performance.now()-t0)/1000).toFixed(3);
 function render(){const g=G[cur],d=done[g.id];
  $('main').innerHTML=`<div class="card"><div class="num">Lesson ${cur+1} of ${G.length} · <b style="color:#2E7BE6">${esc(g.t)}</b> ${d?'<span class="done">✓ recorded</span>':''}</div>
